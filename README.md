@@ -1,0 +1,26 @@
+# Assistant intelligent de gestion des dépenses (OCR + LLM + IA générative)
+
+Projet scolaire (IA générative + NLP). Pipeline : ticket → OCR → extraction
+JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générative.
+
+## Avancement
+
+| Étape | Sujet | État |
+|---|---|---|
+| 0 | Mise en place | ✅ |
+| 1 | Exploration CORD | ⬜ |
+| 2 | OCR léger (Tesseract) | ⬜ |
+| 3 | Extraction (règles / zero-shot / few-shot) | ⬜ |
+| 4 | SQLite + synthétique + classification | ⬜ |
+| 5 | Rapports + vérif chiffres + Q&A | ⬜ |
+| 6 | Prévision + Streamlit | ⬜ |
+| 7 | Finalisation (tests, gel v1.0) | ⬜ |
+
+## Résultats clés
+- Environnement opérationnel : Tesseract 5.4.0, Ollama + `qwen3`, config via `.env`.
+
+## Installation
+1. Créer/activer le venv `venv_expense_assistant`.
+2. `pip install -r requirements.txt`
+3. Copier `.env.example` en `.env` et remplir les valeurs.
+4. Installer Tesseract (Windows : `winget install -e --id UB-Mannheim.TesseractOCR`).

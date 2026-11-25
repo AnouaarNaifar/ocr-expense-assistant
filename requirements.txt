@@ -1,0 +1,4 @@
+datasets==5.2.0
+python-dotenv==1.2.4
+ollama==0.6.3
+pydantic==2.14.4

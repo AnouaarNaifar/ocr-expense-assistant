@@ -1,0 +1,24 @@
+# Environnement virtuel
+venv_expense_assistant/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Secrets / configuration locale
+.env
+
+# Bases de données locales
+*.db
+
+# Données volumineuses (téléchargées ou régénérables)
+data/raw/
+data/synthetic/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cache disque des réponses LLM
+.cache/
