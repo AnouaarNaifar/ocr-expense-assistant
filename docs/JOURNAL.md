@@ -1,5 +1,47 @@
 # Journal de bord
 
+## Étape 2 — OCR léger avec Tesseract (26/11/2026)
+
+**Objectif :** lire les 100 tickets de l'échantillon avec Tesseract et mesurer la qualité
+de lecture (CER/WER) contre le texte de référence reconstruit depuis `valid_line`.
+
+**Tâches réalisées :**
+- OCR Tesseract (`pytesseract`, `lang=eng`, chemin via `.env`) sur les 100 tickets.
+- Référence = concaténation des mots de `valid_line` (tout le texte du ticket), normalisée
+  (minuscules + espaces compressés) avant comparaison.
+- CER/WER par ticket via `jiwer` → `data/ocr/ocr_tesseract_test_100.jsonl` + résumé
+  `data/ocr/ocr_tesseract_test_100_summary.json`.
+- Document de référence `docs/metriques_cer_wer.md` (définition et calcul de CER/WER).
+
+**Essais :**
+
+| Élément | Paramètre | Résultat | Remarque |
+|---|---|---|---|
+| OCR baseline | raw, `--psm 3` | CER moy 0,72 / WER moy 0,93 | retenu |
+| Prétraitement | 9 variantes (gray, up×2/3, Otsu, autocontrast, psm 4/6) | tous ≥ baseline | aucun n'améliore |
+
+**Décisions retenues et pourquoi :**
+- **Référence = `valid_line`** (et non `gt_parse`) : on juge l'OCR *pur* (lecture de tout le
+  texte) ; `gt_parse` (champs structurés) est réservé à l'extraction (étape 3).
+- **Baseline brute retenue** : 9 variantes de prétraitement/segmentation testées, aucune ne
+  bat la baseline. Tesseract fait déjà N&B + binarisation + scaling en interne ; upscaler
+  une petite image nette ajoute du flou ; `--psm 6/4` casse la mise en page du ticket.
+- **On ne nettoie que ce qui améliore, mesure à l'appui** : pas de prétraitement « par principe ».
+
+**Problèmes rencontrés / solutions :**
+- `nbconvert --execute` utilisait un mauvais kernel (`python3` global, sans les deps) →
+  venv enregistré comme kernel `expense_assistant`, exécution via ce kernel.
+- CER élevé en partie artefact de mesure (ordre des mots `valid_line` vs ordre de lecture,
+  virgule/point `60,000`/`60.000`), pas une cécité de l'OCR → motive l'extraction LLM.
+
+**Validations cochées :**
+- [x] OCR exécuté sur les 100 tickets, CER/WER calculés
+- [x] sorties sauvegardées (`data/ocr/`)
+- [x] prétraitement testé et tranché par la mesure
+- [x] métriques documentées (`docs/metriques_cer_wer.md`)
+
+**Tag :** `etape-2`
+
 ## Étape 1 — Exploration de CORD v2 (26/11/2026)
 
 **Objectif :** charger et comprendre le dataset `naver-clova-ix/cord-v2`, puis figer
