@@ -8,7 +8,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | Étape | Sujet | État |
 |---|---|---|
 | 0 | Mise en place | ✅ |
-| 1 | Exploration CORD | ⬜ |
+| 1 | Exploration CORD | ✅ |
 | 2 | OCR léger (Tesseract) | ⬜ |
 | 3 | Extraction (règles / zero-shot / few-shot) | ⬜ |
 | 4 | SQLite + synthétique + classification | ⬜ |
@@ -18,6 +18,9 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 ## Résultats clés
 - Environnement opérationnel : Tesseract 5.4.0, Ollama + `qwen3`, config via `.env`.
+- Dataset CORD v2 exploré ; échantillon d'éval figé (100 tickets, seed=42) dans
+  `data/eval/eval_sample_test_100.json`. Donnée non versionnée : récupérée via
+  `datasets.load_dataset` (cache HuggingFace local, hors repo).
 
 ## Installation
 1. Créer/activer le venv `venv_expense_assistant`.

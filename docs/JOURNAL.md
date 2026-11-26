@@ -1,5 +1,40 @@
 # Journal de bord
 
+## Étape 1 — Exploration de CORD v2 (26/11/2026)
+
+**Objectif :** charger et comprendre le dataset `naver-clova-ix/cord-v2`, puis figer
+un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
+
+**Tâches réalisées :**
+- Chargement de CORD v2 via `datasets.load_dataset` (splits train 800 / val 100 / test 100).
+- Structure comprise : chaque exemple = `image` (PIL) + `ground_truth` (chaîne JSON) ;
+  la clé `gt_parse` (menu, prix, `sub_total`, `total`) servira de vérité terrain.
+- Échantillon d'éval figé : 100 tickets du split `test`, seed=42, sauvegardé dans
+  `data/eval/eval_sample_test_100.json` (notebook `notebooks/01_exploration_cord.ipynb`).
+
+**Décisions retenues et pourquoi :**
+- **Donnée non versionnée** : on ne met pas les ~2 Go d'images dans git. On versionne
+  seulement la « recette » (dataset + split + seed + indices) ; `load_dataset` récupère
+  le reste depuis le cache HuggingFace local (`~/.cache/huggingface`, hors repo).
+- **`data/eval/` et non `data/processed/`** : le fichier est un manifeste d'indices, pas
+  de la donnée transformée — le nom `processed` aurait été trompeur.
+- **Seed fixe (42)** : même sous-ensemble pour l'OCR (étape 2) et l'extraction (étape 3),
+  comparaisons reproductibles.
+
+**À noter :**
+- Le split `test` ne faisant que 100 lignes, l'échantillon de 100 reprend tout le split ;
+  la seed n'aura un effet de tri réel que sur un split plus grand.
+- Cache HuggingFace : Parquet (format de transport, téléchargé) converti une fois en Arrow
+  (format de travail, memory-mapping) — d'où l'étape « Generating split » au 1er run.
+
+**Validations cochées :**
+- [x] CORD téléchargé et chargeable
+- [x] structure comprise (splits, image, `ground_truth`/`gt_parse`)
+- [x] échantillon de 100 tickets figé et sauvegardé
+- [x] donnée brute hors git, récupérable via `load_dataset`
+
+**Tag :** `etape-1`
+
 ## Étape 0 — Mise en place (25-26/11/2026)
 
 **Objectif :** préparer l'environnement de travail (dépôt, venv, dépendances,
