@@ -21,9 +21,11 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - Dataset CORD v2 exploré ; échantillon d'éval figé (100 tickets, seed=42) dans
   `data/eval/eval_sample_test_100.json`. Donnée non versionnée : récupérée via
   `datasets.load_dataset` (cache HuggingFace local, hors repo).
-- OCR Tesseract (baseline) sur les 100 tickets : CER moyen ≈ 0,72, WER moyen ≈ 0,93.
-  9 variantes de prétraitement testées, aucune ne bat la baseline → baseline retenue.
-  Métriques expliquées dans `docs/metriques_cer_wer.md`.
+- OCR Tesseract (baseline) sur les 100 tickets : CER médian ≈ 0,75 (moyen ≈ 0,72).
+  9 variantes de prétraitement testées, aucune ne bat la baseline.
+- OCR vision `qwen2.5vl` comparé à Tesseract : **CER médian ≈ 0,12** (÷6, gain 84 %),
+  retenu comme entrée de l'étape 3. Garde-fou anti-boucle (`num_predict`) pour 3 tickets
+  emballés. Métriques expliquées dans `docs/metriques_cer_wer.md`.
 
 ## Installation
 1. Créer/activer le venv `venv_expense_assistant`.

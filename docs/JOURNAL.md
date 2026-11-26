@@ -1,5 +1,46 @@
 # Journal de bord
 
+## Étape 2b — Comparaison OCR vision avec qwen2.5vl (26/11/2026)
+
+**Objectif :** comparer l'OCR classique (Tesseract) à un OCR *vision-langage*
+(`qwen2.5vl:7b` via Ollama) sur les mêmes 100 tickets, pour choisir la meilleure entrée
+de l'étape 3.
+
+**Tâches réalisées :**
+- Script `scripts/run_qwenvl_ocr.py` : transcription des 100 tickets par `qwen2.5vl`,
+  CER/WER vs `valid_line` → `data/ocr/ocr_qwenvl_test_100.jsonl` (+ résumé).
+- Cellule comparative ajoutée au notebook (section 8) : lit les deux `.jsonl` et affiche
+  le tableau Tesseract vs vision.
+
+**Résultats (CER médian / WER médian) :**
+
+| Méthode | CER méd | WER méd | CER moy |
+|---|---|---|---|
+| Tesseract | 0,75 | 0,96 | 0,72 |
+| **qwen2.5vl** | **0,12** | **0,21** | 0,19 |
+
+→ L'OCR vision **divise le CER médian par ~6** (gain 84 %). Sur les **32 tickets / 100** où
+Tesseract échoue totalement (CER≥1), la vision lit à CER médian **0,08**. **Retenu comme
+entrée de l'étape 3.**
+
+**Problèmes rencontrés / solutions :**
+- 3 tickets / 100 : le modèle part en **boucle de répétition** (une ligne `____` répétée
+  des milliers de fois → 60 000 car, CER jusqu'à 543). Mode d'échec connu des LLM.
+- **Garde-fou** : `num_predict=512` (plafond de tokens) + `repeat_penalty=1.3` dans le
+  script → les 3 tickets reviennent à CER 0,2–0,7, 0 ticket CER>1.
+- **Leçon métrique** : la moyenne était écrasée par ces 3 outliers (CER moy 10,2) ; la
+  **médiane** (0,12), robuste, donnait déjà le vrai niveau. On privilégie la médiane.
+
+**Décisions retenues et pourquoi :**
+- **Architecture en 2 étapes conservée** (OCR vision → LLM d'extraction) : plus mesurable
+  (CER/WER puis F1) et met en valeur le cœur NLP. Le VLM bout-en-bout (image → champs)
+  reste une **variante à comparer** à l'étape 3, pas le pipeline principal.
+
+**Coût :** OCR vision ~30-60 s/ticket (local, GPU) → à générer une fois, puis relu depuis
+le `.jsonl`. On ne relance pas la boucle vision dans le notebook.
+
+**Tag :** `etape-2b`
+
 ## Étape 2 — OCR léger avec Tesseract (26/11/2026)
 
 **Objectif :** lire les 100 tickets de l'échantillon avec Tesseract et mesurer la qualité
@@ -68,6 +109,9 @@ un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
   la seed n'aura un effet de tri réel que sur un split plus grand.
 - Cache HuggingFace : Parquet (format de transport, téléchargé) converti une fois en Arrow
   (format de travail, memory-mapping) — d'où l'étape « Generating split » au 1er run.
+  - ✅ HuggingFace (le Hub) stocke / publie en Parquet. C'est le format standard sous lequel les datasets sont hébergés sur le serveur.
+  - ✅ La librairie datasets travaille en Arrow. C'est son moteur interne : tout ce qu'elle te sert en mémoire (ds["test"][i]) s'appuie sur Arrow (memory-mapping).
+
 
 **Validations cochées :**
 - [x] CORD téléchargé et chargeable

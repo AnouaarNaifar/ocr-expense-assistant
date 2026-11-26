@@ -1,0 +1,8 @@
+{
+  "n": 100,
+  "model": "qwen2.5vl:7b",
+  "cer_moyen": 0.1938,
+  "cer_median": 0.123,
+  "wer_moyen": 0.2622,
+  "wer_median": 0.2076
+}
