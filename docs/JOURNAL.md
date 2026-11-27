@@ -28,6 +28,11 @@ entrée de l'étape 3.**
   des milliers de fois → 60 000 car, CER jusqu'à 543). Mode d'échec connu des LLM.
 - **Garde-fou** : `num_predict=512` (plafond de tokens) + `repeat_penalty=1.3` dans le
   script → les 3 tickets reviennent à CER 0,2–0,7, 0 ticket CER>1.
+- **Détecteur d'anomalie** (ceinture + bretelles) ajouté au script : `detect_anomaly()`
+  repère une sortie cassée *sans GT* (vide, trop longue, caractère répété/dominant) et
+  **relance** avec des garde-fous plus stricts ; anomalie persistante tracée dans le
+  `.jsonl` (`anomaly`). Nécessaire en production (ticket sans vérité terrain, donc pas de
+  CER possible). Validé : 0 anomalie sur les 100 sorties, attrape les cas synthétiques.
 - **Leçon métrique** : la moyenne était écrasée par ces 3 outliers (CER moy 10,2) ; la
   **médiane** (0,12), robuste, donnait déjà le vrai niveau. On privilégie la médiane.
 

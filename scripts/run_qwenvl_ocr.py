@@ -14,6 +14,7 @@ import json
 import re
 import statistics
 import time
+from collections import Counter
 from pathlib import Path
 
 from datasets import load_dataset
@@ -51,16 +52,53 @@ def png_bytes(image):
     return buf.getvalue()
 
 
-def ocr_qwenvl(image):
-    resp = ollama.chat(
-        model=VL_MODEL,
-        messages=[{"role": "user", "content": PROMPT, "images": [png_bytes(image)]}],
-        # Garde-fous anti-boucle : plafond de tokens + pénalité de répétition.
-        # Un ticket fait ~100-300 car ; 512 tokens suffisent largement et coupent
-        # les rares emballements où le modèle répète une ligne à l'infini.
-        options={"temperature": 0, "num_predict": 512, "repeat_penalty": 1.3},
-    )
-    return resp["message"]["content"]
+# Un ticket réaliste dépasse rarement ~1500 caractères ; 4000 laisse une large marge.
+MAX_CHARS = 4000
+
+def detect_anomaly(text):
+    """Signale une sortie OCR vraisemblablement cassée, SANS vérité terrain.
+
+    Heuristiques intrinsèques (utilisables en production, où il n'y a pas de GT) :
+    sortie vide, trop longue, un caractère répété en longue série, ou un caractère
+    qui domine le texte. Retourne une raison (str) ou None si la sortie paraît saine.
+    """
+    t = text.strip()
+    if len(t) < 3:
+        return "sortie vide ou trop courte"
+    if len(t) > MAX_CHARS:
+        return f"sortie trop longue ({len(t)} car)"
+    m = re.search(r"(.)\1{40,}", t)  # même caractère répété >40 fois d'affilée
+    if m:
+        return f"répétition du caractère {m.group(1)!r}"
+    compte = Counter(ch for ch in t if not ch.isspace())
+    if compte:
+        ch, n = compte.most_common(1)[0]
+        if n / sum(compte.values()) > 0.5:
+            return f"caractère {ch!r} domine ({n / sum(compte.values()):.0%})"
+    return None
+
+
+# Jeux d'options escaladant la sévérité anti-répétition d'un essai à l'autre.
+_OPTIONS = [
+    {"temperature": 0, "num_predict": 512, "repeat_penalty": 1.3},
+    {"temperature": 0, "num_predict": 384, "repeat_penalty": 1.5},
+]
+
+def ocr_qwenvl(image, max_essais=2):
+    """Transcrit l'image ; si la sortie est anormale, relance avec des garde-fous
+    plus stricts. Retourne (texte, anomalie_restante_ou_None)."""
+    img = png_bytes(image)
+    dernier = ""
+    for i in range(max_essais):
+        resp = ollama.chat(
+            model=VL_MODEL,
+            messages=[{"role": "user", "content": PROMPT, "images": [img]}],
+            options=_OPTIONS[min(i, len(_OPTIONS) - 1)],
+        )
+        dernier = resp["message"]["content"]
+        if detect_anomaly(dernier) is None:
+            return dernier, None
+    return dernier, detect_anomaly(dernier)  # anomalie persistante -> on la signale
 
 
 def main():
@@ -78,7 +116,7 @@ def main():
         for n, idx in enumerate(indices, 1):
             ex = test[idx]
             ref = reference_text(ex)
-            hyp = ocr_qwenvl(ex["image"])
+            hyp, anomalie = ocr_qwenvl(ex["image"])
             ref_n, hyp_n = normalize(ref), normalize(hyp)
             if not ref_n:
                 continue
@@ -89,6 +127,9 @@ def main():
                 "ref_text": ref,
                 "ocr_text": hyp,
             }
+            if anomalie:  # sortie encore suspecte après relances -> on la trace
+                rec["anomaly"] = anomalie
+                print(f"  [ANOMALIE] ticket {idx} : {anomalie}", flush=True)
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             results.append(rec)
             if n % 10 == 0:
@@ -104,6 +145,7 @@ def main():
         "cer_median": round(statistics.median(cers), 4),
         "wer_moyen": round(statistics.mean(wers), 4),
         "wer_median": round(statistics.median(wers), 4),
+        "anomalies": sum(1 for r in results if r.get("anomaly")),
     }
     (out_dir / "ocr_qwenvl_test_100_summary.json").write_text(
         json.dumps(resume, indent=2), encoding="utf-8"
