@@ -1,0 +1,17 @@
+{
+  "regles": {
+    "total_price": 0.694,
+    "subtotal_price": 0.619,
+    "tax_price": 0.448
+  },
+  "zeroshot": {
+    "total_price": 0.863,
+    "subtotal_price": 0.797,
+    "tax_price": 0.639
+  },
+  "fewshot": {
+    "total_price": 0.904,
+    "subtotal_price": 0.836,
+    "tax_price": 0.682
+  }
+}

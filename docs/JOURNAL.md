@@ -1,5 +1,47 @@
 # Journal de bord
 
+## Étape 3 — Extraction des champs : règles / zero-shot / few-shot (27/11/2026)
+
+**Objectif :** à partir du texte OCR vision (étape 2b), extraire 3 montants d'en-tête
+(`total_price`, `subtotal_price`, `tax_price`) et comparer 3 approches, en F1 par champ
+contre `gt_parse`.
+
+**Tâches réalisées :**
+- Notebook `03_extraction.ipynb` : chargement OCR vision + GT, normalisation des montants
+  (chiffres seuls : `60.000` → `60000`), F1 par champ (TP/FP/FN).
+- **Règles** (regex/mots-clés, sans LLM) ; **zero-shot** et **few-shot** avec `qwen3`.
+- Sorties `data/extraction/extraction_{zeroshot,fewshot}.jsonl` + `f1_resume.json`.
+
+**Résultats (F1) :**
+
+| Approche | total | subtotal | tax | F1 macro |
+|---|---|---|---|---|
+| Règles | 0,69 | 0,62 | 0,45 | 0,59 |
+| Zero-shot | 0,86 | 0,80 | 0,64 | 0,77 |
+| **Few-shot** | **0,90** | **0,84** | **0,68** | **0,81** |
+
+→ Amélioration monotone règles < zero-shot < **few-shot**. Les règles sont précises mais à
+faible rappel (ex. total_price : P 0,98 / R 0,54). `tax_price` = champ le plus dur
+(souvent absent/ambigu).
+
+**Problèmes rencontrés / solutions :**
+- `qwen3` est un modèle **à raisonnement** : par défaut il « pense » (`<think>`) et épuisait
+  son budget de tokens → **réponse vide** en ~45 s. **Solution : `think=False`** dans l'appel
+  Ollama → JSON direct en ~3 s. (`/no_think` dans le prompt ne marche pas sur cette version.)
+- Parsing robuste : on retire `<think>…</think>` et on isole l'objet JSON par regex.
+
+**Décisions retenues et pourquoi :**
+- **Exemples few-shot écrits à la main** (hors jeu de test) → pas de fuite de données.
+- **Comparaison des valeurs sur les chiffres seuls** → ne pas pénaliser `60.000` vs `60,000`.
+- **Few-shot retenu** comme meilleure stratégie d'extraction pour la suite.
+
+**Validations cochées :**
+- [x] 3 approches implémentées et mesurées en F1 par champ
+- [x] résultats sauvegardés (`data/extraction/`)
+- [x] meilleure approche identifiée (few-shot, F1 macro 0,81)
+
+**Tag :** `etape-3`
+
 ## Étape 2b — Comparaison OCR vision avec qwen2.5vl (26/11/2026)
 
 **Objectif :** comparer l'OCR classique (Tesseract) à un OCR *vision-langage*

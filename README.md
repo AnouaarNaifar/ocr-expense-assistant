@@ -13,7 +13,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 0 | Mise en place | ✅ |
 | 1 | Exploration CORD | ✅ |
 | 2 | OCR léger (Tesseract) | ✅ |
-| 3 | Extraction (règles / zero-shot / few-shot) | ⬜ |
+| 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
 | 4 | SQLite + synthétique + classification | ⬜ |
 | 5 | Rapports + vérif chiffres + Q&A | ⬜ |
 | 6 | Prévision + Streamlit | ⬜ |
@@ -29,6 +29,9 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - OCR vision `qwen2.5vl` comparé à Tesseract : **CER médian ≈ 0,12** (÷6, gain 84 %),
   retenu comme entrée de l'étape 3. Garde-fou anti-boucle (`num_predict`) pour 3 tickets
   emballés. Métriques expliquées dans `docs/metriques_cer_wer.md`.
+- Extraction des montants (total/subtotal/tax) via `qwen3` : **F1 macro règles 0,59 <
+  zero-shot 0,77 < few-shot 0,81**. Few-shot retenu. `think=False` indispensable (qwen3
+  raisonne et renvoyait des réponses vides).
 
 ## Installation
 1. Créer/activer le venv `venv_expense_assistant`.
