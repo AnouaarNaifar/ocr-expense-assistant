@@ -5,6 +5,9 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 ## Avancement
 
+> 📓 Le détail complet de chaque étape (objectifs, essais, décisions et pourquoi, problèmes
+> rencontrés, validations) est consigné dans **[`docs/JOURNAL.md`](docs/JOURNAL.md)**.
+
 | Étape | Sujet | État |
 |---|---|---|
 | 0 | Mise en place | ✅ |
