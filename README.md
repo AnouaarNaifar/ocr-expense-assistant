@@ -38,6 +38,18 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   F1 nom+prix 0,58 (le nom est bruité par l'OCR), quantité fiable (acc ~0,89). CORD n'a
   **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
 
+## Pipeline de bout en bout
+
+Les composants retenus (OCR vision + extraction few-shot) sont consolidés dans
+**`src/pipeline.py`** — c'est l'entrée unique qui sera utilisée par l'app (étape 4+) :
+
+```
+process(image) :  image ─[qwen2.5vl]→ texte OCR ─[qwen3 few-shot]→ montants + articles
+   → { total_price, subtotal_price, tax_price, menu:[{nm,cnt,price}...], ocr_text, ocr_anomaly }
+```
+
+Démo : `python src/pipeline.py --n 3` (nécessite `ollama serve` + `qwen2.5vl:7b` et `qwen3`).
+
 ## Installation
 1. Créer/activer le venv `venv_expense_assistant`.
 2. `pip install -r requirements.txt`
