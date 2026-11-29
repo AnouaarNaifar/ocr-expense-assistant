@@ -7,6 +7,8 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 > 📓 Le détail complet de chaque étape (objectifs, essais, décisions et pourquoi, problèmes
 > rencontrés, validations) est consigné dans **[`docs/JOURNAL.md`](docs/JOURNAL.md)**.
+> Concepts clés du pipeline (lecture vs extraction, architectures) :
+> **[`docs/pipeline_concepts.md`](docs/pipeline_concepts.md)**.
 
 | Étape | Sujet | État |
 |---|---|---|
