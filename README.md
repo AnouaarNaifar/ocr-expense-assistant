@@ -34,6 +34,9 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - Extraction des montants (total/subtotal/tax) via `qwen3` : **F1 macro règles 0,59 <
   zero-shot 0,77 < few-shot 0,81**. Few-shot retenu. `think=False` indispensable (qwen3
   raisonne et renvoyait des réponses vides).
+- Extraction des articles (`nm`/`cnt`/`price`, notebook 03b) : few-shot F1 prix 0,81,
+  F1 nom+prix 0,58 (le nom est bruité par l'OCR), quantité fiable (acc ~0,89). CORD n'a
+  **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
 
 ## Installation
 1. Créer/activer le venv `venv_expense_assistant`.

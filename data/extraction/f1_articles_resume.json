@@ -1,0 +1,20 @@
+{
+  "regles": {
+    "f1_nom_prix": 0.441,
+    "f1_nom_qte_prix": 0.406,
+    "f1_prix": 0.589,
+    "acc_qte": 0.92
+  },
+  "zeroshot": {
+    "f1_nom_prix": 0.503,
+    "f1_nom_qte_prix": 0.423,
+    "f1_prix": 0.768,
+    "acc_qte": 0.842
+  },
+  "fewshot": {
+    "f1_nom_prix": 0.578,
+    "f1_nom_qte_prix": 0.516,
+    "f1_prix": 0.809,
+    "acc_qte": 0.893
+  }
+}

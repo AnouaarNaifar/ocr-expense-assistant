@@ -1,5 +1,41 @@
 # Journal de bord
 
+## Étape 3b — Extraction des articles (menu) (29/11/2026)
+
+**Objectif :** extension de l'étape 3 — extraire la **liste des articles** (`nm`, `cnt`,
+`price`) depuis le texte OCR vision, pour enrichir les futurs rapports (analyse par article).
+Notebook **séparé** (`03b_extraction_articles.ipynb`) pour ne pas mélanger les comparatifs.
+
+**Tâches réalisées :**
+- 3 approches (règles / zero-shot / few-shot `qwen3`) produisant une **liste** d'articles.
+- **F1 de liste** par appariement multiset, en plusieurs vues : nom+prix, nom+qté+prix,
+  prix seul, + **accuracy quantité** (sur articles déjà appariés).
+- Sorties `data/extraction/articles_{zeroshot,fewshot}.jsonl` + `f1_articles_resume.json`.
+
+**Résultats :**
+
+| Approche | F1 nom+prix | F1 nom+qté+prix | F1 prix | acc qté |
+|---|---|---|---|---|
+| Règles | 0,44 | 0,41 | 0,59 | 0,92 |
+| Zero-shot | 0,50 | 0,42 | 0,77 | 0,84 |
+| **Few-shot** | **0,58** | **0,52** | **0,81** | 0,89 |
+
+→ Few-shot gagne (comme pour l'en-tête). Le **prix** s'extrait bien (0,81) ; le **nom** est
+le maillon faible (bruit OCR sur les libellés). La **quantité est fiable** (acc 0,84–0,92).
+
+**Décisions / notes :**
+- JSON imbriqué (liste) → parsing du 1er `{` au dernier `}` ; `num_predict=800` (listes longues).
+- **F1 « prix seul »** = vue la plus pertinente pour l'analyse de dépenses (ce qui compte =
+  les montants, pas le libellé exact).
+- Exemples few-shot écrits à la main (hors test) → pas de fuite.
+
+**Validations cochées :**
+- [x] 3 approches implémentées, F1 de liste + accuracy quantité
+- [x] résultats sauvegardés (`data/extraction/articles_*`)
+- [x] few-shot identifié comme meilleure approche
+
+**Tag :** `etape-3b`
+
 ## Étape 3 — Extraction des champs : règles / zero-shot / few-shot (27/11/2026)
 
 **Objectif :** à partir du texte OCR vision (étape 2b), extraire 3 montants d'en-tête
