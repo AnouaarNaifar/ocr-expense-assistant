@@ -5,6 +5,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 ## Avancement
 
+> 📄 Synthèse des résultats + **approches retenues** : **[`deliverable.md`](deliverable.md)**.
 > 📓 Le détail complet de chaque étape (objectifs, essais, décisions et pourquoi, problèmes
 > rencontrés, validations) est consigné dans **[`docs/JOURNAL.md`](docs/JOURNAL.md)**.
 > Concepts clés du pipeline (lecture vs extraction, architectures) :
