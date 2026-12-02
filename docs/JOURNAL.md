@@ -1,5 +1,41 @@
 # Journal de bord
 
+## Mise à jour du projet (02/12/2026)
+
+> Décisions de cadrage pour l'étape 4 (base + synthétique + classification). Détail complet
+> dans le **Claude Doc du projet** (onglets « Notes et questions » et « Tickets synthétiques
+> de courses »). Les tickets synthétiques sont présents dans **`synthetic_receipts/`**
+> (`gen_tickets.py`, `ground_truth.json`, `images/`, 6,6 Mo) ; la base SQLite reste à
+> construire à l'étape 4.
+
+- **Historique synthétique simplifié** : un seul profil, « père de famille » (graine fixée,
+  tendance, saisonnalité, bruit, 12 à 24 mois). Plus de comparaison multi-profils. Les
+  rapports passent de 9 à 6 (6 mois différents).
+- **Tickets de courses synthétiques** : 60 images (`synth_000` à `synth_059`) générées par
+  `gen_tickets.py` (graine 42), avec `ground_truth.json` au format `gt_parse` de CORD et,
+  par article, la **catégorie**. Magasins fictifs, dates, prix en **TND écrits en millimes**
+  (1,300 = 1300, compatible avec `to_int`). Totaux vérifiés.
+- **Règles d'enrichissement des données :**
+  1. Les **métriques officielles** (CER, WER, F1) restent calculées sur le **test de CORD uniquement**.
+  2. Tout champ synthétique est **étiqueté** (`source = 'synthetique'` dans la base, `date_source`).
+  3. **Reproductibilité** : graine fixe, logique de génération documentée.
+  4. **Table de provenance** dans le rapport : quel champ est réel, synthétique ou classifié.
+- Les tickets synthétiques **entrent dans la base SQLite** (démo, rapports, questions,
+  prévision), **mais pas dans les mesures officielles**. Un tableau d'évaluation à part est
+  possible, étiqueté synthétique.
+- **Pas de nouveau split** : on garde les splits de CORD (800/100/100) ; les synthétiques
+  forment un jeu séparé. Un split ne servirait que pour un **classifieur entraîné** à l'étape
+  4, et porterait sur les articles étiquetés (150/50).
+- **Couverture CORD** : surtout restauration et petit commerce indonésiens (IDR) →
+  l'alimentaire doit être découpé finement dans la taxonomie de l'étape 4 ; **transport,
+  santé, loisirs** ne peuvent venir que du **synthétique**.
+- **Rappels déjà actés** : `src/pipeline.py` expose `process(image)` pour l'application
+  (nouveaux tickets), les résultats des 100 tickets d'éval restent en cache ; **SQLite**
+  plutôt que JSON direct (agrégations, jointures, texte→SQL).
+- **À noter pour le rapport** : `train` (800) et `validation` (100) ne sont pas utilisés ;
+  les exemples few-shot ont été écrits à la main ; le prompt a été réglé **sans** jeu de
+  développement séparé.
+
 ## Étape 3b — Extraction des articles (menu) (29/11/2026)
 
 **Objectif :** extension de l'étape 3 — extraire la **liste des articles** (`nm`, `cnt`,

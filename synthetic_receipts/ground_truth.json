@@ -1,0 +1,4714 @@
+[
+ {
+  "image": "synth_000.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "2.000",
+      "price": "44,000",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "2.000",
+      "price": "19,600",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "2",
+      "price": "1,600",
+      "unitprice": "0,800"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "65,450",
+     "cashprice": "65,450",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-02-27",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_001.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "ORANGES KG",
+      "cnt": "0.500",
+      "price": "1,300",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "2",
+      "price": "9,000",
+      "unitprice": "4,500"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "10,550",
+     "cashprice": "10,550",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "0,740"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-08-05",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_002.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "2",
+      "price": "3,400",
+      "unitprice": "1,700"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "1",
+      "price": "3,400"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.250",
+      "price": "12,250",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "3",
+      "price": "0,750",
+      "unitprice": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "19,800",
+     "cashprice": "19,800",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-02-05",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_003.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "2.500",
+      "price": "24,500",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     }
+    ],
+    "total": {
+     "total_price": "26,900",
+     "cashprice": "26,900",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-04-23",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_004.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     },
+     {
+      "nm": "CONCENTRE TOMATE 400G",
+      "cnt": "3",
+      "price": "4,800",
+      "unitprice": "1,600"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "0.750",
+      "price": "7,350",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "3",
+      "price": "5,400",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.500",
+      "price": "33,000",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "2",
+      "price": "13,000",
+      "unitprice": "6,500"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "2",
+      "price": "3,800",
+      "unitprice": "1,900"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "2",
+      "price": "8,400",
+      "unitprice": "4,200"
+     }
+    ],
+    "total": {
+     "total_price": "86,750",
+     "cashprice": "90,000",
+     "changeprice": "3,250"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-10-27",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "CONCENTRE TOMATE 400G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_005.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "SAVON 100G",
+      "cnt": "3",
+      "price": "3,300",
+      "unitprice": "1,100"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     }
+    ],
+    "total": {
+     "total_price": "8,800",
+     "cashprice": "10,000",
+     "changeprice": "1,200"
+    },
+    "sub_total": {
+     "tax_price": "0,620"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-05-15",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_006.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "CROISSANT",
+      "cnt": "2",
+      "price": "1,600",
+      "unitprice": "0,800"
+     },
+     {
+      "nm": "DENTIFRICE 75ML",
+      "cnt": "2",
+      "price": "6,600",
+      "unitprice": "3,300"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "1",
+      "price": "3,100"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "2",
+      "price": "9,800",
+      "unitprice": "4,900"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "3",
+      "price": "2,850",
+      "unitprice": "0,950"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "3",
+      "price": "10,200",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "1",
+      "price": "1,100"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "3",
+      "price": "9,600",
+      "unitprice": "3,200"
+     }
+    ],
+    "total": {
+     "total_price": "44,850",
+     "cashprice": "45,000",
+     "changeprice": "0,150"
+    },
+    "sub_total": {
+     "tax_price": "3,140"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-09-06",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "DENTIFRICE 75ML",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_007.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "2",
+      "price": "4,800",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "1",
+      "price": "4,500"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     }
+    ],
+    "total": {
+     "total_price": "11,100",
+     "cashprice": "11,100",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-11-20",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_008.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "1",
+      "price": "4,500"
+     }
+    ],
+    "total": {
+     "total_price": "10,900",
+     "cashprice": "15,000",
+     "changeprice": "4,100"
+    },
+    "sub_total": {
+     "tax_price": "0,760"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-01-28",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_009.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "1",
+      "price": "3,100"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "1.250",
+      "price": "3,250",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "2",
+      "price": "3,000",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "1",
+      "price": "1,900"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "2.000",
+      "price": "9,600",
+      "unitprice": "4,800"
+     }
+    ],
+    "total": {
+     "total_price": "29,850",
+     "cashprice": "30,000",
+     "changeprice": "0,150"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-05-02",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_010.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "2.000",
+      "price": "3,000",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "1",
+      "price": "2,300"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "2",
+      "price": "9,800",
+      "unitprice": "4,900"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "2",
+      "price": "3,000",
+      "unitprice": "1,500"
+     }
+    ],
+    "total": {
+     "total_price": "36,500",
+     "cashprice": "36,500",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "2,560"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-09-02",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_011.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "1.250",
+      "price": "3,250",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "3",
+      "price": "2,400",
+      "unitprice": "0,800"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "1",
+      "price": "1,100"
+     },
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "1.500",
+      "price": "1,800",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "3",
+      "price": "7,200",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "2",
+      "price": "1,800",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "1",
+      "price": "2,300"
+     }
+    ],
+    "total": {
+     "total_price": "28,300",
+     "cashprice": "30,000",
+     "changeprice": "1,700"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "EPICERIE DU COIN",
+   "date": "2026-02-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_012.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OEUFS x12",
+      "cnt": "1",
+      "price": "3,400"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "1",
+      "price": "2,300"
+     }
+    ],
+    "total": {
+     "total_price": "5,700",
+     "cashprice": "10,000",
+     "changeprice": "4,300"
+    },
+    "sub_total": {
+     "tax_price": "0,400"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "EPICERIE DU COIN",
+   "date": "2026-09-16",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_013.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "2",
+      "price": "2,800",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "2.500",
+      "price": "6,500",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.250",
+      "price": "27,500",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "39,700",
+     "cashprice": "40,000",
+     "changeprice": "0,300"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-03-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_014.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "2",
+      "price": "2,800",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "1",
+      "price": "2,500"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.000",
+      "price": "9,800",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "1",
+      "price": "1,300"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "1",
+      "price": "4,500"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "3",
+      "price": "0,750",
+      "unitprice": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "22,550",
+     "cashprice": "25,000",
+     "changeprice": "2,450"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-08-29",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_015.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.500",
+      "price": "7,200",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "3",
+      "price": "7,200",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "3",
+      "price": "4,200",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "2.000",
+      "price": "5,200",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "3",
+      "price": "3,900",
+      "unitprice": "1,300"
+     }
+    ],
+    "total": {
+     "total_price": "34,100",
+     "cashprice": "35,000",
+     "changeprice": "0,900"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-11-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_016.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "1.000",
+      "price": "1,200",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "1",
+      "price": "2,500"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "2",
+      "price": "1,900",
+      "unitprice": "0,950"
+     },
+     {
+      "nm": "EAU MINERALE 1.5L",
+      "cnt": "2",
+      "price": "1,400",
+      "unitprice": "0,700"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "2",
+      "price": "2,600",
+      "unitprice": "1,300"
+     }
+    ],
+    "total": {
+     "total_price": "11,800",
+     "cashprice": "15,000",
+     "changeprice": "3,200"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-04-09",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "EAU MINERALE 1.5L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_017.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.250",
+      "price": "2,250",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "2",
+      "price": "3,800",
+      "unitprice": "1,900"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.250",
+      "price": "27,500",
+      "unitprice": "22,000"
+     }
+    ],
+    "total": {
+     "total_price": "35,950",
+     "cashprice": "40,000",
+     "changeprice": "4,050"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-06-08",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_018.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "2",
+      "price": "1,800",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "1",
+      "price": "0,800"
+     },
+     {
+      "nm": "DENTIFRICE 75ML",
+      "cnt": "2",
+      "price": "6,600",
+      "unitprice": "3,300"
+     }
+    ],
+    "total": {
+     "total_price": "28,200",
+     "cashprice": "30,000",
+     "changeprice": "1,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-08-26",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "DENTIFRICE 75ML",
+     "categorie": "hygiene"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_019.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "1",
+      "price": "1,500"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "1",
+      "price": "1,700"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.500",
+      "price": "33,000",
+      "unitprice": "22,000"
+     }
+    ],
+    "total": {
+     "total_price": "38,000",
+     "cashprice": "38,000",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "2,660"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-09-06",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_020.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "3",
+      "price": "19,500",
+      "unitprice": "6,500"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "2",
+      "price": "2,600",
+      "unitprice": "1,300"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "2",
+      "price": "2,200",
+      "unitprice": "1,100"
+     },
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "0.750",
+      "price": "0,900",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.250",
+      "price": "2,250",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "DENTIFRICE 75ML",
+      "cnt": "1",
+      "price": "3,300"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.000",
+      "price": "4,800",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "1.250",
+      "price": "3,250",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "2",
+      "price": "1,900",
+      "unitprice": "0,950"
+     }
+    ],
+    "total": {
+     "total_price": "50,000",
+     "cashprice": "50,000",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "3,500"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-01-11",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "DENTIFRICE 75ML",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_021.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "1.000",
+      "price": "1,200",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.000",
+      "price": "4,800",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "2.500",
+      "price": "3,750",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.000",
+      "price": "9,800",
+      "unitprice": "9,800"
+     }
+    ],
+    "total": {
+     "total_price": "30,650",
+     "cashprice": "35,000",
+     "changeprice": "4,350"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-11-26",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_022.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "ORANGES KG",
+      "cnt": "2.500",
+      "price": "6,500",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "1",
+      "price": "9,500"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "1",
+      "price": "3,200"
+     }
+    ],
+    "total": {
+     "total_price": "19,200",
+     "cashprice": "20,000",
+     "changeprice": "0,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-03-06",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_023.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "3",
+      "price": "2,700",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "1",
+      "price": "1,400"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "2",
+      "price": "4,600",
+      "unitprice": "2,300"
+     }
+    ],
+    "total": {
+     "total_price": "11,100",
+     "cashprice": "11,100",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-05-05",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_024.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "2",
+      "price": "1,900",
+      "unitprice": "0,950"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "2",
+      "price": "2,400",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.500",
+      "price": "33,000",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "EAU MINERALE 1.5L",
+      "cnt": "3",
+      "price": "2,100",
+      "unitprice": "0,700"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "1",
+      "price": "0,800"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.250",
+      "price": "12,250",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "1",
+      "price": "6,500"
+     }
+    ],
+    "total": {
+     "total_price": "81,250",
+     "cashprice": "85,000",
+     "changeprice": "3,750"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-08-27",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "EAU MINERALE 1.5L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_025.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "1",
+      "price": "1,900"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "3",
+      "price": "10,200",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "2",
+      "price": "3,400",
+      "unitprice": "1,700"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.250",
+      "price": "6,000",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "2",
+      "price": "2,800",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "2",
+      "price": "6,200",
+      "unitprice": "3,100"
+     }
+    ],
+    "total": {
+     "total_price": "31,400",
+     "cashprice": "35,000",
+     "changeprice": "3,600"
+    },
+    "sub_total": {
+     "tax_price": "2,200"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-11-27",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_026.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "DENTIFRICE 75ML",
+      "cnt": "1",
+      "price": "3,300"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "1",
+      "price": "1,700"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "0.750",
+      "price": "3,600",
+      "unitprice": "4,800"
+     }
+    ],
+    "total": {
+     "total_price": "8,850",
+     "cashprice": "10,000",
+     "changeprice": "1,150"
+    },
+    "sub_total": {
+     "tax_price": "0,620"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-04-21",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "DENTIFRICE 75ML",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_027.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "2",
+      "price": "6,200",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "2",
+      "price": "3,600",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "3",
+      "price": "6,600",
+      "unitprice": "2,200"
+     }
+    ],
+    "total": {
+     "total_price": "17,300",
+     "cashprice": "17,300",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-06-24",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_028.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "0.500",
+      "price": "1,300",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "1",
+      "price": "1,200"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "1",
+      "price": "1,100"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "2",
+      "price": "1,600",
+      "unitprice": "0,800"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "2",
+      "price": "9,000",
+      "unitprice": "4,500"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "3",
+      "price": "7,200",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "2",
+      "price": "1,800",
+      "unitprice": "0,900"
+     }
+    ],
+    "total": {
+     "total_price": "34,700",
+     "cashprice": "34,700",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "2,430"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "EPICERIE DU COIN",
+   "date": "2026-10-29",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_029.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "2",
+      "price": "8,400",
+      "unitprice": "4,200"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "2.000",
+      "price": "3,000",
+      "unitprice": "1,500"
+     }
+    ],
+    "total": {
+     "total_price": "13,200",
+     "cashprice": "15,000",
+     "changeprice": "1,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-03-18",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_030.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.500",
+      "price": "14,700",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "1",
+      "price": "1,900"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "1",
+      "price": "0,950"
+     }
+    ],
+    "total": {
+     "total_price": "17,550",
+     "cashprice": "20,000",
+     "changeprice": "2,450"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "EPICERIE DU COIN",
+   "date": "2026-11-06",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_031.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "2.500",
+      "price": "3,750",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "1",
+      "price": "0,800"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     }
+    ],
+    "total": {
+     "total_price": "42,050",
+     "cashprice": "45,000",
+     "changeprice": "2,950"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-09-11",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_032.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.250",
+      "price": "27,500",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "0.500",
+      "price": "0,750",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "3",
+      "price": "7,500",
+      "unitprice": "2,500"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "1",
+      "price": "0,950"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "2",
+      "price": "2,600",
+      "unitprice": "1,300"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "1.000",
+      "price": "2,600",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "2",
+      "price": "4,800",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "3",
+      "price": "2,700",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     }
+    ],
+    "total": {
+     "total_price": "62,900",
+     "cashprice": "65,000",
+     "changeprice": "2,100"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-09-06",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_033.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "2",
+      "price": "9,800",
+      "unitprice": "4,900"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.000",
+      "price": "1,800",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "1",
+      "price": "1,500"
+     }
+    ],
+    "total": {
+     "total_price": "18,100",
+     "cashprice": "20,000",
+     "changeprice": "1,900"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-05-17",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_034.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "SAVON 100G",
+      "cnt": "2",
+      "price": "2,200",
+      "unitprice": "1,100"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "1",
+      "price": "4,500"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     }
+    ],
+    "total": {
+     "total_price": "7,200",
+     "cashprice": "7,200",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-03-19",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_035.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "3",
+      "price": "7,200",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.250",
+      "price": "27,500",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "1",
+      "price": "1,200"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "3",
+      "price": "13,500",
+      "unitprice": "4,500"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "2.000",
+      "price": "3,600",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     }
+    ],
+    "total": {
+     "total_price": "55,700",
+     "cashprice": "60,000",
+     "changeprice": "4,300"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-10-01",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_036.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "0.500",
+      "price": "11,000",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "2",
+      "price": "9,800",
+      "unitprice": "4,900"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.000",
+      "price": "1,800",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "3",
+      "price": "2,700",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "1.500",
+      "price": "14,700",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "1",
+      "price": "1,200"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "1",
+      "price": "0,800"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "1",
+      "price": "2,300"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "2",
+      "price": "9,000",
+      "unitprice": "4,500"
+     }
+    ],
+    "total": {
+     "total_price": "72,300",
+     "cashprice": "75,000",
+     "changeprice": "2,700"
+    },
+    "sub_total": {
+     "tax_price": "5,060"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-11-09",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_037.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "3",
+      "price": "12,600",
+      "unitprice": "4,200"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "1",
+      "price": "4,900"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "2",
+      "price": "3,400",
+      "unitprice": "1,700"
+     },
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "1",
+      "price": "6,500"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "3",
+      "price": "6,600",
+      "unitprice": "2,200"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "3",
+      "price": "2,700",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "3",
+      "price": "7,500",
+      "unitprice": "2,500"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "3",
+      "price": "28,500",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "2.500",
+      "price": "3,000",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "1",
+      "price": "1,500"
+     }
+    ],
+    "total": {
+     "total_price": "77,200",
+     "cashprice": "80,000",
+     "changeprice": "2,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-07-22",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_038.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "2.000",
+      "price": "3,000",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "1",
+      "price": "3,200"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "1",
+      "price": "3,100"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "2",
+      "price": "3,400",
+      "unitprice": "1,700"
+     }
+    ],
+    "total": {
+     "total_price": "12,700",
+     "cashprice": "12,700",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-07-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_039.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "0.750",
+      "price": "7,350",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "1",
+      "price": "1,900"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "3",
+      "price": "3,600",
+      "unitprice": "1,200"
+     }
+    ],
+    "total": {
+     "total_price": "22,650",
+     "cashprice": "25,000",
+     "changeprice": "2,350"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-05-15",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_040.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "EAU MINERALE 1.5L",
+      "cnt": "2",
+      "price": "1,400",
+      "unitprice": "0,700"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "1",
+      "price": "4,900"
+     }
+    ],
+    "total": {
+     "total_price": "6,800",
+     "cashprice": "10,000",
+     "changeprice": "3,200"
+    },
+    "sub_total": {
+     "tax_price": "0,480"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "EPICERIE DU COIN",
+   "date": "2026-10-04",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "EAU MINERALE 1.5L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_041.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "2",
+      "price": "3,800",
+      "unitprice": "1,900"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "2",
+      "price": "9,000",
+      "unitprice": "4,500"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "1",
+      "price": "1,700"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "2",
+      "price": "0,500",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "1",
+      "price": "2,400"
+     },
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "1",
+      "price": "6,500"
+     }
+    ],
+    "total": {
+     "total_price": "33,000",
+     "cashprice": "33,000",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-02-16",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_042.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "2",
+      "price": "6,200",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "2",
+      "price": "3,000",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "CONCENTRE TOMATE 400G",
+      "cnt": "1",
+      "price": "1,600"
+     }
+    ],
+    "total": {
+     "total_price": "10,800",
+     "cashprice": "10,800",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-09-27",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "CONCENTRE TOMATE 400G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_043.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.250",
+      "price": "2,250",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "2",
+      "price": "3,600",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "CROISSANT",
+      "cnt": "2",
+      "price": "1,600",
+      "unitprice": "0,800"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "1",
+      "price": "0,950"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "2",
+      "price": "2,400",
+      "unitprice": "1,200"
+     }
+    ],
+    "total": {
+     "total_price": "10,800",
+     "cashprice": "15,000",
+     "changeprice": "4,200"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-02-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "CROISSANT",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_044.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OEUFS x6",
+      "cnt": "3",
+      "price": "5,400",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "1",
+      "price": "3,400"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "1",
+      "price": "1,100"
+     },
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "2",
+      "price": "4,800",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "0.500",
+      "price": "1,300",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "2",
+      "price": "8,400",
+      "unitprice": "4,200"
+     },
+     {
+      "nm": "CONCENTRE TOMATE 400G",
+      "cnt": "2",
+      "price": "3,200",
+      "unitprice": "1,600"
+     }
+    ],
+    "total": {
+     "total_price": "27,600",
+     "cashprice": "30,000",
+     "changeprice": "2,400"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-05-11",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "CONCENTRE TOMATE 400G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_045.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "2",
+      "price": "1,800",
+      "unitprice": "0,900"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "3",
+      "price": "2,850",
+      "unitprice": "0,950"
+     },
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "2.500",
+      "price": "24,500",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "JUS ORANGE 1L",
+      "cnt": "3",
+      "price": "6,900",
+      "unitprice": "2,300"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "1",
+      "price": "1,900"
+     }
+    ],
+    "total": {
+     "total_price": "37,950",
+     "cashprice": "37,950",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "2,660"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-06-29",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "JUS ORANGE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_046.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "0.500",
+      "price": "0,750",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "CONCENTRE TOMATE 400G",
+      "cnt": "1",
+      "price": "1,600"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "1",
+      "price": "2,500"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "2",
+      "price": "2,400",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "1",
+      "price": "3,400"
+     }
+    ],
+    "total": {
+     "total_price": "10,650",
+     "cashprice": "10,650",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-07-12",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "CONCENTRE TOMATE 400G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_047.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "1",
+      "price": "1,300"
+     },
+     {
+      "nm": "ORANGES KG",
+      "cnt": "1.000",
+      "price": "2,600",
+      "unitprice": "2,600"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.000",
+      "price": "1,800",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     },
+     {
+      "nm": "CAFE MOULU 250G",
+      "cnt": "1",
+      "price": "6,500"
+     }
+    ],
+    "total": {
+     "total_price": "16,650",
+     "cashprice": "20,000",
+     "changeprice": "3,350"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE AL AMAL",
+   "date": "2026-06-07",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "ORANGES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "CAFE MOULU 250G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_048.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "2",
+      "price": "4,400",
+      "unitprice": "2,200"
+     },
+     {
+      "nm": "EAU MINERALE 1.5L",
+      "cnt": "3",
+      "price": "2,100",
+      "unitprice": "0,700"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "1",
+      "price": "1,700"
+     },
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.250",
+      "price": "6,000",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "1",
+      "price": "1,300"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "0.750",
+      "price": "1,120",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "DENTIFRICE 75ML",
+      "cnt": "2",
+      "price": "6,600",
+      "unitprice": "3,300"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     }
+    ],
+    "total": {
+     "total_price": "39,220",
+     "cashprice": "40,000",
+     "changeprice": "0,780"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-06-10",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "EAU MINERALE 1.5L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "DENTIFRICE 75ML",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_049.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "0.750",
+      "price": "3,600",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "OIGNONS KG",
+      "cnt": "2.500",
+      "price": "3,000",
+      "unitprice": "1,200"
+     }
+    ],
+    "total": {
+     "total_price": "13,000",
+     "cashprice": "13,000",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-03-17",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "OIGNONS KG",
+     "categorie": "fruits et legumes"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_050.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BEURRE 250G",
+      "cnt": "1",
+      "price": "4,200"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "2",
+      "price": "2,800",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "2",
+      "price": "2,200",
+      "unitprice": "1,100"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     }
+    ],
+    "total": {
+     "total_price": "11,000",
+     "cashprice": "15,000",
+     "changeprice": "4,000"
+    },
+    "sub_total": {
+     "tax_price": "0,770"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-08-15",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BEURRE 250G",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_051.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "BAGUETTE",
+      "cnt": "1",
+      "price": "0,250"
+     },
+     {
+      "nm": "HUILE TOURNESOL 1L",
+      "cnt": "3",
+      "price": "13,500",
+      "unitprice": "4,500"
+     },
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "THON HUILE 160G",
+      "cnt": "2",
+      "price": "6,400",
+      "unitprice": "3,200"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "2",
+      "price": "2,400",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "PAPIER TOILETTE x6",
+      "cnt": "2",
+      "price": "9,800",
+      "unitprice": "4,900"
+     },
+     {
+      "nm": "YAOURT NATURE x4",
+      "cnt": "2",
+      "price": "3,800",
+      "unitprice": "1,900"
+     }
+    ],
+    "total": {
+     "total_price": "42,950",
+     "cashprice": "45,000",
+     "changeprice": "2,050"
+    },
+    "sub_total": {
+     "tax_price": "3,010"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-09-14",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "HUILE TOURNESOL 1L",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "THON HUILE 160G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PAPIER TOILETTE x6",
+     "categorie": "hygiene"
+    },
+    {
+     "nm": "YAOURT NATURE x4",
+     "categorie": "produits laitiers"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_052.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OEUFS x12",
+      "cnt": "1",
+      "price": "3,400"
+     },
+     {
+      "nm": "TOMATES KG",
+      "cnt": "1.500",
+      "price": "2,700",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "3",
+      "price": "4,200",
+      "unitprice": "1,400"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "1",
+      "price": "2,500"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "1",
+      "price": "2,200"
+     }
+    ],
+    "total": {
+     "total_price": "15,000",
+     "cashprice": "20,000",
+     "changeprice": "5,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-11-05",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "TOMATES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_053.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "2",
+      "price": "3,400",
+      "unitprice": "1,700"
+     },
+     {
+      "nm": "BAGUETTE",
+      "cnt": "3",
+      "price": "0,750",
+      "unitprice": "0,250"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "2",
+      "price": "2,200",
+      "unitprice": "1,100"
+     }
+    ],
+    "total": {
+     "total_price": "6,350",
+     "cashprice": "6,350",
+     "changeprice": "0,000"
+    },
+    "sub_total": {
+     "tax_price": "0,440"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-04-26",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "BAGUETTE",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_054.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "POULET ENTIER KG",
+      "cnt": "2.500",
+      "price": "24,500",
+      "unitprice": "9,800"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "0.750",
+      "price": "16,500",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "1",
+      "price": "2,500"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     },
+     {
+      "nm": "THE VERT 100G",
+      "cnt": "2",
+      "price": "4,400",
+      "unitprice": "2,200"
+     },
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "SAVON 100G",
+      "cnt": "2",
+      "price": "2,200",
+      "unitprice": "1,100"
+     }
+    ],
+    "total": {
+     "total_price": "78,400",
+     "cashprice": "80,000",
+     "changeprice": "1,600"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "SUPERETTE LES DELICES",
+   "date": "2026-08-16",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "POULET ENTIER KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "THE VERT 100G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "SAVON 100G",
+     "categorie": "hygiene"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_055.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "OEUFS x12",
+      "cnt": "2",
+      "price": "6,800",
+      "unitprice": "3,400"
+     },
+     {
+      "nm": "POMMES DE TERRE KG",
+      "cnt": "0.750",
+      "price": "1,120",
+      "unitprice": "1,500"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "2",
+      "price": "1,900",
+      "unitprice": "0,950"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "1",
+      "price": "1,500"
+     }
+    ],
+    "total": {
+     "total_price": "11,320",
+     "cashprice": "11,320",
+     "changeprice": "0,000"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-09-22",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "OEUFS x12",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "POMMES DE TERRE KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_056.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "3",
+      "price": "7,200",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "COUSCOUS 1KG",
+      "cnt": "1",
+      "price": "1,700"
+     },
+     {
+      "nm": "LIQUIDE VAISSELLE 500ML",
+      "cnt": "3",
+      "price": "9,300",
+      "unitprice": "3,100"
+     }
+    ],
+    "total": {
+     "total_price": "18,200",
+     "cashprice": "20,000",
+     "changeprice": "1,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARKET LA PALMERAIE",
+   "date": "2026-06-21",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "COUSCOUS 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LIQUIDE VAISSELLE 500ML",
+     "categorie": "entretien"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_057.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "LESSIVE LIQUIDE 2L",
+      "cnt": "2",
+      "price": "19,000",
+      "unitprice": "9,500"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "2",
+      "price": "3,600",
+      "unitprice": "1,800"
+     },
+     {
+      "nm": "PAIN COMPLET",
+      "cnt": "1",
+      "price": "0,900"
+     },
+     {
+      "nm": "EAU MINERALE 1.5L",
+      "cnt": "3",
+      "price": "2,100",
+      "unitprice": "0,700"
+     },
+     {
+      "nm": "LIMONADE 1L",
+      "cnt": "1",
+      "price": "1,500"
+     },
+     {
+      "nm": "VIANDE HACHEE KG",
+      "cnt": "1.000",
+      "price": "22,000",
+      "unitprice": "22,000"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     },
+     {
+      "nm": "PATES SPAGHETTI 500G",
+      "cnt": "1",
+      "price": "0,950"
+     },
+     {
+      "nm": "LAIT DEMI-ECREME 1L",
+      "cnt": "2",
+      "price": "2,600",
+      "unitprice": "1,300"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "1",
+      "price": "1,200"
+     }
+    ],
+    "total": {
+     "total_price": "58,850",
+     "cashprice": "60,000",
+     "changeprice": "1,150"
+    },
+    "sub_total": {
+     "tax_price": "4,120"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-05-03",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "LESSIVE LIQUIDE 2L",
+     "categorie": "entretien"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    },
+    {
+     "nm": "PAIN COMPLET",
+     "categorie": "boulangerie"
+    },
+    {
+     "nm": "EAU MINERALE 1.5L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "LIMONADE 1L",
+     "categorie": "boissons"
+    },
+    {
+     "nm": "VIANDE HACHEE KG",
+     "categorie": "viande et poisson"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "PATES SPAGHETTI 500G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "LAIT DEMI-ECREME 1L",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_058.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "HARISSA 380G",
+      "cnt": "1",
+      "price": "1,400"
+     },
+     {
+      "nm": "OEUFS x6",
+      "cnt": "1",
+      "price": "1,800"
+     }
+    ],
+    "total": {
+     "total_price": "3,200",
+     "cashprice": "5,000",
+     "changeprice": "1,800"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MARCHE FRAIS DU CENTRE",
+   "date": "2026-07-11",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "HARISSA 380G",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "OEUFS x6",
+     "categorie": "produits frais"
+    }
+   ]
+  }
+ },
+ {
+  "image": "synth_059.jpg",
+  "ground_truth": {
+   "gt_parse": {
+    "menu": [
+     {
+      "nm": "FROMAGE TRIANGLES x8",
+      "cnt": "2",
+      "price": "4,800",
+      "unitprice": "2,400"
+     },
+     {
+      "nm": "BANANES KG",
+      "cnt": "1.250",
+      "price": "6,000",
+      "unitprice": "4,800"
+     },
+     {
+      "nm": "SUCRE 1KG",
+      "cnt": "2",
+      "price": "2,400",
+      "unitprice": "1,200"
+     },
+     {
+      "nm": "RIZ 1KG",
+      "cnt": "2",
+      "price": "5,000",
+      "unitprice": "2,500"
+     }
+    ],
+    "total": {
+     "total_price": "18,200",
+     "cashprice": "20,000",
+     "changeprice": "1,800"
+    },
+    "sub_total": {
+     "tax_price": "1,270"
+    }
+   }
+  },
+  "synthetic_meta": {
+   "magasin": "MINI MARCHE EL BARAKA",
+   "date": "2026-08-23",
+   "devise": "TND",
+   "unite_prix": "millimes",
+   "source": "synthetique",
+   "seed": 42,
+   "categories": [
+    {
+     "nm": "FROMAGE TRIANGLES x8",
+     "categorie": "produits laitiers"
+    },
+    {
+     "nm": "BANANES KG",
+     "categorie": "fruits et legumes"
+    },
+    {
+     "nm": "SUCRE 1KG",
+     "categorie": "epicerie"
+    },
+    {
+     "nm": "RIZ 1KG",
+     "categorie": "epicerie"
+    }
+   ]
+  }
+ }
+]
