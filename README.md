@@ -9,6 +9,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 > rencontrés, validations) est consigné dans **[`docs/JOURNAL.md`](docs/JOURNAL.md)**.
 > Concepts clés du pipeline (lecture vs extraction, architectures) :
 > **[`docs/pipeline_concepts.md`](docs/pipeline_concepts.md)**.
+> Couverture du programme de cours (IA Gen + NLP) : **[`docs/couverture_cours.md`](docs/couverture_cours.md)**.
 
 | Étape | Sujet | État |
 |---|---|---|
@@ -16,7 +17,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 1 | Exploration CORD | ✅ |
 | 2 | OCR léger (Tesseract) | ✅ |
 | 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
-| 4 | SQLite + synthétique + classification | ⬜ |
+| 4 | SQLite + synthétique + classification | 🚧 en cours |
 | 5 | Rapports + vérif chiffres + Q&A | ⬜ |
 | 6 | Prévision + Streamlit | ⬜ |
 | 7 | Finalisation (tests, gel v1.0) | ⬜ |
@@ -37,6 +38,10 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - Extraction des articles (`nm`/`cnt`/`price`, notebook 03b) : few-shot F1 prix 0,81,
   F1 nom+prix 0,58 (le nom est bruité par l'OCR), quantité fiable (acc ~0,89). CORD n'a
   **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
+- **Étape 4 (en cours)** : schéma SQLite créé (`src/db.py` : `user`/`categorie`/`ticket`/`line_item`,
+  montants en millimes, provenance étiquetée) ; taxonomie de 30 catégories seedée +
+  **60 tickets synthétiques chargés** (333 articles) via `src/build_db.py`. Base régénérable
+  (`python src/build_db.py`), non versionnée. Reste : chargement CORD + classification des catégories.
 
 ## Pipeline de bout en bout
 

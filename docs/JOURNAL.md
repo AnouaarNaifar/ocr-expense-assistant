@@ -1,5 +1,36 @@
 # Journal de bord
 
+## Étape 4 — Base SQLite + données (EN COURS, 02/12/2026)
+
+**Objectif :** construire la base de l'application (stockage + rapports + Q&A + prévision)
+et y charger les données, avec provenance étiquetée.
+
+**Fait :**
+- **Schéma SQLite** (`src/db.py`) — 4 tables : `user` (1) ─< `ticket` (N) ─< `line_item` (N)
+  >─ (1) `categorie`. Montants en **entiers (millimes)** ; provenance via `source` /
+  `date_source` / `cat_source` ; index pour les agrégations. Base `data/expenses.db`
+  **régénérable** (gitignorée), script versionné.
+- **Taxonomie** (`src/build_db.py`) : 30 catégories en français sur 7 groupes (Courses,
+  Vêtements, Maison, Transport, Santé, Loisirs, Autre) — vocabulaire contrôlé validé.
+- **Utilisateur** : profil unique « père de famille ».
+- **Chargement synthétique** : **60 tickets + 333 articles** (catégories = vérité terrain,
+  matching insensible aux accents). Contrôle de cohérence OK (total ticket = somme articles).
+
+**Décisions :**
+- **Une seule langue** pour la taxonomie (français) ; le LLM ne sert **pas** à traduire la
+  taxonomie (dico statique) mais à **classer** les articles **sans** catégorie (CORD).
+- Catégories synthétiques **gardées telles quelles** (`cat_source='synthetique'`), jamais
+  re-classées (ce serait perdre la vérité terrain).
+- `build_db.py` reconstruit tout depuis des sources **versionnées** (sans Ollama) →
+  le collaborateur régénère la base avec `python src/build_db.py`.
+
+**Reste à faire (étape 4) :** charger les 100 tickets CORD (cache extraction) avec date
+synthétique ; **classer** les catégories des articles CORD (`cat_source='classifiee'`).
+
+**Piste cours (voir `docs/couverture_cours.md`) :** classification des catégories en 2
+approches — **TF-IDF + régression logistique** (modèle entraîné, NLP TP1) **vs LLM** — et
+extraction vue comme **NER SpaCy** (NLP TP2). À arbitrer avant de poursuivre.
+
 ## Mise à jour du projet (02/12/2026)
 
 > Décisions de cadrage pour l'étape 4 (base + synthétique + classification). Détail complet
