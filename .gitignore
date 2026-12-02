@@ -16,9 +16,15 @@ __pycache__/
 # Données volumineuses (téléchargées ou régénérables)
 data/raw/
 data/synthetic/
+IA_Gen
+NLP
 
 # Jupyter
 .ipynb_checkpoints/
 
 # Cache disque des réponses LLM
 .cache/
+
+# Supports de cours (matériel de référence, volumineux, non livrable)
+IA_Gen/
+NLP/
