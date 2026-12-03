@@ -38,10 +38,12 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - Extraction des articles (`nm`/`cnt`/`price`, notebook 03b) : few-shot F1 prix 0,81,
   F1 nom+prix 0,58 (le nom est bruité par l'OCR), quantité fiable (acc ~0,89). CORD n'a
   **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
-- **Étape 4 (en cours)** : schéma SQLite créé (`src/db.py` : `user`/`categorie`/`ticket`/`line_item`,
-  montants en millimes, provenance étiquetée) ; taxonomie de 30 catégories seedée +
-  **60 tickets synthétiques chargés** (333 articles) via `src/build_db.py`. Base régénérable
-  (`python src/build_db.py`), non versionnée. Reste : chargement CORD + classification des catégories.
+- **Étape 4 (en cours)** : base SQLite (`user`/`categorie`/`ticket`/`line_item`) + taxonomie
+  **6 postes / 45 catégories** (définitions dans `data/taxonomie.json`). **Dataset synthétique
+  unifié** `data/tickets/` = **160 tickets / 673 articles** (courses 60 + receipts_eval 100),
+  schéma unique, catégories *baked*. Base régénérable : `python src/build_db.py`.
+  **Rôles** : CORD = lecture/extraction (benchmark) · synthétiques = **classification**.
+  Prochain : entraîner un classifieur de catégories (TF-IDF/LogReg vs LLM), puis prédire CORD.
 
 ## Pipeline de bout en bout
 

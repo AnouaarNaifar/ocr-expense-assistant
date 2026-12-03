@@ -10,31 +10,36 @@ et y charger les données, avec provenance étiquetée.
   >─ (1) `categorie`. Montants en **entiers (millimes)** ; provenance via `source` /
   `date_source` / `cat_source` ; index pour les agrégations. Base `data/expenses.db`
   **régénérable** (gitignorée), script versionné.
-- **Taxonomie** (`src/build_db.py`) : 30 catégories en français sur 7 groupes (Courses,
-  Vêtements, Maison, Transport, Santé, Loisirs, Autre) — vocabulaire contrôlé validé.
+- **Taxonomie** (`data/taxonomie.json`) : 45 catégories fines regroupées en **6 postes**
+  (Alimentation, Maison, Transport, Santé, Loisirs, Vêtements & divers) + une **définition**
+  par catégorie. Vue parent = agrégation par `groupe`.
 - **Utilisateur** : profil unique « père de famille ».
-- **Chargement synthétique** : **60 tickets + 333 articles** (catégories = vérité terrain,
-  matching insensible aux accents). Contrôle de cohérence OK (total ticket = somme articles).
-- **2ᵉ lot — `receipts_eval` (v2)** : **100 reçus multi-domaines + 340 articles**, déjà au
-  format CORD `gt_parse`. Catégorie = `meta.domain` (20 domaines vérité terrain, traduits en
-  français → taxonomie étendue à **45 catégories**). Devise **ignorée** (montants bruts).
-  Annotations versionnées (`data/receipts_eval/`, images exclues). Total base : **160 tickets,
-  673 articles**, 0 sans catégorie.
+- **Dataset unifié** `data/tickets/` : fusion des 2 lots synthétiques (courses 60 +
+  receipts_eval 100) = **160 tickets / 673 articles**, **schéma unique** (catégories *baked*
+  par article : `categorie`=groupe, `sous_categorie`=nom fin), images incluses (~21 Mo).
+  Anciens dossiers consolidés/supprimés ; générateur préservé
+  (`scripts/gen_tickets_courses.py`) ; fusion par `scripts/build_unified_dataset.py`.
+- **Chargement** : `src/build_db.py` → un seul loader depuis `data/tickets/` → base 160/673,
+  0 sans catégorie. `data/expenses.db` régénérable (gitignorée).
 
 **Décisions :**
-- **Une seule langue** pour la taxonomie (français) ; le LLM ne sert **pas** à traduire la
-  taxonomie (dico statique) mais à **classer** les articles **sans** catégorie (CORD).
-- Catégories synthétiques **gardées telles quelles** (`cat_source='synthetique'`), jamais
-  re-classées (ce serait perdre la vérité terrain).
-- `build_db.py` reconstruit tout depuis des sources **versionnées** (sans Ollama) →
-  le collaborateur régénère la base avec `python src/build_db.py`.
+- **Taxonomie en français**, vocabulaire contrôlé ; catégories synthétiques = **vérité terrain**.
+- **Architecture séparée** (actée) : **CORD = lecture (OCR) + extraction** (il a `gt_parse`
+  mais pas de catégories) ; **synthétiques = classification** (seuls à avoir les vraies
+  catégories). Les lots ne sont **pas fusionnés** : un **classifieur entraîné sur le
+  synthétique** **prédira** ensuite les catégories de CORD (`cat_source='classifiee'`).
+- Devise conservée mais non convertie ; montants en entiers (plus petite unité).
+- `build_db.py` reconstruit tout depuis des sources **versionnées** (sans Ollama).
 
-**Reste à faire (étape 4) :** charger les 100 tickets CORD (cache extraction) avec date
-synthétique ; **classer** les catégories des articles CORD (`cat_source='classifiee'`).
+**Reste à faire (étape 4, DEMAIN) :**
+- **Entraîner un classifieur de catégories** sur les articles étiquetés (160 synthétiques),
+  split **train/test** : **TF-IDF + régression logistique** (NLP TP1, 1er modèle entraîné du
+  projet) **vs LLM** (comparaison F1).
+- Appliquer le classifieur à **CORD** → catégories prédites ; unifier *ensuite* si besoin.
+- Date CORD : méthode à décider.
 
-**Piste cours (voir `docs/couverture_cours.md`) :** classification des catégories en 2
-approches — **TF-IDF + régression logistique** (modèle entraîné, NLP TP1) **vs LLM** — et
-extraction vue comme **NER SpaCy** (NLP TP2). À arbitrer avant de poursuivre.
+**Piste cours (`docs/couverture_cours.md`)** : ce classifieur couvre **NLP TP1 (TF-IDF)** ;
+NER (TP2) et RAG (Q&A, étape 5) restent des pistes.
 
 ## Mise à jour du projet (02/12/2026)
 
