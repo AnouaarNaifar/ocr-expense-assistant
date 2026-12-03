@@ -9,7 +9,8 @@
     "boissons",
     "hygiène",
     "entretien",
-    "snack"
+    "snack",
+    "supermarché"
   ],
   "Vêtements": [
     "haut",
@@ -18,27 +19,47 @@
     "robe",
     "veste",
     "sweat",
-    "accessoire"
+    "accessoire",
+    "vêtements"
   ],
   "Maison": [
     "décoration",
     "textile",
-    "rangement"
+    "rangement",
+    "quincaillerie",
+    "fleuriste"
   ],
   "Transport": [
     "carburant",
     "transport en commun",
-    "taxi"
+    "taxi",
+    "train",
+    "parking",
+    "garage"
   ],
   "Santé": [
     "pharmacie",
-    "médecin"
+    "médecin",
+    "salon de beauté"
   ],
   "Loisirs": [
     "restaurant",
     "café",
     "cinéma",
-    "abonnement"
+    "abonnement",
+    "librairie",
+    "hôtel",
+    "sport"
+  ],
+  "Services": [
+    "télécom",
+    "pressing"
+  ],
+  "Électronique": [
+    "électronique"
+  ],
+  "Animaux": [
+    "animalerie"
   ],
   "Autre": [
     "autre"

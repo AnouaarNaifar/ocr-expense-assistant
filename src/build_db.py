@@ -55,6 +55,19 @@ TAXONOMIE = json.loads(TAXONOMIE_PATH.read_text(encoding="utf-8"))
 
 USER = {"nom": "Père de famille", "profil": "père de famille"}
 
+RECEIPTS_EVAL_DIR = ROOT / "data" / "receipts_eval"
+
+# Domaine (meta.domain, vérité terrain par ticket) -> catégorie française de la taxonomie.
+DOMAINE_FR = {
+    "supermarket": "supermarché", "pharmacy": "pharmacie", "fuel": "carburant",
+    "clothing": "vêtements", "cinema": "cinéma", "taxi": "taxi", "train": "train",
+    "parking": "parking", "auto_repair": "garage", "electronics": "électronique",
+    "hardware": "quincaillerie", "bookstore": "librairie", "hotel": "hôtel",
+    "salon": "salon de beauté", "pet": "animalerie", "florist": "fleuriste",
+    "sports": "sport", "telecom": "télécom", "home_decor": "décoration",
+    "laundry": "pressing",
+}
+
 
 def seed_categories(con):
     for groupe, noms in TAXONOMIE.items():
@@ -112,6 +125,50 @@ def load_synthetic(con, user_id):
     return n_tickets, n_items
 
 
+def load_receipts_eval(con, user_id):
+    """Charge les 100 reçus multi-domaines (receipts_eval), format CORD gt_parse.
+
+    Catégorie = `meta.domain` (vérité terrain par ticket) traduite en français, appliquée
+    à chaque article. Devise ignorée (montants stockés en entier tel quel). Date = meta.datetime.
+    """
+    cats = _cat_lookup(con)
+    autre = cats.get("autre")
+    ann_dir = RECEIPTS_EVAL_DIR / "annotations"
+    if not ann_dir.is_dir():
+        return 0, 0
+    n_tickets = n_items = 0
+    for f in sorted(ann_dir.glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        meta, gt = d.get("meta", {}), d.get("gt_parse", {})
+        cid = cats.get(_norm(DOMAINE_FR.get(meta.get("domain"))), autre)
+        sub = gt.get("sub_total", {}) or {}
+        tot = gt.get("total", {}) or {}
+        cur = con.execute(
+            """INSERT INTO ticket (user_id, source, ref, magasin, date, date_source,
+                                   devise, total, subtotal, tax)
+               VALUES (?, 'synthetique', ?, ?, ?, 'synthetique', ?, ?, ?, ?)""",
+            (user_id, "receipts_eval/" + f.stem, meta.get("store_name"),
+             (meta.get("datetime") or "")[:10], meta.get("currency"),
+             to_int(tot.get("total_price")), to_int(sub.get("subtotal_price")),
+             to_int(sub.get("tax_price"))),
+        )
+        tid = cur.lastrowid
+        n_tickets += 1
+        menu = gt.get("menu", [])
+        if isinstance(menu, dict):
+            menu = [menu]
+        for it in menu:
+            con.execute(
+                """INSERT INTO line_item (ticket_id, nom, quantite, prix, prix_unitaire,
+                                          categorie_id, cat_source)
+                   VALUES (?, ?, ?, ?, ?, ?, 'synthetique')""",
+                (tid, it.get("nm"), to_qty(it.get("cnt")), to_int(it.get("price")),
+                 to_int(it.get("unitprice")), cid),
+            )
+            n_items += 1
+    return n_tickets, n_items
+
+
 def build(path: Path = DB_PATH):
     create_db(path, reset=True)          # repart d'une base vide propre
     con = sqlite3.connect(path)
@@ -120,11 +177,14 @@ def build(path: Path = DB_PATH):
         seed_categories(con)
         uid = seed_user(con)
         nt, ni = load_synthetic(con, uid)
+        nt2, ni2 = load_receipts_eval(con, uid)
         con.commit()
         nc = con.execute("SELECT COUNT(*) FROM categorie").fetchone()[0]
         print(f"Base reconstruite : {path}")
         print(f"  catégories : {nc}  |  utilisateur : 1")
-        print(f"  tickets synthétiques : {nt}  |  articles : {ni}")
+        print(f"  tickets courses     : {nt}  |  articles : {ni}")
+        print(f"  reçus multi-domaines: {nt2}  |  articles : {ni2}")
+        print(f"  TOTAL tickets : {nt + nt2}  |  TOTAL articles : {ni + ni2}")
     finally:
         con.close()
     return path

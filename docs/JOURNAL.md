@@ -15,6 +15,11 @@ et y charger les données, avec provenance étiquetée.
 - **Utilisateur** : profil unique « père de famille ».
 - **Chargement synthétique** : **60 tickets + 333 articles** (catégories = vérité terrain,
   matching insensible aux accents). Contrôle de cohérence OK (total ticket = somme articles).
+- **2ᵉ lot — `receipts_eval` (v2)** : **100 reçus multi-domaines + 340 articles**, déjà au
+  format CORD `gt_parse`. Catégorie = `meta.domain` (20 domaines vérité terrain, traduits en
+  français → taxonomie étendue à **45 catégories**). Devise **ignorée** (montants bruts).
+  Annotations versionnées (`data/receipts_eval/`, images exclues). Total base : **160 tickets,
+  673 articles**, 0 sans catégorie.
 
 **Décisions :**
 - **Une seule langue** pour la taxonomie (français) ; le LLM ne sert **pas** à traduire la

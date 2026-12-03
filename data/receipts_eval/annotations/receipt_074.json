@@ -1,0 +1,897 @@
+{
+ "meta": {
+  "domain": "home_decor",
+  "store_name": "HEARTH & HOME",
+  "region": "ID",
+  "language": "en",
+  "currency": "IDR",
+  "tax_regime": "added",
+  "datetime": "2026-07-09T10:30:11",
+  "date_printed": "09 Jul 2026",
+  "time_printed": "10:30",
+  "payment_method": "cash",
+  "n_line_items": 1,
+  "layout_style": "twoline",
+  "font": "consola.ttf",
+  "difficulty": "clean",
+  "augmentation": {
+   "angle": -0.19,
+   "blur": 0,
+   "scale": 1.0,
+   "jpeg_quality": 96,
+   "ink_strength": 0.94
+  },
+  "amounts": {
+   "items_sum": "480500",
+   "discount": "0",
+   "tax": "52855",
+   "total": "533355",
+   "cash_tendered": "533355",
+   "change": "0"
+  }
+ },
+ "image_size": {
+  "width": 698,
+  "height": 873
+ },
+ "gt_parse": {
+  "menu": [
+   {
+    "nm": "Throw Blanket",
+    "price": "480.500"
+   }
+  ],
+  "sub_total": {
+   "subtotal_price": "480.500",
+   "tax_price": "52.855"
+  },
+  "total": {
+   "total_price": "Rp533.355",
+   "cashprice": "533.355",
+   "changeprice": "0",
+   "menuqty_cnt": "1"
+  }
+ },
+ "valid_line": [
+  {
+   "category": "store.name",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 259,
+      "y1": 144,
+      "x2": 343,
+      "y2": 144,
+      "x3": 343,
+      "y3": 160,
+      "x4": 259,
+      "y4": 160
+     },
+     "is_key": 0,
+     "row_id": 0,
+     "text": "HEARTH"
+    },
+    {
+     "quad": {
+      "x1": 357,
+      "y1": 143,
+      "x2": 372,
+      "y2": 143,
+      "x3": 372,
+      "y3": 160,
+      "x4": 357,
+      "y4": 160
+     },
+     "is_key": 0,
+     "row_id": 0,
+     "text": "&"
+    },
+    {
+     "quad": {
+      "x1": 385,
+      "y1": 144,
+      "x2": 441,
+      "y2": 144,
+      "x3": 441,
+      "y3": 160,
+      "x4": 385,
+      "y4": 160
+     },
+     "is_key": 0,
+     "row_id": 0,
+     "text": "HOME"
+    }
+   ]
+  },
+  {
+   "category": "store.addr",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 235,
+      "y1": 177,
+      "x2": 265,
+      "y2": 177,
+      "x3": 265,
+      "y3": 190,
+      "x4": 235,
+      "y4": 190
+     },
+     "is_key": 0,
+     "row_id": 1,
+     "text": "Jl."
+    },
+    {
+     "quad": {
+      "x1": 275,
+      "y1": 177,
+      "x2": 315,
+      "y2": 177,
+      "x3": 315,
+      "y3": 190,
+      "x4": 275,
+      "y4": 190
+     },
+     "is_key": 0,
+     "row_id": 1,
+     "text": "Asia"
+    },
+    {
+     "quad": {
+      "x1": 325,
+      "y1": 177,
+      "x2": 385,
+      "y2": 177,
+      "x3": 385,
+      "y3": 190,
+      "x4": 325,
+      "y4": 190
+     },
+     "is_key": 0,
+     "row_id": 1,
+     "text": "Afrika"
+    },
+    {
+     "quad": {
+      "x1": 395,
+      "y1": 178,
+      "x2": 425,
+      "y2": 178,
+      "x3": 425,
+      "y3": 190,
+      "x4": 395,
+      "y4": 190
+     },
+     "is_key": 0,
+     "row_id": 1,
+     "text": "No."
+    },
+    {
+     "quad": {
+      "x1": 435,
+      "y1": 178,
+      "x2": 465,
+      "y2": 178,
+      "x3": 465,
+      "y3": 190,
+      "x4": 435,
+      "y4": 190
+     },
+     "is_key": 0,
+     "row_id": 1,
+     "text": "177"
+    }
+   ]
+  },
+  {
+   "category": "store.addr",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 280,
+      "y1": 204,
+      "x2": 361,
+      "y2": 204,
+      "x3": 361,
+      "y3": 216,
+      "x4": 280,
+      "y4": 216
+     },
+     "is_key": 0,
+     "row_id": 2,
+     "text": "SURABAYA"
+    },
+    {
+     "quad": {
+      "x1": 370,
+      "y1": 204,
+      "x2": 420,
+      "y2": 204,
+      "x3": 420,
+      "y3": 216,
+      "x4": 370,
+      "y4": 216
+     },
+     "is_key": 0,
+     "row_id": 2,
+     "text": "60271"
+    }
+   ]
+  },
+  {
+   "category": "store.tel",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 260,
+      "y1": 229,
+      "x2": 290,
+      "y2": 229,
+      "x3": 290,
+      "y3": 242,
+      "x4": 260,
+      "y4": 242
+     },
+     "is_key": 0,
+     "row_id": 3,
+     "text": "Tel"
+    },
+    {
+     "quad": {
+      "x1": 300,
+      "y1": 228,
+      "x2": 350,
+      "y2": 228,
+      "x3": 350,
+      "y3": 246,
+      "x4": 300,
+      "y4": 246
+     },
+     "is_key": 0,
+     "row_id": 3,
+     "text": "(023)"
+    },
+    {
+     "quad": {
+      "x1": 360,
+      "y1": 230,
+      "x2": 440,
+      "y2": 230,
+      "x3": 440,
+      "y3": 242,
+      "x4": 360,
+      "y4": 242
+     },
+     "is_key": 0,
+     "row_id": 3,
+     "text": "152-2876"
+    }
+   ]
+  },
+  {
+   "category": "store.taxid",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 225,
+      "y1": 256,
+      "x2": 265,
+      "y2": 256,
+      "x3": 265,
+      "y3": 268,
+      "x4": 225,
+      "y4": 268
+     },
+     "is_key": 0,
+     "row_id": 4,
+     "text": "NPWP"
+    },
+    {
+     "quad": {
+      "x1": 275,
+      "y1": 256,
+      "x2": 475,
+      "y2": 256,
+      "x3": 475,
+      "y3": 268,
+      "x4": 275,
+      "y4": 268
+     },
+     "is_key": 0,
+     "row_id": 4,
+     "text": "89.896.623.8-138.000"
+    }
+   ]
+  },
+  {
+   "category": "info.datetime",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 304,
+      "x2": 175,
+      "y2": 304,
+      "x3": 175,
+      "y3": 316,
+      "x4": 155,
+      "y4": 316
+     },
+     "is_key": 0,
+     "row_id": 6,
+     "text": "09"
+    },
+    {
+     "quad": {
+      "x1": 185,
+      "y1": 303,
+      "x2": 215,
+      "y2": 304,
+      "x3": 215,
+      "y3": 317,
+      "x4": 185,
+      "y4": 316
+     },
+     "is_key": 0,
+     "row_id": 6,
+     "text": "Jul"
+    },
+    {
+     "quad": {
+      "x1": 225,
+      "y1": 305,
+      "x2": 265,
+      "y2": 305,
+      "x3": 265,
+      "y3": 317,
+      "x4": 225,
+      "y4": 317
+     },
+     "is_key": 0,
+     "row_id": 6,
+     "text": "2026"
+    },
+    {
+     "quad": {
+      "x1": 275,
+      "y1": 305,
+      "x2": 325,
+      "y2": 305,
+      "x3": 325,
+      "y3": 317,
+      "x4": 275,
+      "y4": 317
+     },
+     "is_key": 0,
+     "row_id": 6,
+     "text": "10:30"
+    }
+   ]
+  },
+  {
+   "category": "info.receipt_no",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 473,
+      "y1": 305,
+      "x2": 543,
+      "y2": 306,
+      "x3": 543,
+      "y3": 318,
+      "x4": 473,
+      "y4": 317
+     },
+     "is_key": 0,
+     "row_id": 6,
+     "text": "#597783"
+    }
+   ]
+  },
+  {
+   "category": "info.cashier",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 329,
+      "x2": 235,
+      "y2": 330,
+      "x3": 235,
+      "y3": 343,
+      "x4": 155,
+      "y4": 342
+     },
+     "is_key": 1,
+     "row_id": 7,
+     "text": "Cashier:"
+    }
+   ]
+  },
+  {
+   "category": "info.cashier",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 245,
+      "y1": 331,
+      "x2": 265,
+      "y2": 331,
+      "x3": 265,
+      "y3": 343,
+      "x4": 245,
+      "y4": 343
+     },
+     "is_key": 0,
+     "row_id": 7,
+     "text": "C."
+    },
+    {
+     "quad": {
+      "x1": 275,
+      "y1": 331,
+      "x2": 345,
+      "y2": 331,
+      "x3": 345,
+      "y3": 343,
+      "x4": 275,
+      "y4": 343
+     },
+     "is_key": 0,
+     "row_id": 7,
+     "text": "LAURENT"
+    }
+   ]
+  },
+  {
+   "category": "menu.nm",
+   "group_id": 1,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 378,
+      "x2": 206,
+      "y2": 379,
+      "x3": 206,
+      "y3": 392,
+      "x4": 155,
+      "y4": 391
+     },
+     "is_key": 0,
+     "row_id": 9,
+     "text": "Throw"
+    },
+    {
+     "quad": {
+      "x1": 215,
+      "y1": 379,
+      "x2": 285,
+      "y2": 379,
+      "x3": 285,
+      "y3": 392,
+      "x4": 215,
+      "y4": 392
+     },
+     "is_key": 0,
+     "row_id": 9,
+     "text": "Blanket"
+    }
+   ]
+  },
+  {
+   "category": "menu.price",
+   "group_id": 1,
+   "words": [
+    {
+     "quad": {
+      "x1": 473,
+      "y1": 380,
+      "x2": 543,
+      "y2": 381,
+      "x3": 543,
+      "y3": 393,
+      "x4": 473,
+      "y4": 392
+     },
+     "is_key": 0,
+     "row_id": 9,
+     "text": "480.500"
+    }
+   ]
+  },
+  {
+   "category": "sub_total.subtotal_price",
+   "group_id": 2,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 428,
+      "x2": 185,
+      "y2": 428,
+      "x3": 185,
+      "y3": 440,
+      "x4": 155,
+      "y4": 440
+     },
+     "is_key": 1,
+     "row_id": 11,
+     "text": "SUB"
+    },
+    {
+     "quad": {
+      "x1": 195,
+      "y1": 428,
+      "x2": 245,
+      "y2": 429,
+      "x3": 245,
+      "y3": 441,
+      "x4": 195,
+      "y4": 440
+     },
+     "is_key": 1,
+     "row_id": 11,
+     "text": "TOTAL"
+    }
+   ]
+  },
+  {
+   "category": "sub_total.subtotal_price",
+   "group_id": 2,
+   "words": [
+    {
+     "quad": {
+      "x1": 473,
+      "y1": 429,
+      "x2": 543,
+      "y2": 430,
+      "x3": 543,
+      "y3": 442,
+      "x4": 473,
+      "y4": 441
+     },
+     "is_key": 0,
+     "row_id": 11,
+     "text": "480.500"
+    }
+   ]
+  },
+  {
+   "category": "sub_total.tax_price",
+   "group_id": 3,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 454,
+      "x2": 185,
+      "y2": 454,
+      "x3": 185,
+      "y3": 466,
+      "x4": 155,
+      "y4": 466
+     },
+     "is_key": 1,
+     "row_id": 12,
+     "text": "PPN"
+    },
+    {
+     "quad": {
+      "x1": 195,
+      "y1": 453,
+      "x2": 226,
+      "y2": 454,
+      "x3": 226,
+      "y3": 467,
+      "x4": 195,
+      "y4": 466
+     },
+     "is_key": 1,
+     "row_id": 12,
+     "text": "11%"
+    }
+   ]
+  },
+  {
+   "category": "sub_total.tax_price",
+   "group_id": 3,
+   "words": [
+    {
+     "quad": {
+      "x1": 483,
+      "y1": 455,
+      "x2": 543,
+      "y2": 456,
+      "x3": 543,
+      "y3": 468,
+      "x4": 483,
+      "y4": 467
+     },
+     "is_key": 0,
+     "row_id": 12,
+     "text": "52.855"
+    }
+   ]
+  },
+  {
+   "category": "total.total_price",
+   "group_id": 4,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 480,
+      "x2": 205,
+      "y2": 481,
+      "x3": 205,
+      "y3": 493,
+      "x4": 155,
+      "y4": 492
+     },
+     "is_key": 1,
+     "row_id": 13,
+     "text": "TOTAL"
+    }
+   ]
+  },
+  {
+   "category": "total.total_price",
+   "group_id": 4,
+   "words": [
+    {
+     "quad": {
+      "x1": 453,
+      "y1": 481,
+      "x2": 543,
+      "y2": 482,
+      "x3": 543,
+      "y3": 498,
+      "x4": 453,
+      "y4": 497
+     },
+     "is_key": 0,
+     "row_id": 13,
+     "text": "Rp533.355"
+    }
+   ]
+  },
+  {
+   "category": "total.cashprice",
+   "group_id": 5,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 506,
+      "x2": 195,
+      "y2": 506,
+      "x3": 195,
+      "y3": 518,
+      "x4": 155,
+      "y4": 518
+     },
+     "is_key": 1,
+     "row_id": 14,
+     "text": "CASH"
+    },
+    {
+     "quad": {
+      "x1": 205,
+      "y1": 507,
+      "x2": 245,
+      "y2": 507,
+      "x3": 245,
+      "y3": 519,
+      "x4": 205,
+      "y4": 519
+     },
+     "is_key": 1,
+     "row_id": 14,
+     "text": "TEND"
+    }
+   ]
+  },
+  {
+   "category": "total.cashprice",
+   "group_id": 5,
+   "words": [
+    {
+     "quad": {
+      "x1": 473,
+      "y1": 507,
+      "x2": 543,
+      "y2": 508,
+      "x3": 543,
+      "y3": 520,
+      "x4": 473,
+      "y4": 519
+     },
+     "is_key": 0,
+     "row_id": 14,
+     "text": "533.355"
+    }
+   ]
+  },
+  {
+   "category": "total.changeprice",
+   "group_id": 6,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 531,
+      "x2": 215,
+      "y2": 532,
+      "x3": 215,
+      "y3": 549,
+      "x4": 155,
+      "y4": 548
+     },
+     "is_key": 1,
+     "row_id": 15,
+     "text": "Change"
+    }
+   ]
+  },
+  {
+   "category": "total.changeprice",
+   "group_id": 6,
+   "words": [
+    {
+     "quad": {
+      "x1": 533,
+      "y1": 534,
+      "x2": 543,
+      "y2": 534,
+      "x3": 543,
+      "y3": 546,
+      "x4": 533,
+      "y4": 546
+     },
+     "is_key": 0,
+     "row_id": 15,
+     "text": "0"
+    }
+   ]
+  },
+  {
+   "category": "total.menuqty_cnt",
+   "group_id": 7,
+   "words": [
+    {
+     "quad": {
+      "x1": 155,
+      "y1": 558,
+      "x2": 185,
+      "y2": 558,
+      "x3": 185,
+      "y3": 570,
+      "x4": 155,
+      "y4": 570
+     },
+     "is_key": 1,
+     "row_id": 16,
+     "text": "No."
+    },
+    {
+     "quad": {
+      "x1": 195,
+      "y1": 557,
+      "x2": 215,
+      "y2": 558,
+      "x3": 215,
+      "y3": 571,
+      "x4": 195,
+      "y4": 570
+     },
+     "is_key": 1,
+     "row_id": 16,
+     "text": "of"
+    },
+    {
+     "quad": {
+      "x1": 225,
+      "y1": 558,
+      "x2": 285,
+      "y2": 558,
+      "x3": 285,
+      "y3": 571,
+      "x4": 225,
+      "y4": 571
+     },
+     "is_key": 1,
+     "row_id": 16,
+     "text": "items:"
+    }
+   ]
+  },
+  {
+   "category": "total.menuqty_cnt",
+   "group_id": 7,
+   "words": [
+    {
+     "quad": {
+      "x1": 295,
+      "y1": 559,
+      "x2": 305,
+      "y2": 559,
+      "x3": 305,
+      "y3": 571,
+      "x4": 295,
+      "y4": 571
+     },
+     "is_key": 0,
+     "row_id": 16,
+     "text": "1"
+    }
+   ]
+  },
+  {
+   "category": "footer",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 298,
+      "y1": 608,
+      "x2": 348,
+      "y2": 608,
+      "x3": 348,
+      "y3": 620,
+      "x4": 298,
+      "y4": 620
+     },
+     "is_key": 0,
+     "row_id": 18,
+     "text": "THANK"
+    },
+    {
+     "quad": {
+      "x1": 358,
+      "y1": 607,
+      "x2": 398,
+      "y2": 607,
+      "x3": 398,
+      "y3": 620,
+      "x4": 358,
+      "y4": 620
+     },
+     "is_key": 0,
+     "row_id": 18,
+     "text": "YOU!"
+    }
+   ]
+  },
+  {
+   "category": "info.receipt_no",
+   "group_id": null,
+   "words": [
+    {
+     "quad": {
+      "x1": 318,
+      "y1": 709,
+      "x2": 378,
+      "y2": 709,
+      "x3": 378,
+      "y3": 721,
+      "x4": 318,
+      "y4": 721
+     },
+     "is_key": 0,
+     "row_id": 21,
+     "text": "597783"
+    }
+   ]
+  }
+ ]
+}
