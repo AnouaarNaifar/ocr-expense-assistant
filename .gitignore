@@ -28,3 +28,6 @@ NLP
 # Supports de cours (matériel de référence, volumineux, non livrable)
 IA_Gen/
 NLP/
+
+# Extraction brute du zip v2 à la racine (redondante avec data/tickets/)
+/receipts_eval/
