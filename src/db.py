@@ -42,8 +42,8 @@ CREATE TABLE IF NOT EXISTS categorie (
 CREATE TABLE IF NOT EXISTS ticket (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id      INTEGER REFERENCES user(id),
-    source       TEXT    NOT NULL CHECK (source IN ('cord', 'synthetique')),
-    ref          TEXT,                      -- clé d'origine (ex: 'synth_000.jpg', index CORD)
+    source       TEXT    NOT NULL,          -- lot d'origine : 'courses' | 'receipts_eval' | ...
+    ref          TEXT,                      -- id d'origine (ex: 'synth_000', 'receipt_042')
     magasin      TEXT,                      -- commerçant (NULL pour CORD)
     date         TEXT,                      -- ISO 'YYYY-MM-DD'
     date_source  TEXT    CHECK (date_source IN ('reelle', 'synthetique')),
