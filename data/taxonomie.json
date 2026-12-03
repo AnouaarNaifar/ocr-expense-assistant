@@ -1,59 +1,59 @@
 {
-  "Alimentation": [
-    "épicerie",
-    "produits laitiers",
-    "fruits et légumes",
-    "boulangerie",
-    "produits frais",
-    "viande et poisson",
-    "boissons",
-    "snack",
-    "supermarché"
-  ],
-  "Maison": [
-    "décoration",
-    "textile",
-    "rangement",
-    "quincaillerie",
-    "fleuriste",
-    "hygiène",
-    "entretien",
-    "télécom",
-    "pressing",
-    "électronique"
-  ],
-  "Transport": [
-    "carburant",
-    "transport en commun",
-    "taxi",
-    "train",
-    "parking",
-    "garage"
-  ],
-  "Santé": [
-    "pharmacie",
-    "médecin",
-    "salon de beauté"
-  ],
-  "Loisirs": [
-    "restaurant",
-    "café",
-    "cinéma",
-    "abonnement",
-    "librairie",
-    "hôtel",
-    "sport"
-  ],
-  "Vêtements & divers": [
-    "haut",
-    "pantalon",
-    "chemise",
-    "robe",
-    "veste",
-    "sweat",
-    "accessoire",
-    "vêtements",
-    "animalerie",
-    "autre"
-  ]
+  "Alimentation": {
+    "épicerie": "produits d'épicerie de base : conserves, pâtes, riz, huile, sucre, farine, condiments",
+    "produits laitiers": "lait, yaourts, fromages, beurre, crème",
+    "fruits et légumes": "fruits et légumes frais",
+    "boulangerie": "pain, viennoiseries, pâtisseries",
+    "produits frais": "frais réfrigéré hors laitier/viande : traiteur, plats préparés, charcuterie",
+    "viande et poisson": "viandes, volailles, poissons et fruits de mer",
+    "boissons": "eaux, sodas, jus, boissons chaudes, alcool",
+    "snack": "en-cas et grignotage : chips, biscuits, confiseries, barres",
+    "supermarché": "achat de supermarché générique non détaillé"
+  },
+  "Maison": {
+    "décoration": "objets de décoration et petit mobilier déco",
+    "textile": "linge de maison : draps, serviettes, rideaux, nappes",
+    "rangement": "rangement et organisation : boîtes, étagères, bacs",
+    "quincaillerie": "bricolage et outillage : visserie, outils, peinture",
+    "fleuriste": "fleurs et plantes",
+    "hygiène": "hygiène et soins personnels : savon, shampooing, dentifrice, papier toilette",
+    "entretien": "produits ménagers de nettoyage : lessive, détergents, éponges",
+    "télécom": "téléphonie et internet : forfaits, recharges, abonnements mobiles",
+    "pressing": "blanchisserie, pressing, nettoyage à sec",
+    "électronique": "appareils et accessoires électroniques : câbles, chargeurs, gadgets"
+  },
+  "Transport": {
+    "carburant": "essence, gasoil, recharge de véhicule",
+    "transport en commun": "bus, métro, tram : billets et abonnements",
+    "taxi": "taxi et VTC",
+    "train": "billets de train",
+    "parking": "stationnement et parking",
+    "garage": "réparation et entretien automobile, pièces détachées"
+  },
+  "Santé": {
+    "pharmacie": "médicaments et parapharmacie",
+    "médecin": "consultations et actes médicaux",
+    "salon de beauté": "coiffure, esthétique et soins de beauté"
+  },
+  "Loisirs": {
+    "restaurant": "repas au restaurant ou fast-food",
+    "café": "café, bar, boissons consommées sur place",
+    "cinéma": "places de cinéma",
+    "abonnement": "abonnements récurrents : streaming, salle de sport, services",
+    "librairie": "livres et papeterie",
+    "hôtel": "hébergement et nuitées",
+    "sport": "équipement et activités sportives"
+  },
+  "Vêtements & divers": {
+    "haut": "hauts : t-shirts, pulls, chemisiers",
+    "pantalon": "pantalons, jeans, shorts",
+    "chemise": "chemises",
+    "robe": "robes",
+    "veste": "vestes et manteaux",
+    "sweat": "sweats et hoodies",
+    "accessoire": "accessoires de mode : ceintures, sacs, bijoux, écharpes",
+    "vêtements": "achat d'habillement générique non détaillé",
+    "animalerie": "animaux : nourriture, accessoires, vétérinaire",
+    "autre": "catégorie par défaut quand aucune autre ne convient"
+  }
 }

@@ -32,9 +32,10 @@ CREATE TABLE IF NOT EXISTS user (
 
 -- Vocabulaire contrôlé des catégories de dépense (taxonomie).
 CREATE TABLE IF NOT EXISTS categorie (
-    id     INTEGER PRIMARY KEY AUTOINCREMENT,
-    nom    TEXT NOT NULL UNIQUE,           -- fin : 'viande et poisson', 'boulangerie'...
-    groupe TEXT                            -- haut : 'alimentaire','transport','sante','loisirs'
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom        TEXT NOT NULL UNIQUE,       -- fin : 'viande et poisson', 'boulangerie'...
+    groupe     TEXT,                       -- poste parent : 'Alimentation','Transport'...
+    definition TEXT                        -- description (désambiguïsation + guide classifieur)
 );
 
 -- Un ticket / une transaction (un reçu).

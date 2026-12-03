@@ -70,11 +70,12 @@ DOMAINE_FR = {
 
 
 def seed_categories(con):
-    for groupe, noms in TAXONOMIE.items():
-        for nom in noms:
+    # TAXONOMIE = { groupe : { nom : définition } }
+    for groupe, cats in TAXONOMIE.items():
+        for nom, definition in cats.items():
             con.execute(
-                "INSERT OR IGNORE INTO categorie (nom, groupe) VALUES (?, ?)",
-                (nom, groupe),
+                "INSERT OR IGNORE INTO categorie (nom, groupe, definition) VALUES (?, ?, ?)",
+                (nom, groupe, definition),
             )
 
 
