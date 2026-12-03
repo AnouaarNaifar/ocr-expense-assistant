@@ -1,5 +1,5 @@
 {
-  "Courses": [
+  "Alimentation": [
     "épicerie",
     "produits laitiers",
     "fruits et légumes",
@@ -7,27 +7,20 @@
     "produits frais",
     "viande et poisson",
     "boissons",
-    "hygiène",
-    "entretien",
     "snack",
     "supermarché"
-  ],
-  "Vêtements": [
-    "haut",
-    "pantalon",
-    "chemise",
-    "robe",
-    "veste",
-    "sweat",
-    "accessoire",
-    "vêtements"
   ],
   "Maison": [
     "décoration",
     "textile",
     "rangement",
     "quincaillerie",
-    "fleuriste"
+    "fleuriste",
+    "hygiène",
+    "entretien",
+    "télécom",
+    "pressing",
+    "électronique"
   ],
   "Transport": [
     "carburant",
@@ -51,17 +44,16 @@
     "hôtel",
     "sport"
   ],
-  "Services": [
-    "télécom",
-    "pressing"
-  ],
-  "Électronique": [
-    "électronique"
-  ],
-  "Animaux": [
-    "animalerie"
-  ],
-  "Autre": [
+  "Vêtements & divers": [
+    "haut",
+    "pantalon",
+    "chemise",
+    "robe",
+    "veste",
+    "sweat",
+    "accessoire",
+    "vêtements",
+    "animalerie",
     "autre"
   ]
 }
