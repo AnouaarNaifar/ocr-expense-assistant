@@ -46,19 +46,12 @@ def _norm(s):
     return s.lower().strip()
 
 # --------------------------------------------------------------------------- #
-# Taxonomie des catégories (vocabulaire contrôlé, français)
+# Taxonomie des catégories (vocabulaire contrôlé) — source unique versionnée.
+# Lue depuis data/taxonomie.json pour être partagée par les autres briques
+# (chargement, classification des articles CORD, etc.).
 # --------------------------------------------------------------------------- #
-TAXONOMIE = {
-    "Courses": ["épicerie", "produits laitiers", "fruits et légumes", "boulangerie",
-                "produits frais", "viande et poisson", "boissons", "hygiène",
-                "entretien", "snack"],
-    "Vêtements": ["haut", "pantalon", "chemise", "robe", "veste", "sweat", "accessoire"],
-    "Maison": ["décoration", "textile", "rangement"],
-    "Transport": ["carburant", "transport en commun", "taxi"],
-    "Santé": ["pharmacie", "médecin"],
-    "Loisirs": ["restaurant", "café", "cinéma", "abonnement"],
-    "Autre": ["autre"],   # fourre-tout : article sans classe claire
-}
+TAXONOMIE_PATH = ROOT / "data" / "taxonomie.json"
+TAXONOMIE = json.loads(TAXONOMIE_PATH.read_text(encoding="utf-8"))
 
 USER = {"nom": "Père de famille", "profil": "père de famille"}
 

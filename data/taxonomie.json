@@ -1,0 +1,46 @@
+{
+  "Courses": [
+    "épicerie",
+    "produits laitiers",
+    "fruits et légumes",
+    "boulangerie",
+    "produits frais",
+    "viande et poisson",
+    "boissons",
+    "hygiène",
+    "entretien",
+    "snack"
+  ],
+  "Vêtements": [
+    "haut",
+    "pantalon",
+    "chemise",
+    "robe",
+    "veste",
+    "sweat",
+    "accessoire"
+  ],
+  "Maison": [
+    "décoration",
+    "textile",
+    "rangement"
+  ],
+  "Transport": [
+    "carburant",
+    "transport en commun",
+    "taxi"
+  ],
+  "Santé": [
+    "pharmacie",
+    "médecin"
+  ],
+  "Loisirs": [
+    "restaurant",
+    "café",
+    "cinéma",
+    "abonnement"
+  ],
+  "Autre": [
+    "autre"
+  ]
+}
