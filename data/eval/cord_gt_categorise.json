@@ -9,8 +9,8 @@
           "cnt": "2",
           "price": "60.000",
           "itemsubtotal": "60.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "sub_total": {
@@ -66,8 +66,8 @@
             "nm": "COCONUT JELLY ( L )",
             "price": "4,000"
           },
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -90,8 +90,8 @@
           "unitprice": "@11000",
           "cnt": "1X",
           "price": "11,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boulangerie"
         }
       ],
       "sub_total": {
@@ -112,22 +112,22 @@
           "nm": "ICE BLACKCOFFE",
           "cnt": "2",
           "price": "82,000",
-          "categorie": "Loisirs",
-          "sous_categorie": "café"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "AVOCADO COFFEE",
           "cnt": "1",
           "price": "61,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "CHIKEN KATSU FF",
           "cnt": "1",
           "price": "51,000",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -148,8 +148,8 @@
         {
           "nm": "TRAD KY TOAST CARTE",
           "price": "28.182",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -171,15 +171,15 @@
           "nm": "EGG TART",
           "cnt": "1",
           "price": "13,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "CHOCO CUS ARD PASTRY",
           "cnt": "2",
           "price": "24,000",
           "categorie": "Alimentation",
-          "sous_categorie": "snack"
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "REDBEAN BREAD",
@@ -241,8 +241,8 @@
               "price": "0"
             }
           ],
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -264,8 +264,8 @@
           "nm": "Bumbu Kaldu Ayam 1",
           "unitprice": "36000",
           "price": "36000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         }
       ],
       "sub_total": {
@@ -286,8 +286,8 @@
           "unitprice": "17,000",
           "cnt": "1 x",
           "price": "17,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -308,8 +308,8 @@
           "nm": "BANABERRY FRESH CREAM CAK",
           "cnt": "1",
           "price": "230,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -331,7 +331,7 @@
           "discountprice": "0%",
           "itemsubtotal": "120,000",
           "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "sous_categorie": "vêtements"
         },
         {
           "nm": "SHOPPING BAG",
@@ -361,16 +361,16 @@
           "unitprice": "43.636",
           "cnt": "1",
           "price": "43.636",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "A.MINERAL GELAS",
           "unitprice": "3,000",
           "cnt": "1",
           "price": "3,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -395,15 +395,15 @@
           "nm": "RedVelvet Cheese Slc",
           "cnt": "1",
           "price": "38,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Chicken Baked Rice",
           "cnt": "1",
           "price": "55,000",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "produits frais"
         },
         {
           "nm": "Fish n Chips",
@@ -423,8 +423,8 @@
           "nm": "Chamomile",
           "cnt": "1",
           "price": "25,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Iced Tea",
@@ -498,8 +498,8 @@
               "price": "0"
             }
           ],
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "IVINERAL WATER (bundling) 5k",
@@ -529,8 +529,8 @@
           "nm": "Goblin's Mace",
           "cnt": "1",
           "price": "25,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Mozarella Hot Dog",
@@ -543,15 +543,15 @@
           "nm": "Chili Pepper Croquette",
           "cnt": "1",
           "price": "14,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Cheese Croquette",
           "cnt": "1",
           "price": "14,000",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "snack"
         },
         {
           "nm": "Plastik Amook",
@@ -587,8 +587,8 @@
           "unitprice": "156000",
           "cnt": "1",
           "price": "156000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Santé",
+          "sous_categorie": "pharmacie"
         }
       ],
       "total": {
@@ -607,14 +607,14 @@
           "cnt": "4",
           "price": "60000",
           "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "sous_categorie": "accessoire"
         },
         {
           "nm": "AMBUSH CHS BUR",
           "cnt": "10",
           "price": "100000",
           "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "sous_categorie": "accessoire"
         }
       ],
       "sub_total": {
@@ -634,8 +634,8 @@
           "nm": "cashew nuts chkn",
           "cnt": "1",
           "price": "64,500",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "garlic pepper beef",
@@ -655,8 +655,8 @@
           "nm": "phad thai",
           "cnt": "1",
           "price": "64,500",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "steamed rice",
@@ -685,16 +685,16 @@
           "unitprice": "35.000",
           "cnt": "1",
           "price": "Rp 35.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Loisirs",
+          "sous_categorie": "restaurant"
         },
         {
           "nm": "ES TEH TAWAR",
           "unitprice": "3.000",
           "cnt": "1",
           "price": "Rp 3.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Loisirs",
+          "sous_categorie": "café"
         }
       ],
       "total": {
@@ -713,14 +713,14 @@
           "cnt": "2",
           "price": "20,000",
           "categorie": "Alimentation",
-          "sous_categorie": "produits laitiers"
+          "sous_categorie": "snack"
         },
         {
           "nm": "[MD] SOFT STEAMED CHOCOCA",
           "cnt": "2",
           "price": "20,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -807,15 +807,15 @@
           "nm": "TLJ CROQUETTE",
           "cnt": "1",
           "price": "17,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "POTATO PEPPER BAGEL",
           "cnt": "1",
           "price": "16,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boulangerie"
         }
       ],
       "total": {
@@ -835,16 +835,16 @@
           "cnt": "1",
           "price": "65.000",
           "etc": "Cap Cay",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "Teh Tawar",
           "unitprice": "4.000",
           "cnt": "2",
           "etc": "Minuman",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Fu Yung Hai",
@@ -852,8 +852,8 @@
           "cnt": "1",
           "price": "65.000",
           "etc": "Lain-lain",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "sub_total": {
@@ -879,8 +879,8 @@
         {
           "nm": "GULAI OTAK",
           "price": "23,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         }
       ],
       "sub_total": {
@@ -902,22 +902,22 @@
           "nm": "SAMGYOPSAL",
           "cnt": "2",
           "price": "194,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "SUL LUNG TANG",
           "cnt": "1",
           "price": "75,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "MAKOLI",
           "cnt": "1",
           "price": "100,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         }
       ],
       "sub_total": {
@@ -939,8 +939,8 @@
           "nm": "COLD OCHA",
           "cnt": "1",
           "price": "10,909",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "BCA PROMO",
@@ -972,8 +972,8 @@
           "nm": "SKEWERED TOFU ROLL",
           "cnt": "1",
           "price": "12,727",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "EBI TEMPURA",
@@ -986,8 +986,8 @@
           "nm": "KITSUNE UDON (KIDS)",
           "cnt": "1",
           "price": "28,182",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         }
       ],
       "sub_total": {
@@ -1084,7 +1084,7 @@
           "cnt": "1",
           "price": "50,500",
           "categorie": "Alimentation",
-          "sous_categorie": "produits frais"
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "HOT TUNA",
@@ -1120,15 +1120,15 @@
           "nm": "Ash Chick Sambal Matah",
           "cnt": "5",
           "price": "75.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Jamur Goreng",
           "cnt": "2",
           "price": "10.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -1172,7 +1172,7 @@
           "cnt": "1",
           "price": "12,000",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -1244,15 +1244,15 @@
           "nm": "Sicito Babi",
           "cnt": "1",
           "price": "65,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "Hotplate Tahu",
           "cnt": "1",
           "price": "58,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "DF Fish Fillet Garlc",
@@ -1272,29 +1272,29 @@
           "nm": "Siew Mai",
           "cnt": "1",
           "price": "38,800",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Kwan Yin Cup",
           "cnt": "5",
           "price": "50,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Herbal Jelly",
           "cnt": "1",
           "price": "38,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Onde-Onde",
           "cnt": "1",
           "price": "38,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -1319,8 +1319,8 @@
           "cnt": "8",
           "price": "1,944,000",
           "itemsubtotal": "1,555,200",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "RICE CASE 7L W/CUP",
@@ -1339,8 +1339,8 @@
           "cnt": "4",
           "price": "972,000",
           "itemsubtotal": "777,600",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "total": {
@@ -1403,20 +1403,20 @@
         {
           "nm": "Cafe Latte",
           "price": "30303.00",
-          "categorie": "Loisirs",
-          "sous_categorie": "café"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Hot Chocolate Marshmallo",
           "price": "30303.00",
           "categorie": "Alimentation",
-          "sous_categorie": "snack"
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Chicken Cesar Salad",
           "price": "43290.00",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "produits frais"
         },
         {
           "nm": "Mineral Water",
@@ -1433,8 +1433,8 @@
         {
           "nm": "Lychee/Peach/Lemon/Mango",
           "price": "25974.00",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "fruits et légumes"
         },
         {
           "nm": "Chicken Maryland",
@@ -1492,8 +1492,8 @@
               "nm": "PP Carrier"
             }
           ],
-          "categorie": "Alimentation",
-          "sous_categorie": "produits laitiers"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         }
       ],
       "sub_total": {
@@ -1515,8 +1515,8 @@
           "nm": "Combo 1",
           "cnt": "1",
           "price": "30.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "total": {
@@ -1534,8 +1534,8 @@
           "nm": "Lemon Tea (L).",
           "cnt": "1",
           "price": "25.000",
-          "categorie": "Alimentation",
-          "sous_categorie": "boissons"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         },
         {
           "nm": "Mike & Ike Original",
@@ -1548,15 +1548,15 @@
           "nm": "Mike & Berry",
           "cnt": "1",
           "price": "28.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Roti Keju Manis.",
           "cnt": "1",
           "price": "7.000",
-          "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         }
       ],
       "total": {
@@ -1589,8 +1589,8 @@
           "sub": {
             "nm": "100%"
           },
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "total": {
@@ -1659,8 +1659,8 @@
               "nm": "Less Ice"
             }
           ],
-          "categorie": "Loisirs",
-          "sous_categorie": "café"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -1713,8 +1713,8 @@
           "nm": "Superice Cauburry",
           "cnt": "1",
           "price": "17,727",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -1743,15 +1743,15 @@
           "nm": "(TA) BIHUN GORENG SEAFOOD",
           "cnt": "1",
           "price": "40,456",
-          "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         },
         {
           "nm": "(TA) KWETIAW SEAFOOD SIRAM",
           "cnt": "1",
           "price": "42,274",
-          "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         },
         {
           "nm": "(TA) NASI GORENG",
@@ -1813,15 +1813,15 @@
           "nm": "Pecel Komplit + Nasi",
           "cnt": "1",
           "price": "42.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "SOTO KUDUS",
           "cnt": "1",
           "price": "47.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "Mineral Water",
@@ -1849,8 +1849,8 @@
         {
           "nm": "KACANG MERAH",
           "price": "10,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -1870,15 +1870,15 @@
           "nm": "APPLE CINNAMON PASTRY",
           "cnt": "1",
           "price": "22,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "ROYAL CHEESE TART",
           "cnt": "2",
           "price": "32,000",
           "categorie": "Alimentation",
-          "sous_categorie": "produits laitiers"
+          "sous_categorie": "boulangerie"
         }
       ],
       "total": {
@@ -1916,14 +1916,14 @@
         {
           "nm": "ICED TT",
           "price": "20,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "ICED GT",
           "price": "22,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "total": {
@@ -1939,8 +1939,8 @@
           "nm": "PHO BO TAI",
           "cnt": "1",
           "price": "55,000",
-          "categorie": "Loisirs",
-          "sous_categorie": "restaurant"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         }
       ],
       "sub_total": {
@@ -1979,8 +1979,8 @@
           "nm": "Kepiting 7-8.4ons - Chilly 0.7 1",
           "cnt": "1",
           "price": "297,490",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "Udang Telur Asin - Regular",
@@ -1993,8 +1993,8 @@
           "nm": "Kailan 2 Rasa",
           "cnt": "1",
           "price": "45,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "fruits et légumes"
         },
         {
           "nm": "Mantau - 2 pcs",
@@ -2014,8 +2014,8 @@
           "nm": "Nasi Putih",
           "cnt": "7",
           "price": "42,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "produits frais"
         },
         {
           "nm": "Mantau - 3 pcs",
@@ -2045,16 +2045,16 @@
           "unitprice": "1.250",
           "cnt": "1x",
           "price": "1.250",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Bola Ubi Mini Original (14 Pcs )",
           "unitprice": "12.500",
           "cnt": "2x",
           "price": "25.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -2076,8 +2076,8 @@
           "cnt": "1x",
           "discountprice": "-2 600",
           "price": "6,500",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "AREM - AREM",
@@ -2085,8 +2085,8 @@
           "cnt": "1X",
           "discountprice": "-3,200",
           "price": "8,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "LEMPER",
@@ -2094,16 +2094,16 @@
           "cnt": "2X",
           "discountprice": "-7.200",
           "price": "18,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "MIKA SEDANG",
           "unitprice": "0",
           "cnt": "1X",
           "price": "0",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "PLASTIK KECIL",
@@ -2118,8 +2118,8 @@
           "unitprice": "5000",
           "cnt": "1X",
           "price": "5,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -2147,8 +2147,8 @@
           "nm": "Combo 2",
           "cnt": "1",
           "price": "30.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "total": {
@@ -2175,8 +2175,8 @@
               "price": "0"
             }
           ],
-          "categorie": "Loisirs",
-          "sous_categorie": "café"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         },
         {
           "nm": "Kopi Susu Kampung.",
@@ -2185,8 +2185,8 @@
           "sub": {
             "nm": "Ice"
           },
-          "categorie": "Loisirs",
-          "sous_categorie": "café"
+          "categorie": "Vêtements & divers",
+          "sous_categorie": "autre"
         }
       ],
       "sub_total": {
@@ -2206,8 +2206,8 @@
         {
           "nm": "SINGLE SCOOP",
           "price": "16.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -2226,8 +2226,8 @@
           "unitprice": "13.000",
           "cnt": "1",
           "price": "13.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -2246,14 +2246,14 @@
         {
           "nm": "PILLOW DURIA",
           "price": "36,364",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Maison",
+          "sous_categorie": "décoration"
         },
         {
           "nm": "PLASTIK 25",
           "price": "0",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Maison",
+          "sous_categorie": "rangement"
         }
       ],
       "sub_total": {
@@ -2295,8 +2295,8 @@
         {
           "nm": "ICED TT",
           "price": "20,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "total": {
@@ -2315,14 +2315,14 @@
           "cnt": "1",
           "price": "18,000",
           "categorie": "Alimentation",
-          "sous_categorie": "snack"
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "REAL HONEY PANCAKE BREAD",
           "cnt": "2",
           "price": "20,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "CUSTARD BRIOCHE",
@@ -2364,8 +2364,8 @@
           "sub": {
             "nm": "=*MEDIUM*="
           },
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "SAPO TH SEAFOOD",
@@ -2382,8 +2382,8 @@
           "unitprice": "111,000",
           "cnt": "2",
           "price": "222.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "=*MEDIUM*=",
@@ -2408,8 +2408,8 @@
           "sub": {
             "nm": "=*LARGE*=="
           },
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "ICED TEA",
@@ -2424,8 +2424,8 @@
           "unitprice": "10,000",
           "cnt": "7",
           "price": "70,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "sub_total": {
@@ -2452,8 +2452,8 @@
           "unitprice": "198000",
           "cnt": "1",
           "price": "198000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "total": {
@@ -2523,8 +2523,8 @@
           "nm": "BLACKCURRANT",
           "cnt": "1",
           "price": "32,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "fruits et légumes"
         },
         {
           "nm": "SPRITE",
@@ -2606,8 +2606,8 @@
           "nm": "SC/P SUPER SUPREME",
           "cnt": "1",
           "price": "47,273",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "CB/P BLACK PEPP BEEF",
@@ -2633,28 +2633,28 @@
         {
           "nm": "BASO TAHU",
           "price": "*46000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "NASI PUTIH",
           "price": "*6000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "BASO TAHU",
           "price": "*46000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "NASI PUTIH",
           "unitprice": "6000",
           "cnt": "2x",
           "price": "*12000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         }
       ],
       "total": {
@@ -2777,8 +2777,8 @@
           "unitprice": "14.000",
           "cnt": "x2",
           "price": "28.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "1001-Choco Bun",
@@ -2786,7 +2786,7 @@
           "cnt": "x1",
           "price": "22.000",
           "categorie": "Alimentation",
-          "sous_categorie": "snack"
+          "sous_categorie": "boulangerie"
         },
         {
           "nm": "6001-Plastic Bag Small",
@@ -2812,24 +2812,24 @@
           "unitprice": "115,000",
           "cnt": "1x",
           "price": "115,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Snowman Cake Chocolate",
           "unitprice": "60,000",
           "cnt": "1x",
           "price": "60,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Strawberry Log Cake",
           "unitprice": "105,000",
           "cnt": "2x",
           "price": "210,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -2875,16 +2875,16 @@
           "unitprice": "@ 12.000",
           "cnt": "1x",
           "price": "12.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Arem Arem",
           "unitprice": "@ 12.000",
           "cnt": "2x",
           "price": "24.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -2905,43 +2905,43 @@
           "nm": "Nasi Putih",
           "cnt": "3",
           "price": "30.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Nasi Tambah",
           "cnt": "1",
           "price": "7.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Ayam Pop",
           "cnt": "2",
           "price": "40.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "Samabal SP",
           "cnt": "1",
           "price": "11.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Sambal Gabus Asin Cb",
           "cnt": "1",
           "price": "18.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         },
         {
           "nm": "Kerupuk Kuah",
           "cnt": "1",
           "price": "15.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "Ikan Bawal Besa",
@@ -2954,29 +2954,29 @@
           "nm": "Telur Dadar",
           "cnt": "1",
           "price": "10.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "produits frais"
         },
         {
           "nm": "Teh Es",
           "cnt": "1",
           "price": "7.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Teh Manis",
           "cnt": "1",
           "price": "9.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         },
         {
           "nm": "Es Batu",
           "cnt": "1",
           "price": "4.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -3009,8 +3009,8 @@
           "nm": "Mamamia",
           "cnt": "1",
           "price": "12,500",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -3064,8 +3064,8 @@
           "unitprice": "28,000",
           "cnt": "1 x",
           "price": "28,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "épicerie"
         }
       ],
       "sub_total": {
@@ -3114,8 +3114,8 @@
           "nm": "CIRENG PANDAWA",
           "cnt": "1",
           "price": "26,818",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "sub_total": {
@@ -3138,15 +3138,15 @@
           "nm": "BAKSO BNGKS",
           "cnt": "1",
           "price": "15.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "viande et poisson"
         },
         {
           "nm": "GORENGAN",
           "cnt": "6",
           "price": "6.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -3210,28 +3210,28 @@
           "cnt": "1",
           "price": "28,000",
           "categorie": "Alimentation",
-          "sous_categorie": "viande et poisson"
+          "sous_categorie": "snack"
         },
         {
           "nm": "CAKWE",
           "cnt": "1",
           "price": "17,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "PHO TAI CHIN(R)",
           "cnt": "1",
           "price": "63,000",
-          "categorie": "Loisirs",
-          "sous_categorie": "restaurant"
+          "categorie": "Alimentation",
+          "sous_categorie": "supermarché"
         },
         {
           "nm": "TEA",
           "cnt": "1",
           "price": "11,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -3254,16 +3254,16 @@
           "unitprice": "43,181",
           "cnt": "1",
           "price": "43,181",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "ES JERUK",
           "unitprice": "13,000",
           "cnt": "1",
           "price": "13,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "boissons"
         }
       ],
       "sub_total": {
@@ -3316,22 +3316,22 @@
           "unitprice": "20.000",
           "cnt": "2",
           "price": "40.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "PUYUH GO",
           "price": "6.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         },
         {
           "nm": "SATE ATI GO",
           "unitprice": "3.000",
           "cnt": "3",
           "price": "9.000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "snack"
         }
       ],
       "total": {
@@ -3356,8 +3356,8 @@
           "nm": "TRUFFLE CREAM",
           "cnt": "1",
           "price": "77,000",
-          "categorie": "Vêtements & divers",
-          "sous_categorie": "autre"
+          "categorie": "Alimentation",
+          "sous_categorie": "produits laitiers"
         },
         {
           "nm": "EARL GREY MILK TEA",

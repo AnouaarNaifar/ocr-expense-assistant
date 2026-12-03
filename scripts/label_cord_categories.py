@@ -30,27 +30,46 @@ LISTE = "\n".join(f"- {nom} ({grp}) : {df}"
                   for grp, cats in TAXO.items() for nom, df in cats.items())
 
 
-def classifie(nom_article):
+def _match(val):
+    """Valeur LLM -> nom de sous-catégorie valide (match exact puis souple)."""
+    val = str(val).strip().lower()
+    for nom in NOMS:
+        if nom.lower() == val:
+            return nom
+    for nom in NOMS:
+        if nom.lower() in val:
+            return nom
+    return "autre"
+
+
+def classify_ticket(noms):
+    """Classe TOUS les articles d'un ticket en un seul appel, AVEC contexte.
+
+    Le modèle voit la liste complète -> déduit le type de commerce (café, boulangerie…)
+    -> bien moins de 'autre'. Retourne {nm: sous_catégorie}.
+    """
+    liste_articles = "\n".join(f"- {nm}" for nm in noms)
     prompt = (
-        "Tu classes un article de ticket de caisse dans UNE sous-catégorie de dépense.\n"
-        "Choisis EXACTEMENT une valeur parmi cette liste (réponds par le seul nom, rien d'autre) :\n"
-        f"{LISTE}\n\n"
-        f"Article : \"{nom_article}\"\n"
-        "Si l'article n'est pas un vrai produit (promo, coupon, remise, total) ou ne correspond "
-        "à rien, réponds : autre\nSous-catégorie :"
+        "Voici les articles d'UN SEUL ticket de caisse. Déduis le type de commerce, "
+        "puis classe CHAQUE article dans une sous-catégorie de la liste ci-dessous.\n\n"
+        f"Sous-catégories autorisées :\n{LISTE}\n\n"
+        "Règle : n'utilise \"autre\" QUE pour les lignes qui ne sont PAS un vrai produit "
+        "(promo, coupon, remise, total, numéro de carte). Pour tout vrai produit, choisis "
+        "toujours la meilleure sous-catégorie, jamais \"autre\".\n\n"
+        f"Articles :\n{liste_articles}\n\n"
+        "Réponds UNIQUEMENT par un objet JSON {nom_article_exact: sous_catégorie}, "
+        "par ex. {\"ICE BLACKCOFFE\": \"café\", \"DONAT GULA\": \"boulangerie\"}."
     )
     try:
         r = ollama.chat(model=LLM, messages=[{"role": "user", "content": prompt}],
-                        think=False, options={"temperature": 0, "num_predict": 20})
-    except Exception as e:  # hoquet GPU/serveur : on ne fait pas planter tout le run
-        print(f"    [warn] échec LLM sur {nom_article!r} : {str(e)[:80]}", flush=True)
-        return "autre"
-    out = re.sub(r"<think>.*?</think>", "", r["message"]["content"], flags=re.S).strip().lower()
-    # retrouve la sous-catégorie citée (match sur nom normalisé)
-    for nom in NOMS:
-        if nom.lower() in out:
-            return nom
-    return "autre"
+                        think=False, options={"temperature": 0, "num_predict": 600})
+        txt = re.sub(r"<think>.*?</think>", "", r["message"]["content"], flags=re.S)
+        a, b = txt.find("{"), txt.rfind("}")
+        d = json.loads(txt[a:b + 1]) if a != -1 and b > a else {}
+    except Exception as e:
+        print(f"    [warn] ticket échec LLM : {str(e)[:80]}", flush=True)
+        d = {}
+    return {nm: _match(d.get(nm, "")) for nm in noms}
 
 
 def main():
@@ -64,10 +83,12 @@ def main():
         menu = gt.get("menu", [])
         if isinstance(menu, dict):
             menu = [menu]
+        noms = [it["nm"] for it in menu if it.get("nm")]
+        mapping = classify_ticket(noms) if noms else {}
         for it in menu:                       # on AUGMENTE le gt_parse en place
             if not it.get("nm"):
                 continue
-            sous = classifie(it["nm"])
+            sous = mapping.get(it["nm"], "autre")
             it["categorie"] = NOM_TO_GROUPE[sous]       # catégorie = groupe (6 postes)
             it["sous_categorie"] = sous                 # sous-catégorie = nom fin
             n_art += 1
