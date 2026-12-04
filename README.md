@@ -57,8 +57,41 @@ process(image) :  image ─[qwen2.5vl]→ texte OCR ─[qwen3 few-shot]→ monta
 
 Démo : `python src/pipeline.py --n 3` (nécessite `ollama serve` + `qwen2.5vl:7b` et `qwen3`).
 
-## Installation
-1. Créer/activer le venv `venv_expense_assistant`.
-2. `pip install -r requirements.txt`
-3. Copier `.env.example` en `.env` et remplir les valeurs.
-4. Installer Tesseract (Windows : `winget install -e --id UB-Mannheim.TesseractOCR`).
+## Mise en route (collaborateur)
+
+Après `git clone`/`git pull`, le dépôt contient **tout le code + toutes les données
+synthétiques** (`data/tickets/`, labels, résultats). Il reste à reconstruire l'environnement,
+la config et la base (quelques commandes). CORD se télécharge tout seul au 1er usage.
+
+### 1. Environnement Python
+```powershell
+python -m venv venv_expense_assistant
+.\venv_expense_assistant\Scripts\activate       # (Linux/macOS : source venv_expense_assistant/bin/activate)
+pip install -r requirements.txt
+```
+
+### 2. Configuration
+```powershell
+copy .env.example .env      # puis remplir : OLLAMA_MODEL=qwen3  et  TESSERACT_CMD=<chemin tesseract.exe>
+```
+
+### 3. Base de données (régénérée depuis les données versionnées, SANS Ollama)
+```powershell
+python src/build_db.py      # crée data/expenses.db : 160 tickets / 673 articles
+```
+→ Suffisant pour **lire les données et travailler sur la base**.
+
+### 4. Pour (re)lancer OCR / extraction / classification — outils externes
+- **Tesseract** (OCR baseline) : `winget install -e --id UB-Mannheim.TesseractOCR`
+- **Ollama** + modèles :
+  ```powershell
+  ollama pull qwen2.5vl:7b    # OCR vision
+  ollama pull qwen3           # extraction / classification
+  ollama serve                # démarrer le serveur
+  ```
+- **CORD** : rien à faire — `datasets.load_dataset("naver-clova-ix/cord-v2")` le télécharge
+  (cache HuggingFace) au 1er lancement des notebooks.
+
+### Ce qui n'est PAS dans le dépôt (normal)
+`venv_expense_assistant/`, `.env` (secrets), `data/expenses.db` (régénérée), le dataset CORD
+(téléchargé), et les supports de cours `IA_Gen/` `NLP/`.
