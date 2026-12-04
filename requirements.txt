@@ -5,4 +5,5 @@ jiwer==4.0.0
 python-dotenv==1.2.4
 ollama==0.6.3
 pydantic==2.14.4
+scikit-learn==1.9.1
 ipykernel==7.4.0

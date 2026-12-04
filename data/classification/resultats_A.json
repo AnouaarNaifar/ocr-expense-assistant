@@ -1,0 +1,22 @@
+{
+  "n_articles": 673,
+  "n_sous_cat": 29,
+  "n_postes": 6,
+  "noms_uniques": 282,
+  "ratio_unicite": 0.42,
+  "standard_80_20": {
+    "f1_macro": 0.794,
+    "f1_pond": 0.836,
+    "acc": 0.837
+  },
+  "noms_disjoints_sous_cat": {
+    "f1_macro": 0.243,
+    "f1_pond": 0.242,
+    "acc": 0.262
+  },
+  "noms_disjoints_poste": {
+    "f1_macro": 0.404,
+    "f1_pond": 0.549,
+    "acc": 0.554
+  }
+}

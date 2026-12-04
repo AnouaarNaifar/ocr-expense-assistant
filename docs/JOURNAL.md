@@ -1,5 +1,53 @@
 # Journal de bord
 
+## Étape 4 — Classification des catégories (04/12/2026)
+
+**Objectif :** premier modèle *entraîné* du projet — prédire la **catégorie de dépense** d'un
+article à partir de son seul **nom**. Notebook `04_classification.ipynb`, code dans
+`src/classifier.py` (modèle A) et `scripts/classify_llm.py` (modèle B).
+
+**Jeu de données.** On traite les **673 articles étiquetés** de `data/tickets/` comme **un seul
+corpus unifié** (plus de distinction courses / receipts_eval dans l'analyse ; la provenance
+reste tracée dans les données). Cible fine = `sous_categorie` (29 classes), poste (6) déduit.
+
+**Problème identifié — fuite de vocabulaire.** Beaucoup de noms se répètent (**282 noms uniques
+sur 673**, ratio 0,42 ; « BAGUETTE » ×17…). Avec un **split aléatoire**, le même nom tombe en
+train ET en test → le classifieur **mémorise** au lieu de généraliser → score illusoire (ex.
+accuracy ≈ **1,0** sur les noms récurrents). C'est de la fuite de données.
+
+**Parade retenue (Option 1).** Évaluation à **noms disjoints** (`StratifiedGroupKFold`, groupe =
+le nom) : aucun nom partagé entre train et test, **sans jeter de données**. Préféré à la
+déduplication (qui perd du signal et ne couvrait que les courses). L'**écart** entre split
+standard et noms disjoints **mesure** la fuite.
+
+**Déséquilibre des classes** (Alimentation 52 % ↔ parking 5 articles) géré à 3 niveaux :
+`class_weight='balanced'` (modèle A), stratification au découpage, **F1 macro** comme métrique
+reine (le LLM, lui, n'est pas affecté par le déséquilibre).
+
+**Modèles comparés (même jeu de test à noms disjoints, n=156).**
+
+| | sous-cat (29) F1 macro | poste (6) F1 macro |
+|---|---|---|
+| A — TF-IDF(char+mots)+LogReg (entraîné) | 0,135 | 0,372 |
+| **B — LLM `qwen3` + définitions (0 entraînement)** | **0,420** | **0,754** |
+
+Modèle A seul, validation croisée noms disjoints : F1 macro **0,243** (sous-cat) / **0,404**
+(poste) vs **0,794** en split standard flatté.
+
+**Conclusion.** TF-IDF **mémorise un vocabulaire fermé** et s'effondre sur des noms **inédits** ;
+le **LLM généralise par le sens** et double le F1. → **Modèle B retenu pour prédire les
+catégories de CORD** (noms indonésiens inconnus). A conservé comme **baseline de comparaison**
+(indispensable pour chiffrer l'apport du LLM) et éventuel **cache** pour produits récurrents.
+
+**Décisions :** évaluation honnête privilégiée sur chiffres flatteurs ; `scikit-learn==1.9.1`
+ajouté ; résultats mis en cache dans `data/classification/` (le notebook relit sans relancer
+le LLM). **Reste :** appliquer B aux articles CORD → base (`cat_source='classifiee'`).
+
+**Correctif extraction (`src/pipeline.py`, suite PR #1).** La PR #1 (anti-swap `cnt`/`price`)
+laissait quantités/codes produit dans `nm` (« 1 EGG TART ») → F1 nom+prix chutait (0,58 → 0,32).
+Ajout de `_nettoyer_nom` (retire tag/code/quantité en tête, bascule la qté dans `cnt`) :
+F1 nom+prix **0,58 → 0,62**, F1 prix **0,81 → 0,81** (préservé), anti-swap conservé.
+
 ## Étape 4 — Base SQLite + données (EN COURS, 02/12/2026)
 
 **Objectif :** construire la base de l'application (stockage + rapports + Q&A + prévision)

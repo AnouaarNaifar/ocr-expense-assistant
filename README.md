@@ -40,10 +40,16 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
 - **Étape 4 (en cours)** : base SQLite (`user`/`categorie`/`ticket`/`line_item`) + taxonomie
   **6 postes / 45 catégories** (définitions dans `data/taxonomie.json`). **Dataset synthétique
-  unifié** `data/tickets/` = **160 tickets / 673 articles** (courses 60 + receipts_eval 100),
-  schéma unique, catégories *baked*. Base régénérable : `python src/build_db.py`.
-  **Rôles** : CORD = lecture/extraction (benchmark) · synthétiques = **classification**.
-  Prochain : entraîner un classifieur de catégories (TF-IDF/LogReg vs LLM), puis prédire CORD.
+  unifié** `data/tickets/` = **160 tickets / 673 articles** (schéma unique, catégories *baked*).
+  Base régénérable : `python src/build_db.py`. **Rôles** : CORD = lecture/extraction (benchmark)
+  · synthétiques = **classification**.
+- **Classification des catégories** (notebook `04`, 1er modèle *entraîné*) : prédire la catégorie
+  d'un article depuis son **nom**. Jeu unifié (673 articles), cible `sous_categorie` (29) →
+  poste (6) déduit. **Fuite de vocabulaire** (282 noms uniques/673) neutralisée par évaluation à
+  **noms disjoints** (`StratifiedGroupKFold`). Déséquilibre géré (class_weight + **F1 macro**).
+  **A (TF-IDF+LogReg) vs B (LLM `qwen3`)** sur le même test noms disjoints : poste F1 macro
+  **0,37 vs 0,75** ; sous-cat **0,14 vs 0,42**. → TF-IDF **mémorise** / **LLM généralise** →
+  **B retenu** pour prédire CORD. Prochain : appliquer B aux articles CORD (`cat_source='classifiee'`).
 
 ## Pipeline de bout en bout
 
