@@ -51,12 +51,14 @@ def _parse_json(txt):
     return {}
 
 
-def _ask_llm(prompt, num_predict):
+def _ask_llm(prompt, num_predict, schema=None):
     # think=False : qwen3 raisonne sinon et renvoie des réponses vides (cf. étape 3).
+    # schema : JSON schema imposé à la sortie (structured output Ollama) -> types garantis.
     r = ollama.chat(
         model=LLM,
         messages=[{"role": "user", "content": prompt}],
         think=False,
+        format=schema,
         options={"temperature": 0, "num_predict": num_predict},
     )
     return _parse_json(r["message"]["content"])
@@ -96,21 +98,89 @@ _EX_ARTICLES = (
     'Exemple 2 :\n'
     'Texte OCR : "WARUNG XYZ\\nNasi Goreng 30.000\\nTotal 30.000\\nCash 50.000"\n'
     'JSON : {"menu": [{"nm": "Nasi Goreng", "cnt": null, "price": "30.000"}]}\n\n'
+    # Ex. 3 : pas de quantité, séparateur virgule, ligne d'option (topping) -> 1 objet par
+    # ligne de prix ; "TOTAL ITEMS" n'est PAS un nombre d'objets à produire.
+    'Exemple 3 :\n'
+    'Texte OCR : "MILK TEA (M) 20,000\\nPEARL (M) 3,000\\nSUB TOTAL 23,000\\n'
+    'TOTAL ITEMS 1\\nCASH 50,000"\n'
+    'JSON : {"menu": [{"nm": "MILK TEA (M)", "cnt": null, "price": "20,000"}, '
+    '{"nm": "PEARL (M)", "cnt": null, "price": "3,000"}]}\n\n'
 )
+
+# Sortie contrainte : cnt et price ne peuvent pas recevoir n'importe quoi.
+_SCHEMA_ARTICLES = {
+    "type": "object",
+    "properties": {
+        "menu": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "nm": {"type": ["string", "null"]},
+                    "cnt": {"type": ["string", "null"]},
+                    "price": {"type": ["string", "null"]},
+                },
+                "required": ["nm", "cnt", "price"],
+            },
+        }
+    },
+    "required": ["menu"],
+}
+
+_RE_QTE = re.compile(r"^\s*[xX]?\s*(\d{1,2})(?:[.,]0{1,2})?\s*[xX]?\s*$")   # 1, 2, x3, 2.00 (pas 25.000)
+_RE_MONTANT = re.compile(r"^\s*[-]?[A-Z]{0,3}\s*\d{1,3}(?:[.,\s]?\d{3})*(?:[.,]\d{1,2})?\s*$")
+
+
+def _nature(v):
+    """Classe une valeur extraite : 'qte', 'montant', 'texte' ou None."""
+    if v is None or str(v).strip() == "":
+        return None
+    s = str(v)
+    if _RE_QTE.match(s):
+        return "qte"
+    if _RE_MONTANT.match(s):
+        return "montant"
+    return "texte"
+
+
+def _corriger_article(it):
+    """Garde-fou déterministe : remet chaque valeur dans le bon champ selon sa forme.
+
+    Ex. {"nm": "JASMIN MT", "cnt": "24000", "price": "COCONUT JELLY"} -> le montant va
+    dans price, le texte dans nm. Une 2e valeur texte est renvoyée à part (article perdu).
+    """
+    vals = [it.get(k) for k in CHAMPS_ARTICLE]
+    natures = [_nature(v) for v in vals]
+    if natures[1] in (None, "qte") and natures[2] in (None, "montant", "qte"):
+        return [it]                                  # déjà cohérent (cas normal)
+    textes = [v for v, n in zip(vals, natures) if n == "texte"]
+    montants = [v for v, n in zip(vals, natures) if n == "montant"]
+    qtes = [v for v, n in zip(vals, natures) if n == "qte"]
+    out = {"nm": textes[0] if textes else None,
+           "cnt": qtes[0] if qtes else None,
+           "price": montants[0] if montants else (qtes[1] if len(qtes) > 1 else None)}
+    res = [out]
+    for t in textes[1:]:                             # nom orphelin -> article sans prix
+        res.append({"nm": t, "cnt": None, "price": None})
+    return res
 
 
 def extract_articles(texte):
     schema = ('Renvoie UNIQUEMENT un objet JSON de la forme '
               '{"menu": [{"nm": nom, "cnt": quantité, "price": prix}, ...]}. '
-              'Un objet par article acheté. Mets null si une valeur manque. '
+              'Un objet par ligne d\'article ayant un prix (y compris les options/suppléments). '
+              '"nm" = le texte du nom ; "cnt" = la quantité (petit entier, souvent absente -> null) ; '
+              '"price" = le montant de la ligne. Ne mets JAMAIS un nom dans "price" ni un montant '
+              'dans "cnt". Mets null si une valeur manque. '
               "Montants et noms tels qu'écrits. N'inclus PAS les totaux/taxes/paiements.")
     prompt = (f"{_EX_ARTICLES}Tu extrais la liste des articles d'un ticket depuis son texte OCR.\n"
               f"{schema}\n\nTexte OCR :\n<<<\n{texte}\n>>>\nRéponds uniquement par le JSON.")
-    d = _ask_llm(prompt, num_predict=800)
+    d = _ask_llm(prompt, num_predict=800, schema=_SCHEMA_ARTICLES)
     menu = d.get("menu", []) if isinstance(d, dict) else []
     if isinstance(menu, dict):
         menu = [menu]
-    return [{k: it.get(k) for k in CHAMPS_ARTICLE} for it in menu if isinstance(it, dict)]
+    articles = [{k: it.get(k) for k in CHAMPS_ARTICLE} for it in menu if isinstance(it, dict)]
+    return [a for it in articles for a in _corriger_article(it)]
 
 
 # --------------------------------------------------------------------------- #
