@@ -165,6 +165,37 @@ def _corriger_article(it):
     return res
 
 
+# Préfixes parasites à retirer du nom, en tête : tag crochet, code produit, petite quantité.
+_RE_TAG = re.compile(r"^\s*\[[^\]]*\]\s*")              # "[REG] "
+_RE_CODE = re.compile(r"^\s*\d{3,}(?:[-/]\d+)*\s+")     # "0571-1854 ", "1002-0060 "
+_RE_QTE_TETE = re.compile(r"^\s*(\d{1,2})\s+(?=\D)")    # "1 EGG TART" -> qté 1 + "EGG TART"
+
+
+def _nettoyer_nom(it):
+    """Nettoie le nom : retire en boucle tag / code produit / quantité collés en tête,
+    et bascule la quantité vers `cnt` (si `cnt` est vide). Le modèle duplique parfois
+    la quantité (dans `cnt` ET `nm`) -> on strippe `nm` même si `cnt` est déjà rempli.
+    Restaure l'appariement avec le nom de la vérité terrain sans défaire l'anti-swap.
+    """
+    nom = it.get("nm")
+    if not isinstance(nom, str):
+        return it
+    qte = None
+    while True:
+        nom2 = _RE_TAG.sub("", _RE_CODE.sub("", nom))   # tag + code produit
+        m = _RE_QTE_TETE.match(nom2)
+        if m:
+            qte = qte or m.group(1)                      # 1re quantité vue -> cnt
+            nom2 = nom2[m.end():]
+        if nom2 == nom:                                  # plus rien à retirer
+            break
+        nom = nom2
+    if qte and not (it.get("cnt") or "").strip():
+        it["cnt"] = qte
+    it["nm"] = nom.strip() or None
+    return it
+
+
 def extract_articles(texte):
     schema = ('Renvoie UNIQUEMENT un objet JSON de la forme '
               '{"menu": [{"nm": nom, "cnt": quantité, "price": prix}, ...]}. '
@@ -180,7 +211,7 @@ def extract_articles(texte):
     if isinstance(menu, dict):
         menu = [menu]
     articles = [{k: it.get(k) for k in CHAMPS_ARTICLE} for it in menu if isinstance(it, dict)]
-    return [a for it in articles for a in _corriger_article(it)]
+    return [_nettoyer_nom(a) for it in articles for a in _corriger_article(it)]
 
 
 # --------------------------------------------------------------------------- #
