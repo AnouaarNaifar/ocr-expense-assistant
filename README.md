@@ -17,8 +17,8 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 1 | Exploration CORD | ✅ |
 | 2 | OCR léger (Tesseract) | ✅ |
 | 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
-| 4 | SQLite + synthétique + classification | 🚧 en cours |
-| 5 | Rapports + vérif chiffres + Q&A | ⬜ |
+| 4 | SQLite + synthétique + classification | ✅ |
+| 5 | Rapports + vérif chiffres + Q&A | 🚧 prochaine |
 | 6 | Prévision + Streamlit | ⬜ |
 | 7 | Finalisation (tests, gel v1.0) | ⬜ |
 
@@ -49,7 +49,12 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   **noms disjoints** (`StratifiedGroupKFold`). Déséquilibre géré (class_weight + **F1 macro**).
   **A (TF-IDF+LogReg) vs B (LLM `qwen3`)** sur le même test noms disjoints : poste F1 macro
   **0,37 vs 0,75** ; sous-cat **0,14 vs 0,42**. → TF-IDF **mémorise** / **LLM généralise** →
-  **B retenu** pour prédire CORD. Prochain : appliquer B aux articles CORD (`cat_source='classifiee'`).
+  **B retenu** pour prédire CORD.
+- **CORD en base (étape 4 close)** : le modèle B a classé les **251 articles / 100 tickets CORD**
+  (`cat_source='classifiee'`, cache `data/eval/cord_gt_categorise.json`), chargés par
+  `src/build_db.py`. CORD n'ayant pas de date, dates **synthétisées** (seed=42, même fenêtre que
+  le synthétique, `date_source='synthetique'`). Base finale : **260 tickets / 924 articles**
+  (160/673 synthétiques *vérité terrain* + 100/251 CORD *classifiés*).
 
 ## Pipeline de bout en bout
 
@@ -83,7 +88,7 @@ copy .env.example .env      # puis remplir : OLLAMA_MODEL=qwen3  et  TESSERACT_C
 
 ### 3. Base de données (régénérée depuis les données versionnées, SANS Ollama)
 ```powershell
-python src/build_db.py      # crée data/expenses.db : 160 tickets / 673 articles
+python src/build_db.py      # crée data/expenses.db : 260 tickets / 924 articles (synthétique + CORD)
 ```
 → Suffisant pour **lire les données et travailler sur la base**.
 

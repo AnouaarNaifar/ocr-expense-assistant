@@ -1,5 +1,41 @@
 # Journal de bord
 
+## Étape 4 — CORD en base : catégories classifiées + dates synthétisées (05/12/2026)
+
+**Objectif :** clore l'étape 4 en appliquant le **modèle B (LLM)** aux articles de **CORD** et
+en chargeant ces 100 tickets dans la base, avec provenance étiquetée.
+
+**Fait :**
+- **Classification de CORD par le modèle B** (déjà produite par `scripts/label_cord_categories.py`,
+  cache versionné `data/eval/cord_gt_categorise.json`) : les 251 articles des 100 tickets CORD
+  reçoivent une `sous_categorie` + `categorie` **prédites** par `qwen3`. Appel **par ticket entier**
+  (le modèle voit toute la liste → déduit le type de commerce → bien moins d'« autre »).
+- **Chargement en base** (`load_cord` dans `src/build_db.py`) : 100 tickets `source='cord'`,
+  `devise='IDR'`, `cat_source='classifiee'`. 0 article sans catégorie ; **34/251 → « autre »**
+  (lignes non-produit : promo, total…). Répartition cohérente avec CORD (restauration) :
+  Alimentation 208, Vêtements & divers 37, reste marginal.
+- **Dates CORD synthétisées** (`_dates_synthetiques`, seed=42) : CORD n'a **pas de date** →
+  on en tire de façon **déterministe** sur la **même fenêtre que le synthétique**
+  (2025-01-01 → 2026-11-30), étiquetées `date_source='synthetique'`. Nécessaire pour les
+  rapports/prévision (étapes 5-6).
+- **Base finale régénérable** (`python src/build_db.py`, sans Ollama) : **260 tickets / 924
+  articles** = 160/673 synthétiques (`cat_source='synthetique'`, vérité terrain) + 100/251 CORD
+  (`cat_source='classifiee'`, prédites).
+
+**Décisions / pourquoi :**
+- **Articles CORD = `gt_parse` (noms propres)**, pas la sortie OCR bruitée : on sépare le
+  benchmark d'extraction (étape 3, mesuré en F1 sur CORD) de l'alimentation de la base. La
+  classification porte donc sur des libellés fiables.
+- **`cat_source='classifiee'` vs `'synthetique'`** reste la ligne de partage de la **table de
+  provenance** : les catégories CORD sont des **prédictions**, pas une vérité terrain → jamais
+  mélangées aux métriques officielles.
+- Montants IDR via `to_int` (« 60.000 » → 60000) : entier en plus petite unité, devise tracée.
+
+**Reste (étape 5) :** rapports de dépenses + vérification des chiffres (cohérence
+subtotal/tax/total) + Q&A (texte→SQL, piste RAG).
+
+**Tag :** `etape-4`
+
 ## Étape 4 — Classification des catégories (04/12/2026)
 
 **Objectif :** premier modèle *entraîné* du projet — prédire la **catégorie de dépense** d'un
