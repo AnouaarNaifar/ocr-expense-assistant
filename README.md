@@ -55,6 +55,11 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   `src/build_db.py`. CORD n'ayant pas de date, dates **synthétisées** (seed=42, même fenêtre que
   le synthétique, `date_source='synthetique'`). Base finale : **260 tickets / 924 articles**
   (160/673 synthétiques *vérité terrain* + 100/251 CORD *classifiés*).
+- **Couche de nettoyage/validation** (`src/cleaning.py`) : porte **unique** avant tout `INSERT`
+  (CORD + synthétique, et `pipeline.py` à venir). Normalise, **comble les NULL** via l'invariant
+  `prix = prix_unitaire × quantité` (sans jamais écraser une valeur présente → vérité terrain
+  intacte, *testé : 0 écrasement*), et **signale** les anomalies dans une colonne `anomalie`
+  (prix ≤ 0, incohérences, etc.). Comble 184→2 `prix_unitaire` manquants côté CORD.
 
 ## Pipeline de bout en bout
 

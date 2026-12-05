@@ -17,13 +17,14 @@ fenêtre que le synthétique (date_source='synthetique'), pour alimenter rapport
 """
 import json
 import random
-import re
 import sqlite3
 import unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
 from db import create_db, DB_PATH   # schéma (même dossier src/)
+from cleaning import (to_int, to_qty, clean_article, check_ticket,  # porte unique avant INSERT
+                      joindre)
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMIE = json.loads((ROOT / "data" / "taxonomie.json").read_text(encoding="utf-8"))
@@ -38,26 +39,8 @@ SEED = 42
 
 
 # --------------------------------------------------------------------------- #
-# Conversions
+# Conversions (to_int / to_qty : importées de cleaning.py — source unique)
 # --------------------------------------------------------------------------- #
-def to_int(s):
-    """Montant -> entier (plus petite unité). '44,000'->44000, '80.90'->8090."""
-    if s is None:
-        return None
-    d = re.sub(r"\D", "", str(s))
-    return int(d) if d else None
-
-
-def to_qty(s):
-    """Quantité -> float. '2.000'->2.0, '1'->1.0."""
-    if s is None:
-        return None
-    try:
-        return float(str(s).replace(",", "."))
-    except ValueError:
-        return None
-
-
 def _norm(s):
     s = unicodedata.normalize("NFKD", str(s or "")).encode("ascii", "ignore").decode()
     return s.lower().strip()
@@ -86,6 +69,38 @@ def _cat_lookup(con):
     return {_norm(nom): cid for cid, nom in con.execute("SELECT id, nom FROM categorie")}
 
 
+def _inserer_menu(con, tid, menu, cats, autre, cat_source):
+    """Insère les articles d'un ticket en passant CHACUN par clean_article (cleaning.py),
+    puis pose les drapeaux de cohérence du ticket (check_ticket). Retourne le nb d'articles.
+    """
+    if isinstance(menu, dict):
+        menu = [menu]
+    somme = 0
+    n = 0
+    for it in menu:
+        sous = it.get("sous_categorie")
+        cid = cats.get(_norm(sous), autre)
+        cat_nom = sous if _norm(sous) in cats else "autre"   # nom EFFECTIF pour C6
+        champs, flags = clean_article(it, categorie_nom=cat_nom)
+        con.execute(
+            """INSERT INTO line_item (ticket_id, nom, quantite, prix, prix_unitaire,
+                                      categorie_id, cat_source, anomalie)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (tid, champs["nom"], champs["quantite"], champs["prix"],
+             champs["prix_unitaire"], cid, cat_source, joindre(flags)),
+        )
+        if champs["prix"] is not None:
+            somme += champs["prix"]
+        n += 1
+    # E : cohérence du ticket (après les lignes)
+    tot, sub, tax = con.execute(
+        "SELECT total, subtotal, tax FROM ticket WHERE id = ?", (tid,)).fetchone()
+    tflags = check_ticket(tot, sub, tax, somme, n)
+    if tflags:
+        con.execute("UPDATE ticket SET anomalie = ? WHERE id = ?", (joindre(tflags), tid))
+    return n
+
+
 def load_tickets(con, user_id):
     """Charge le dataset unifié data/tickets/ (catégories déjà baked par article)."""
     cats = _cat_lookup(con)
@@ -106,19 +121,7 @@ def load_tickets(con, user_id):
         )
         tid = cur.lastrowid
         nt += 1
-        menu = gt.get("menu", [])
-        if isinstance(menu, dict):
-            menu = [menu]
-        for it in menu:
-            cid = cats.get(_norm(it.get("sous_categorie")), autre)
-            con.execute(
-                """INSERT INTO line_item (ticket_id, nom, quantite, prix, prix_unitaire,
-                                          categorie_id, cat_source)
-                   VALUES (?, ?, ?, ?, ?, ?, 'synthetique')""",
-                (tid, it.get("nm"), to_qty(it.get("cnt")), to_int(it.get("price")),
-                 to_int(it.get("unitprice")), cid),
-            )
-            ni += 1
+        ni += _inserer_menu(con, tid, gt.get("menu", []), cats, autre, "synthetique")
     return nt, ni
 
 
@@ -164,18 +167,8 @@ def load_cord(con, user_id):
         menu = gt.get("menu", [])
         if isinstance(menu, dict):
             menu = [menu]
-        for it in menu:
-            if not it.get("nm"):
-                continue
-            cid = cats.get(_norm(it.get("sous_categorie")), autre)
-            con.execute(
-                """INSERT INTO line_item (ticket_id, nom, quantite, prix, prix_unitaire,
-                                          categorie_id, cat_source)
-                   VALUES (?, ?, ?, ?, ?, ?, 'classifiee')""",
-                (tid, it.get("nm"), to_qty(it.get("cnt")), to_int(it.get("price")),
-                 to_int(it.get("unitprice")), cid),
-            )
-            ni += 1
+        menu = [it for it in menu if it.get("nm")]         # CORD : lignes sans nom ignorées
+        ni += _inserer_menu(con, tid, menu, cats, autre, "classifiee")
     return nt, ni
 
 

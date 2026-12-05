@@ -50,7 +50,8 @@ CREATE TABLE IF NOT EXISTS ticket (
     devise       TEXT    DEFAULT 'TND',     -- 'TND' | 'IDR'
     total        INTEGER,                   -- montant total, entier (plus petite unité)
     subtotal     INTEGER,                   -- sous-total avant taxe (ticket, nullable)
-    tax          INTEGER
+    tax          INTEGER,
+    anomalie     TEXT                       -- drapeaux de cohérence (cleaning.py), NULL si OK
 );
 
 -- Les articles d'un ticket (relation 1-à-N), catégorisés via la taxonomie.
@@ -62,7 +63,8 @@ CREATE TABLE IF NOT EXISTS line_item (
     prix          INTEGER,                  -- prix total de la ligne (entier) — champ clé
     prix_unitaire INTEGER,
     categorie_id  INTEGER REFERENCES categorie(id),
-    cat_source    TEXT    CHECK (cat_source IN ('synthetique', 'classifiee'))
+    cat_source    TEXT    CHECK (cat_source IN ('synthetique', 'classifiee')),
+    anomalie      TEXT                      -- drapeaux dérivation/validation (cleaning.py), NULL si propre
 );
 
 -- Index utiles pour les rapports (agrégations par date / catégorie / utilisateur).

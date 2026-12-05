@@ -1,5 +1,48 @@
 # Journal de bord
 
+## Étape 4 — Couche de nettoyage/validation avant insertion (05/12/2026)
+
+**Objectif :** une **porte unique** (`src/cleaning.py`) par laquelle passe tout article
+**avant** d'entrer dans SQLite — appelée par `build_db.py` (CORD + synthétique) et, à
+l'étape 5+, par `pipeline.py` (nouveaux tickets). Fixe les formats attendus et complète les
+données incomplètes, sans jamais abîmer la vérité terrain.
+
+**Décision clé — politique UNIQUE, pas de mode synthétique/CORD.** On a d'abord envisagé un
+mode `valider` (synthétique) vs `reparer` (CORD). Abandonné : la sécurité qu'il apportait est
+**déjà garantie par les règles** — la dérivation ne **comble que les NULL** et **n'écrase
+jamais** une valeur présente cohérente. Le comportement « valider vs réparer » **émerge des
+données** (no-op là où c'est complet, comblage là où ça manque). Plus simple et vérifiable.
+
+**Règles (spéc complète en commentaire de `cleaning.py`) :**
+- **A — normalisation** : montants → entier (plus petite unité), quantité → float, nom trimé.
+- **B — dérivation** autour de l'**invariant `prix = prix_unitaire × quantité`** : on classe
+  par ce qui est connu (jamais une inconnue déduite d'une autre inconnue → pas de cercle
+  vicieux). Chaque champ calculé est **marqué** (`prix_unit_derive`, `qte_supposee`…).
+- **C — validation** (signale, ne force pas) : prix ≤ 0, qté ≤ 0, incohérence prix (tolérance
+  1 unité), prix unitaire suspect, nom manquant, ligne non-produit (catégorie « autre »).
+- **D — nom** : réutilise `nettoyer_nom` (retire tag/code/qté **en tête**). **On NE traite PAS**
+  « xN » en fin de nom (« OEUFS x12 » = conditionnement, pas quantité d'achat — vu dans les
+  données) ; la quantité vient du champ `cnt`.
+- **E — ticket** : Σ(lignes) vs subtotal, subtotal+tax vs total (tolérance **relative** 1 %,
+  adaptée à l'IDR), ticket vide. Prépare la « vérification des chiffres » de l'étape 5.
+
+**Persistance :** colonne **`anomalie TEXT`** ajoutée à `line_item` **et** `ticket` (drapeaux
+séparés par « ; »), interrogeable en SQL (`WHERE anomalie LIKE '%incoherence_prix%'`).
+
+**Refactor (règle D1, source unique) :** `to_int`/`to_qty` et `nettoyer_nom` **déplacés** vers
+`cleaning.py` ; `build_db.py` et `pipeline.py` les importent de là. `cleaning.py` est **pur
+Python** (zéro dépendance) → `build_db.py` reste exécutable **sans Ollama**.
+
+**Résultats (après `python src/build_db.py`) :**
+- `prix_unitaire` comblé : CORD **184→2** NULL, synthétique **265→0**.
+- **Vérité terrain préservée** : test de non-régression → **0 écrasement** sur les 673 articles
+  synthétiques, **0 nom modifié** (seuls des NULL comblés).
+- Anomalies **réelles** confirmées par échantillon : sacs plastique à 0 (reçus indonésiens),
+  arrondis au poids (0,75 kg : 1120 vs 1125), carburant. **64 tickets** `total_incoherent`.
+
+**Reste (étape 5) :** exploiter la colonne `anomalie` dans les rapports (vérif des chiffres) +
+Q&A (texte→SQL).
+
 ## Étape 4 — CORD en base : catégories classifiées + dates synthétisées (05/12/2026)
 
 **Objectif :** clore l'étape 4 en appliquant le **modèle B (LLM)** aux articles de **CORD** et
