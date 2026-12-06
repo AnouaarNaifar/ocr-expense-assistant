@@ -13,6 +13,9 @@ __pycache__/
 # Bases de données locales
 *.db
 
+# Rapports PDF générés (artefacts régénérables par l'app / le notebook)
+data/rapport_*.pdf
+
 # Données volumineuses (téléchargées ou régénérables)
 data/raw/
 data/synthetic/

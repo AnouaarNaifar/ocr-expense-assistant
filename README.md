@@ -18,7 +18,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 2 | OCR léger (Tesseract) | ✅ |
 | 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
 | 4 | SQLite + synthétique + classification | ✅ |
-| 5 | Rapports + vérif chiffres + Q&A | 🚧 prochaine |
+| 5 | Rapports (dashboard + PDF) · vérif chiffres · Q&A | 🚧 dashboard + PDF faits ; Q&A à venir |
 | 6 | Prévision + Streamlit | ⬜ |
 | 7 | Finalisation (tests, gel v1.0) | ⬜ |
 
@@ -64,6 +64,13 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   construction (`cleaning.vers_tnd`, échelle = minor units **ISO 4217** + taux de change fixes),
   pour des rapports **en montants** sur un seul jeu de données. `devise='TND'` partout, devise
   d'origine gardée dans `ticket.devise_origine`. Total unifié ≈ **53 692 TND**.
+- **Dashboard de dépenses (étape 5)** : app **Streamlit** (`app.py`) sur toute la base, avec
+  **filtres** (période, catégories, sous-catégories en cascade) dont les KPIs et graphiques se
+  **recalculent en direct** (et à l'ajout d'un ticket), un **volet qualité** (colonne `anomalie`)
+  et un **export PDF** du rapport filtré. Calcul/affichage séparés (`src/reports.py`,
+  `src/report_charts.py`, `src/report_pdf.py`) ; graphiques conformes au skill *dataviz*.
+  Lancer : `streamlit run app.py` (base construite via `python src/build_db.py`). Démo notebook :
+  `notebooks/05_rapports.ipynb`.
 
 ## Pipeline de bout en bout
 

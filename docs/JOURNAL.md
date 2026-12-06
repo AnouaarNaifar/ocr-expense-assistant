@@ -1,5 +1,46 @@
 # Journal de bord
 
+## Étape 5 — Dashboard de dépenses interactif + export PDF (06/12/2026)
+
+**Objectif :** un **rapport/dashboard unique** sur toute la base (tous les tickets = un seul jeu),
+avec des graphiques **pilotés par filtres** qui se recalculent en direct, et un **export PDF**.
+
+**Vocabulaire clarifié** (demande utilisateur) : *catégorie* = les 6 grands postes
+(`categorie.groupe`) ; *sous-catégorie* = les 45 fines (`categorie.nom`). Renommé partout
+(app + PDF + code interne), aucune ambiguïté « poste/catégorie ».
+
+**Architecture (séparation calcul / affichage, réutilisable étape 6) :**
+- `src/reports.py` — chargement + agrégations **pures pandas** (montants millimes → TND) :
+  `charger`, `options`, `filtrer`, `kpis`, `par_mois`, `par_categorie`, `par_sous_categorie`,
+  `top_articles`, `qualite`. Chaque agrégation prend le DataFrame **déjà filtré**.
+- `src/report_charts.py` — figures **matplotlib**, palette catégorielle **validée** (skill
+  *dataviz*, surface claire) : couleur **affectée à la catégorie dans un ordre fixe** (la même
+  catégorie garde sa teinte partout). Une seule base de code **partagée app + PDF**.
+- `src/report_pdf.py` — **PDF multi-pages** (page de garde : titre, période, filtres, 4 KPIs,
+  note qualité/provenance ; puis les 4 graphiques). Renvoie des bytes → `st.download_button`.
+- `app.py` — **Streamlit**. Sidebar : période + catégories + sous-catégories **en cascade**
+  (seules celles des catégories choisies). KPIs + 4 graphiques + volet qualité + bouton PDF.
+
+**Mise à jour « live » :** le cache (`st.cache_data`) est **indexé sur la date de modification de
+`expenses.db`** → reconstruire la base (nouveau ticket) ou le bouton « Rafraîchir » régénère les
+graphiques. Répond à l'exigence « les charts changent quand j'ajoute un ticket ».
+
+**Graphiques :** dépense par mois (ligne), par catégorie (barres), top sous-catégories (barres
+colorées par catégorie parente + légende), top articles. Conformes *dataviz* : marques fines,
+grille discrète, labels directs, légende pour ≥ 2 séries, pas de double axe.
+
+**Vérifié :** test automatisé `streamlit.testing.v1.AppTest` → 0 exception ; les filtres
+recalculent (ex. « Loisirs » : 52 748 → 15 799 TND) ; cascade OK (Alimentation + Transport →
+14 sous-catégories) ; PDF généré (52 Ko). Dépendances ajoutées : `pandas`, `matplotlib`,
+`streamlit`. Démo : `notebooks/05_rapports.ipynb`.
+
+**Dépenses (dépense = somme des prix d'articles)** : total unifié ≈ **52 748 TND** ;
+par catégorie : Loisirs 15 799 > Alimentation 11 523 > Vêtements & divers 8 561 > Maison 8 023 >
+Transport 6 928 > Santé 1 913.
+
+**Reste (étape 5) :** le **Q&A** (question en langage naturel → SQL / RAG) — non encore fait ;
+à décider si on le garde dans l'étape 5 ou on tague `etape-5` sur le seul dashboard.
+
 ## Étape 5 (préparation) — Base unifiée en une seule devise : TND (06/12/2026)
 
 **Objectif :** l'étape 5 est un **rapport/dashboard interactif unique** où **tous les tickets
