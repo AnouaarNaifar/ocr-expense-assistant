@@ -1,5 +1,36 @@
 # Journal de bord
 
+## Note transverse — Justification des choix de modèles (06/12/2026)
+
+> Question de jury anticipée : pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`**
+> (extraction + classification), via Ollama ? Synthèse des décisions déjà prises, chiffrées.
+
+**Local plutôt que cloud (GPT-4o, Claude…).** Trois raisons :
+- **Confidentialité** : un ticket = donnée personnelle (achats, lieux, dates) → traitement
+  **en local**, jamais envoyé à une API tierce. Argument fort pour une app « père de famille ».
+- **Coût nul + reproductibilité** : aucune clé API, pipeline rejouable par tout le monde.
+- Honnêteté : un modèle cloud **lirait probablement mieux** l'OCR ; le gain ne justifie pas la
+  perte de confidentialité/gratuité ici. Trade-off **assumé**.
+
+**`qwen2.5vl:7b` (OCR) — validé par la mesure (étape 2b).** CER médian **0,75 (Tesseract) → 0,12**
+(÷6) ; sur les 32 tickets où Tesseract échoue (CER≥1), la vision lit à CER 0,08. Taille **7B** =
+compromis qualité / faisabilité GPU locale.
+
+**`qwen3` (extraction + classification) — validé par la mesure (étapes 3/4).** Few-shot
+**F1 macro 0,81** sur les montants (vs règles 0,59) ; classification **poste F1 0,75** (vs
+TF-IDF 0,37). Limite **documentée** : `think=False` indispensable (sinon le modèle « pense » et
+renvoie des réponses vides) — bonne illustration des limites des LLM (cours IA Gen Ch 2).
+
+**Architecture en 2 modèles (vision → texte), volontaire.** Rend chaque étape **mesurable**
+(CER puis F1) et met en valeur le cœur NLP. Le **bout-en-bout** (VLM seul : image → champs) reste
+une **variante non mesurée**.
+
+**Limites à assumer dans le rapport.** (1) Le choix initial = « ce qui était installé » (étape 0),
+*puis* validé empiriquement — ordre pragmatique mais la validation existe. (2) **Pas de comparatif
+à armes égales** avec d'autres modèles open (ex. `llama3.2-vision`, `minicpm-v`) ni avec le
+bout-en-bout. → **Prochaine amélioration** pour blinder le choix : un petit benchmark CER/F1 d'une
+ou deux alternatives.
+
 ## Étape 5 — Dashboard de dépenses interactif + export PDF (06/12/2026)
 
 **Objectif :** un **rapport/dashboard unique** sur toute la base (tous les tickets = un seul jeu),
