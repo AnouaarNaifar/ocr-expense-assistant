@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS line_item (
     ticket_id     INTEGER NOT NULL REFERENCES ticket(id) ON DELETE CASCADE,
     nom           TEXT,
     quantite      REAL,
-    prix          INTEGER,                  -- prix total de la ligne en MILLIMES TND — champ clé
+    prix          INTEGER,                  -- prix total de la ligne en MILLIMES TND - champ clé
     prix_unitaire INTEGER,                  -- prix unitaire en millimes TND
     categorie_id  INTEGER REFERENCES categorie(id),
     cat_source    TEXT    CHECK (cat_source IN ('synthetique', 'classifiee')),

@@ -46,7 +46,7 @@ def charger_articles(gt_path: Path = TICKETS_GT, dedupe_courses=False):
     `dedupe_courses` (défaut False) : le générateur de courses réutilise un lexique
     fermé (34 noms répétés). On NE déduplique PLUS par défaut : la fuite de vocabulaire
     est entièrement gérée à l'évaluation par le split à noms disjoints (cv_noms_disjoints),
-    qui garantit qu'aucun nom n'est à la fois en train et en test — sans jeter de données.
+    qui garantit qu'aucun nom n'est à la fois en train et en test - sans jeter de données.
     Le flag reste pour illustrer l'alternative « dédup » dans le notebook 04.
 
     Retourne (X, y_sous, y_poste, meta) où :

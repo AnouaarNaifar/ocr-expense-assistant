@@ -1,6 +1,6 @@
 """Nettoyage + validation des articles AVANT insertion en base (étape 4).
 
-Porte unique par laquelle passe tout article avant d'entrer dans SQLite — appelée par
+Porte unique par laquelle passe tout article avant d'entrer dans SQLite - appelée par
 `build_db.py` (CORD + synthétique) ET par `pipeline.py` (nouveaux tickets, étape 5+).
 
 POLITIQUE UNIQUE (pas de mode synthétique/CORD) :
@@ -23,7 +23,7 @@ TOL_TICKET = 0.01  # tolérance RELATIVE (1 %) sur les totaux de ticket (devises
 
 
 # --------------------------------------------------------------------------- #
-# A1/A2 — Normalisation numérique
+# A1/A2 - Normalisation numérique
 # --------------------------------------------------------------------------- #
 def to_int(s):
     """Montant -> entier (plus petite unité). '44,000'->44000, '80.90'->8090."""
@@ -73,7 +73,7 @@ def vers_tnd(montant_int, devise):
 
 
 # --------------------------------------------------------------------------- #
-# A3/D1 — Nettoyage du nom (SOURCE UNIQUE, réutilisée par pipeline.py)
+# A3/D1 - Nettoyage du nom (SOURCE UNIQUE, réutilisée par pipeline.py)
 # Retire en tête : tag crochet, code produit, petite quantité -> bascule la qté dans cnt.
 # D2 : on ne touche PAS à un « xN » en fin de nom (OEUFS x12 = conditionnement, pas qté).
 # --------------------------------------------------------------------------- #
@@ -113,7 +113,7 @@ def nettoyer_nom(it):
 def clean_article(raw, categorie_nom=None):
     """Nettoie/valide un article de menu avant insertion.
 
-    `raw` : dict brut (clés `nm`, `cnt`, `price`, `unitprice` — telles que gt_parse / LLM).
+    `raw` : dict brut (clés `nm`, `cnt`, `price`, `unitprice` - telles que gt_parse / LLM).
     `categorie_nom` : nom de catégorie EFFECTIF (après résolution/fallback), pour la règle C6.
 
     Retourne (champs, flags) où
@@ -136,7 +136,7 @@ def clean_article(raw, categorie_nom=None):
     U = to_int(it.get("unitprice"))   # prix unitaire
     Q = to_qty(it.get("cnt"))         # quantité
 
-    # B : dérivation — comble UNIQUEMENT les NULL, n'écrase jamais une valeur présente.
+    # B : dérivation - comble UNIQUEMENT les NULL, n'écrase jamais une valeur présente.
     #     On classe par ce qui est connu ; on ne déduit jamais une inconnue d'une autre.
     if P is not None and U is not None and Q is not None:
         pass                                               # B0 : complet -> validation (C3)
@@ -177,7 +177,7 @@ def clean_article(raw, categorie_nom=None):
 
 
 # --------------------------------------------------------------------------- #
-# E — Cohérence au niveau ticket (après nettoyage des lignes)
+# E - Cohérence au niveau ticket (après nettoyage des lignes)
 # --------------------------------------------------------------------------- #
 def _ecart_relatif(a, b):
     return abs(a - b) / max(abs(b), 1)

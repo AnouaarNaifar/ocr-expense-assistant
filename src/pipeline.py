@@ -67,7 +67,7 @@ def _ask_llm(prompt, num_predict, schema=None):
 
 
 # --------------------------------------------------------------------------- #
-# Extraction des montants d'en-tête (few-shot — meilleure approche, étape 3)
+# Extraction des montants d'en-tête (few-shot - meilleure approche, étape 3)
 # --------------------------------------------------------------------------- #
 _EX_MONTANTS = (
     'Exemple 1 :\n'
@@ -90,7 +90,7 @@ def extract_montants(texte):
 
 
 # --------------------------------------------------------------------------- #
-# Extraction des articles (few-shot — meilleure approche, étape 3b)
+# Extraction des articles (few-shot - meilleure approche, étape 3b)
 # --------------------------------------------------------------------------- #
 _EX_ARTICLES = (
     'Exemple 1 :\n'

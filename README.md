@@ -77,24 +77,24 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 > Pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`** (extraction + classification), via Ollama.
 
 - **Local plutôt que cloud** (GPT-4o, Claude…) : **confidentialité** (un ticket = donnée
-  personnelle — achats, lieux, dates — jamais envoyée à une API tierce), **coût nul** et
+  personnelle - achats, lieux, dates - jamais envoyée à une API tierce), **coût nul** et
   **reproductibilité** (aucune clé, pipeline rejouable). Trade-off assumé : un modèle cloud lirait
   sans doute un peu mieux, mais au prix de la confidentialité et de la gratuité.
-- **`qwen2.5vl:7b` pour l'OCR** — choix **validé par la mesure** (étape 2b) : CER médian
+- **`qwen2.5vl:7b` pour l'OCR** - choix **validé par la mesure** (étape 2b) : CER médian
   **0,75 → 0,12** vs Tesseract (÷6). Taille 7B = compromis qualité / GPU local.
-- **`qwen3` pour l'extraction/classification** — few-shot **F1 0,81** sur les montants (vs règles
+- **`qwen3` pour l'extraction/classification** - few-shot **F1 0,81** sur les montants (vs règles
   0,59) et **0,75** poste en classification (vs TF-IDF 0,37). Limite documentée : `think=False`
   nécessaire (sinon réponses vides).
 - **Architecture en 2 modèles** (vision → texte) **volontaire** : rend chaque étape mesurable
   (CER puis F1). Le bout-en-bout (VLM seul : image → champs) reste une variante non mesurée.
 - **Limites honnêtes** : choix initial = « ce qui était installé » *puis* validé empiriquement ;
   pas de comparatif à armes égales avec d'autres modèles open (ex. `llama3.2-vision`) ni avec le
-  bout-en-bout — ce serait la prochaine amélioration pour blinder le choix.
+  bout-en-bout - ce serait la prochaine amélioration pour blinder le choix.
 
 ## Pipeline de bout en bout
 
 Les composants retenus (OCR vision + extraction few-shot) sont consolidés dans
-**`src/pipeline.py`** — c'est l'entrée unique qui sera utilisée par l'app (étape 4+) :
+**`src/pipeline.py`** - c'est l'entrée unique qui sera utilisée par l'app (étape 4+) :
 
 ```
 process(image) :  image ─[qwen2.5vl]→ texte OCR ─[qwen3 few-shot]→ montants + articles
@@ -127,7 +127,7 @@ python src/build_db.py      # crée data/expenses.db : 260 tickets / 924 article
 ```
 → Suffisant pour **lire les données et travailler sur la base**.
 
-### 4. Pour (re)lancer OCR / extraction / classification — outils externes
+### 4. Pour (re)lancer OCR / extraction / classification - outils externes
 - **Tesseract** (OCR baseline) : `winget install -e --id UB-Mannheim.TesseractOCR`
 - **Ollama** + modèles :
   ```powershell
@@ -135,7 +135,7 @@ python src/build_db.py      # crée data/expenses.db : 260 tickets / 924 article
   ollama pull qwen3           # extraction / classification
   ollama serve                # démarrer le serveur
   ```
-- **CORD** : rien à faire — `datasets.load_dataset("naver-clova-ix/cord-v2")` le télécharge
+- **CORD** : rien à faire - `datasets.load_dataset("naver-clova-ix/cord-v2")` le télécharge
   (cache HuggingFace) au 1er lancement des notebooks.
 
 ### Ce qui n'est PAS dans le dépôt (normal)

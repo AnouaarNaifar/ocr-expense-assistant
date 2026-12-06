@@ -1,6 +1,6 @@
 # Journal de bord
 
-## Note transverse — Justification des choix de modèles (06/12/2026)
+## Note transverse - Justification des choix de modèles (06/12/2026)
 
 > Question de jury anticipée : pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`**
 > (extraction + classification), via Ollama ? Synthèse des décisions déjà prises, chiffrées.
@@ -12,26 +12,26 @@
 - Honnêteté : un modèle cloud **lirait probablement mieux** l'OCR ; le gain ne justifie pas la
   perte de confidentialité/gratuité ici. Trade-off **assumé**.
 
-**`qwen2.5vl:7b` (OCR) — validé par la mesure (étape 2b).** CER médian **0,75 (Tesseract) → 0,12**
+**`qwen2.5vl:7b` (OCR) - validé par la mesure (étape 2b).** CER médian **0,75 (Tesseract) → 0,12**
 (÷6) ; sur les 32 tickets où Tesseract échoue (CER≥1), la vision lit à CER 0,08. Taille **7B** =
 compromis qualité / faisabilité GPU locale.
 
-**`qwen3` (extraction + classification) — validé par la mesure (étapes 3/4).** Few-shot
+**`qwen3` (extraction + classification) - validé par la mesure (étapes 3/4).** Few-shot
 **F1 macro 0,81** sur les montants (vs règles 0,59) ; classification **poste F1 0,75** (vs
 TF-IDF 0,37). Limite **documentée** : `think=False` indispensable (sinon le modèle « pense » et
-renvoie des réponses vides) — bonne illustration des limites des LLM (cours IA Gen Ch 2).
+renvoie des réponses vides) - bonne illustration des limites des LLM (cours IA Gen Ch 2).
 
 **Architecture en 2 modèles (vision → texte), volontaire.** Rend chaque étape **mesurable**
 (CER puis F1) et met en valeur le cœur NLP. Le **bout-en-bout** (VLM seul : image → champs) reste
 une **variante non mesurée**.
 
 **Limites à assumer dans le rapport.** (1) Le choix initial = « ce qui était installé » (étape 0),
-*puis* validé empiriquement — ordre pragmatique mais la validation existe. (2) **Pas de comparatif
+*puis* validé empiriquement - ordre pragmatique mais la validation existe. (2) **Pas de comparatif
 à armes égales** avec d'autres modèles open (ex. `llama3.2-vision`, `minicpm-v`) ni avec le
 bout-en-bout. → **Prochaine amélioration** pour blinder le choix : un petit benchmark CER/F1 d'une
 ou deux alternatives.
 
-## Étape 5 — Dashboard de dépenses interactif + export PDF (06/12/2026)
+## Étape 5 - Dashboard de dépenses interactif + export PDF (06/12/2026)
 
 **Objectif :** un **rapport/dashboard unique** sur toute la base (tous les tickets = un seul jeu),
 avec des graphiques **pilotés par filtres** qui se recalculent en direct, et un **export PDF**.
@@ -41,15 +41,15 @@ avec des graphiques **pilotés par filtres** qui se recalculent en direct, et un
 (app + PDF + code interne), aucune ambiguïté « poste/catégorie ».
 
 **Architecture (séparation calcul / affichage, réutilisable étape 6) :**
-- `src/reports.py` — chargement + agrégations **pures pandas** (montants millimes → TND) :
+- `src/reports.py` - chargement + agrégations **pures pandas** (montants millimes → TND) :
   `charger`, `options`, `filtrer`, `kpis`, `par_mois`, `par_categorie`, `par_sous_categorie`,
   `top_articles`, `qualite`. Chaque agrégation prend le DataFrame **déjà filtré**.
-- `src/report_charts.py` — figures **matplotlib**, palette catégorielle **validée** (skill
+- `src/report_charts.py` - figures **matplotlib**, palette catégorielle **validée** (skill
   *dataviz*, surface claire) : couleur **affectée à la catégorie dans un ordre fixe** (la même
   catégorie garde sa teinte partout). Une seule base de code **partagée app + PDF**.
-- `src/report_pdf.py` — **PDF multi-pages** (page de garde : titre, période, filtres, 4 KPIs,
+- `src/report_pdf.py` - **PDF multi-pages** (page de garde : titre, période, filtres, 4 KPIs,
   note qualité/provenance ; puis les 4 graphiques). Renvoie des bytes → `st.download_button`.
-- `app.py` — **Streamlit**. Sidebar : période + catégories + sous-catégories **en cascade**
+- `app.py` - **Streamlit**. Sidebar : période + catégories + sous-catégories **en cascade**
   (seules celles des catégories choisies). KPIs + 4 graphiques + volet qualité + bouton PDF.
 
 **Mise à jour « live » :** le cache (`st.cache_data`) est **indexé sur la date de modification de
@@ -69,20 +69,20 @@ recalculent (ex. « Loisirs » : 52 748 → 15 799 TND) ; cascade OK (Alimentati
 par catégorie : Loisirs 15 799 > Alimentation 11 523 > Vêtements & divers 8 561 > Maison 8 023 >
 Transport 6 928 > Santé 1 913.
 
-**Reste (étape 5) :** le **Q&A** (question en langage naturel → SQL / RAG) — non encore fait ;
+**Reste (étape 5) :** le **Q&A** (question en langage naturel → SQL / RAG) - non encore fait ;
 à décider si on le garde dans l'étape 5 ou on tague `etape-5` sur le seul dashboard.
 
-## Étape 5 (préparation) — Base unifiée en une seule devise : TND (06/12/2026)
+## Étape 5 (préparation) - Base unifiée en une seule devise : TND (06/12/2026)
 
 **Objectif :** l'étape 5 est un **rapport/dashboard interactif unique** où **tous les tickets
 forment un seul jeu** (plus de découpage synthétique/CORD). Pour que les graphiques **en
 montants** aient un sens, la base doit être dans **une seule devise** → normalisation en **TND**.
 
-**Problème résolu — échelles hétérogènes.** `to_int` enlève tout sauf les chiffres, donc l'entier
+**Problème résolu - échelles hétérogènes.** `to_int` enlève tout sauf les chiffres, donc l'entier
 stocké n'avait pas la même échelle selon la devise : `65,450` TND = 65 450 **millimes** (÷1000),
 `62,82` EUR = 6 282 **centimes** (÷100), `60.000` IDR = 60 000 **rupiah** (÷1). Impossible de
 sommer tel quel. **Clé** : le nombre de décimales est une propriété de la devise
-(**minor units ISO 4217**) — c'est la devise, pas le séparateur, qui lève l'ambiguïté
+(**minor units ISO 4217**) - c'est la devise, pas le séparateur, qui lève l'ambiguïté
 (« 60.000 » IDR = 60 000, pas 60).
 
 **Solution (`cleaning.vers_tnd`).** `entier / 10^décimales(devise)` → montant réel →
@@ -103,30 +103,30 @@ en unités natives *avant* conversion → aucun faux positif d'arrondi).
 le générateur synthétique et CORD). Taux figés → les comparaisons inter-devises sont
 **indicatives**, pas comptables. À signaler dans le rapport.
 
-## Étape 4 — Couche de nettoyage/validation avant insertion (05/12/2026)
+## Étape 4 - Couche de nettoyage/validation avant insertion (05/12/2026)
 
 **Objectif :** une **porte unique** (`src/cleaning.py`) par laquelle passe tout article
-**avant** d'entrer dans SQLite — appelée par `build_db.py` (CORD + synthétique) et, à
+**avant** d'entrer dans SQLite - appelée par `build_db.py` (CORD + synthétique) et, à
 l'étape 5+, par `pipeline.py` (nouveaux tickets). Fixe les formats attendus et complète les
 données incomplètes, sans jamais abîmer la vérité terrain.
 
-**Décision clé — politique UNIQUE, pas de mode synthétique/CORD.** On a d'abord envisagé un
+**Décision clé - politique UNIQUE, pas de mode synthétique/CORD.** On a d'abord envisagé un
 mode `valider` (synthétique) vs `reparer` (CORD). Abandonné : la sécurité qu'il apportait est
-**déjà garantie par les règles** — la dérivation ne **comble que les NULL** et **n'écrase
+**déjà garantie par les règles** - la dérivation ne **comble que les NULL** et **n'écrase
 jamais** une valeur présente cohérente. Le comportement « valider vs réparer » **émerge des
 données** (no-op là où c'est complet, comblage là où ça manque). Plus simple et vérifiable.
 
 **Règles (spéc complète en commentaire de `cleaning.py`) :**
-- **A — normalisation** : montants → entier (plus petite unité), quantité → float, nom trimé.
-- **B — dérivation** autour de l'**invariant `prix = prix_unitaire × quantité`** : on classe
+- **A - normalisation** : montants → entier (plus petite unité), quantité → float, nom trimé.
+- **B - dérivation** autour de l'**invariant `prix = prix_unitaire × quantité`** : on classe
   par ce qui est connu (jamais une inconnue déduite d'une autre inconnue → pas de cercle
   vicieux). Chaque champ calculé est **marqué** (`prix_unit_derive`, `qte_supposee`…).
-- **C — validation** (signale, ne force pas) : prix ≤ 0, qté ≤ 0, incohérence prix (tolérance
+- **C - validation** (signale, ne force pas) : prix ≤ 0, qté ≤ 0, incohérence prix (tolérance
   1 unité), prix unitaire suspect, nom manquant, ligne non-produit (catégorie « autre »).
-- **D — nom** : réutilise `nettoyer_nom` (retire tag/code/qté **en tête**). **On NE traite PAS**
-  « xN » en fin de nom (« OEUFS x12 » = conditionnement, pas quantité d'achat — vu dans les
+- **D - nom** : réutilise `nettoyer_nom` (retire tag/code/qté **en tête**). **On NE traite PAS**
+  « xN » en fin de nom (« OEUFS x12 » = conditionnement, pas quantité d'achat - vu dans les
   données) ; la quantité vient du champ `cnt`.
-- **E — ticket** : Σ(lignes) vs subtotal, subtotal+tax vs total (tolérance **relative** 1 %,
+- **E - ticket** : Σ(lignes) vs subtotal, subtotal+tax vs total (tolérance **relative** 1 %,
   adaptée à l'IDR), ticket vide. Prépare la « vérification des chiffres » de l'étape 5.
 
 **Persistance :** colonne **`anomalie TEXT`** ajoutée à `line_item` **et** `ticket` (drapeaux
@@ -146,7 +146,7 @@ Python** (zéro dépendance) → `build_db.py` reste exécutable **sans Ollama**
 **Reste (étape 5) :** exploiter la colonne `anomalie` dans les rapports (vérif des chiffres) +
 Q&A (texte→SQL).
 
-## Étape 4 — CORD en base : catégories classifiées + dates synthétisées (05/12/2026)
+## Étape 4 - CORD en base : catégories classifiées + dates synthétisées (05/12/2026)
 
 **Objectif :** clore l'étape 4 en appliquant le **modèle B (LLM)** aux articles de **CORD** et
 en chargeant ces 100 tickets dans la base, avec provenance étiquetée.
@@ -182,9 +182,9 @@ subtotal/tax/total) + Q&A (texte→SQL, piste RAG).
 
 **Tag :** `etape-4`
 
-## Étape 4 — Classification des catégories (04/12/2026)
+## Étape 4 - Classification des catégories (04/12/2026)
 
-**Objectif :** premier modèle *entraîné* du projet — prédire la **catégorie de dépense** d'un
+**Objectif :** premier modèle *entraîné* du projet - prédire la **catégorie de dépense** d'un
 article à partir de son seul **nom**. Notebook `04_classification.ipynb`, code dans
 `src/classifier.py` (modèle A) et `scripts/classify_llm.py` (modèle B).
 
@@ -192,7 +192,7 @@ article à partir de son seul **nom**. Notebook `04_classification.ipynb`, code 
 corpus unifié** (plus de distinction courses / receipts_eval dans l'analyse ; la provenance
 reste tracée dans les données). Cible fine = `sous_categorie` (29 classes), poste (6) déduit.
 
-**Problème identifié — fuite de vocabulaire.** Beaucoup de noms se répètent (**282 noms uniques
+**Problème identifié - fuite de vocabulaire.** Beaucoup de noms se répètent (**282 noms uniques
 sur 673**, ratio 0,42 ; « BAGUETTE » ×17…). Avec un **split aléatoire**, le même nom tombe en
 train ET en test → le classifieur **mémorise** au lieu de généraliser → score illusoire (ex.
 accuracy ≈ **1,0** sur les noms récurrents). C'est de la fuite de données.
@@ -210,8 +210,8 @@ reine (le LLM, lui, n'est pas affecté par le déséquilibre).
 
 | | sous-cat (29) F1 macro | poste (6) F1 macro |
 |---|---|---|
-| A — TF-IDF(char+mots)+LogReg (entraîné) | 0,135 | 0,372 |
-| **B — LLM `qwen3` + définitions (0 entraînement)** | **0,420** | **0,754** |
+| A - TF-IDF(char+mots)+LogReg (entraîné) | 0,135 | 0,372 |
+| **B - LLM `qwen3` + définitions (0 entraînement)** | **0,420** | **0,754** |
 
 Modèle A seul, validation croisée noms disjoints : F1 macro **0,243** (sous-cat) / **0,404**
 (poste) vs **0,794** en split standard flatté.
@@ -230,13 +230,13 @@ laissait quantités/codes produit dans `nm` (« 1 EGG TART ») → F1 nom+prix c
 Ajout de `_nettoyer_nom` (retire tag/code/quantité en tête, bascule la qté dans `cnt`) :
 F1 nom+prix **0,58 → 0,62**, F1 prix **0,81 → 0,81** (préservé), anti-swap conservé.
 
-## Étape 4 — Base SQLite + données (EN COURS, 02/12/2026)
+## Étape 4 - Base SQLite + données (EN COURS, 02/12/2026)
 
 **Objectif :** construire la base de l'application (stockage + rapports + Q&A + prévision)
 et y charger les données, avec provenance étiquetée.
 
 **Fait :**
-- **Schéma SQLite** (`src/db.py`) — 4 tables : `user` (1) ─< `ticket` (N) ─< `line_item` (N)
+- **Schéma SQLite** (`src/db.py`) - 4 tables : `user` (1) ─< `ticket` (N) ─< `line_item` (N)
   >─ (1) `categorie`. Montants en **entiers (millimes)** ; provenance via `source` /
   `date_source` / `cat_source` ; index pour les agrégations. Base `data/expenses.db`
   **régénérable** (gitignorée), script versionné.
@@ -307,9 +307,9 @@ NER (TP2) et RAG (Q&A, étape 5) restent des pistes.
   les exemples few-shot ont été écrits à la main ; le prompt a été réglé **sans** jeu de
   développement séparé.
 
-## Étape 3b — Extraction des articles (menu) (29/11/2026)
+## Étape 3b - Extraction des articles (menu) (29/11/2026)
 
-**Objectif :** extension de l'étape 3 — extraire la **liste des articles** (`nm`, `cnt`,
+**Objectif :** extension de l'étape 3 - extraire la **liste des articles** (`nm`, `cnt`,
 `price`) depuis le texte OCR vision, pour enrichir les futurs rapports (analyse par article).
 Notebook **séparé** (`03b_extraction_articles.ipynb`) pour ne pas mélanger les comparatifs.
 
@@ -343,7 +343,7 @@ le maillon faible (bruit OCR sur les libellés). La **quantité est fiable** (ac
 
 **Tag :** `etape-3b`
 
-## Étape 3 — Extraction des champs : règles / zero-shot / few-shot (27/11/2026)
+## Étape 3 - Extraction des champs : règles / zero-shot / few-shot (27/11/2026)
 
 **Objectif :** à partir du texte OCR vision (étape 2b), extraire 3 montants d'en-tête
 (`total_price`, `subtotal_price`, `tax_price`) et comparer 3 approches, en F1 par champ
@@ -385,7 +385,7 @@ faible rappel (ex. total_price : P 0,98 / R 0,54). `tax_price` = champ le plus d
 
 **Tag :** `etape-3`
 
-## Étape 2b — Comparaison OCR vision avec qwen2.5vl (26/11/2026)
+## Étape 2b - Comparaison OCR vision avec qwen2.5vl (26/11/2026)
 
 **Objectif :** comparer l'OCR classique (Tesseract) à un OCR *vision-langage*
 (`qwen2.5vl:7b` via Ollama) sur les mêmes 100 tickets, pour choisir la meilleure entrée
@@ -431,7 +431,7 @@ le `.jsonl`. On ne relance pas la boucle vision dans le notebook.
 
 **Tag :** `etape-2b`
 
-## Étape 2 — OCR léger avec Tesseract (26/11/2026)
+## Étape 2 - OCR léger avec Tesseract (26/11/2026)
 
 **Objectif :** lire les 100 tickets de l'échantillon avec Tesseract et mesurer la qualité
 de lecture (CER/WER) contre le texte de référence reconstruit depuis `valid_line`.
@@ -473,7 +473,7 @@ de lecture (CER/WER) contre le texte de référence reconstruit depuis `valid_li
 
 **Tag :** `etape-2`
 
-## Étape 1 — Exploration de CORD v2 (26/11/2026)
+## Étape 1 - Exploration de CORD v2 (26/11/2026)
 
 **Objectif :** charger et comprendre le dataset `naver-clova-ix/cord-v2`, puis figer
 un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
@@ -490,7 +490,7 @@ un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
   seulement la « recette » (dataset + split + seed + indices) ; `load_dataset` récupère
   le reste depuis le cache HuggingFace local (`~/.cache/huggingface`, hors repo).
 - **`data/eval/` et non `data/processed/`** : le fichier est un manifeste d'indices, pas
-  de la donnée transformée — le nom `processed` aurait été trompeur.
+  de la donnée transformée - le nom `processed` aurait été trompeur.
 - **Seed fixe (42)** : même sous-ensemble pour l'OCR (étape 2) et l'extraction (étape 3),
   comparaisons reproductibles.
 
@@ -498,7 +498,7 @@ un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
 - Le split `test` ne faisant que 100 lignes, l'échantillon de 100 reprend tout le split ;
   la seed n'aura un effet de tri réel que sur un split plus grand.
 - Cache HuggingFace : Parquet (format de transport, téléchargé) converti une fois en Arrow
-  (format de travail, memory-mapping) — d'où l'étape « Generating split » au 1er run.
+  (format de travail, memory-mapping) - d'où l'étape « Generating split » au 1er run.
   - ✅ HuggingFace (le Hub) stocke / publie en Parquet. C'est le format standard sous lequel les datasets sont hébergés sur le serveur.
   - ✅ La librairie datasets travaille en Arrow. C'est son moteur interne : tout ce qu'elle te sert en mémoire (ds["test"][i]) s'appuie sur Arrow (memory-mapping).
 
@@ -511,7 +511,7 @@ un échantillon d'évaluation reproductible pour les étapes OCR et extraction.
 
 **Tag :** `etape-1`
 
-## Étape 0 — Mise en place (25-26/11/2026)
+## Étape 0 - Mise en place (25-26/11/2026)
 
 **Objectif :** préparer l'environnement de travail (dépôt, venv, dépendances,
 Tesseract, test du LLM) avant de commencer le cœur NLP.

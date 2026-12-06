@@ -2,7 +2,7 @@
 
 Pour chaque article des 100 tickets CORD (split test), propose une sous-catégorie (nom fin)
 de la taxonomie via qwen3, et en déduit la catégorie (groupe). Sert d'évaluateur de la
-classification — À CONDITION d'être validé par un humain OU comparé à un classifieur d'une
+classification - À CONDITION d'être validé par un humain OU comparé à un classifieur d'une
 AUTRE méthode (sinon évaluation circulaire).
 
 Sortie : data/eval/cord_categories_gt.jsonl  (1 ligne/ticket : index + menu[{nm,categorie,sous_categorie}])

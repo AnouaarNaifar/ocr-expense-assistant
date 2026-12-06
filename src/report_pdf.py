@@ -2,7 +2,7 @@
 
 Assemble, à partir du DataFrame DÉJÀ filtré, un PDF multi-pages :
   1. page de garde : titre, période, filtres actifs, KPIs, note qualité
-  2..n : les mêmes figures que le dashboard (report_charts) — une base de code unique.
+  2..n : les mêmes figures que le dashboard (report_charts) - une base de code unique.
 
 Renvoie des octets (bytes) -> directement branché sur st.download_button côté app.
 """
@@ -65,7 +65,7 @@ def _fig_garde(df, filtres_texte):
     for j, t in enumerate(lignes):
         fig.text(0.075, 0.60 - j * 0.025, t, fontsize=9.5, color=C.INK_2)
 
-    fig.text(0.07, 0.04, "Assistant de gestion des dépenses — OCR + LLM + IA générative",
+    fig.text(0.07, 0.04, "Assistant de gestion des dépenses - OCR + LLM + IA générative",
              fontsize=8, color=C.MUTED)
     return fig
 

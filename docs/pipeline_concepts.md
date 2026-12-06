@@ -1,7 +1,7 @@
 # Concepts du pipeline : lecture (OCR) vs extraction
 
-Document de référence du projet. Clarifie **deux étapes qu'on confond souvent** — lire un
-ticket et en extraire les champs utiles — leur **ordre**, et les **deux architectures**
+Document de référence du projet. Clarifie **deux étapes qu'on confond souvent** - lire un
+ticket et en extraire les champs utiles - leur **ordre**, et les **deux architectures**
 possibles.
 
 ---
@@ -62,11 +62,11 @@ Un modèle **vision-langage** (`qwen2.5vl`) sait à la fois *lire* et *comprendr
 On peut donc concevoir le pipeline de deux façons :
 
 ```
-A — en 2 étapes (retenu) :   image ─qwen2.5vl→ texte ─qwen3→ champs
-B — bout-en-bout (1 étape) :  image ───────qwen2.5vl───────→ champs
+A - en 2 étapes (retenu) :   image ─qwen2.5vl→ texte ─qwen3→ champs
+B - bout-en-bout (1 étape) :  image ───────qwen2.5vl───────→ champs
 ```
 
-| | **A — 2 étapes (OCR → LLM)** | **B — 1 étape (VLM bout-en-bout)** |
+| | **A - 2 étapes (OCR → LLM)** | **B - 1 étape (VLM bout-en-bout)** |
 |---|---|---|
 | Simplicité | ❌ deux maillons | ✅ un seul appel |
 | Précision potentielle | ⚠️ l'erreur OCR se propage | ✅ pas de perte texte intermédiaire |
@@ -76,7 +76,7 @@ B — bout-en-bout (1 étape) :  image ───────qwen2.5vl───�
 | Met en valeur le NLP | ✅ l'étape LLM est explicite | partiellement |
 
 **Choix du projet : architecture A (2 étapes).** Plus mesurable (deux métriques claires) et
-plus pédagogique — elle met en évidence le cœur NLP/génératif. L'architecture B reste une
+plus pédagogique - elle met en évidence le cœur NLP/génératif. L'architecture B reste une
 **variante à comparer** (sur le même F1), pas le pipeline principal.
 
 ---
@@ -84,7 +84,7 @@ plus pédagogique — elle met en évidence le cœur NLP/génératif. L'architec
 ## 4. Résultats obtenus (pour situer)
 
 - **Lecture (étape 2b)** : OCR vision `qwen2.5vl`, CER médian ≈ 0,12 (vs 0,75 pour Tesseract).
-- **Extraction (étape 3)** : `qwen3`, F1 macro — règles 0,59 < zero-shot 0,77 < **few-shot 0,81**.
+- **Extraction (étape 3)** : `qwen3`, F1 macro - règles 0,59 < zero-shot 0,77 < **few-shot 0,81**.
 
 > Détail des métriques : voir [`metriques_cer_wer.md`](metriques_cer_wer.md). Détail des
 > étapes : voir [`JOURNAL.md`](JOURNAL.md).

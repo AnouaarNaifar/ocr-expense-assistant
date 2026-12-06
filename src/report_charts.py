@@ -1,4 +1,4 @@
-"""Figures matplotlib du dashboard (étape 5) — partagées par l'app Streamlit ET l'export PDF.
+"""Figures matplotlib du dashboard (étape 5) - partagées par l'app Streamlit ET l'export PDF.
 
 Vocabulaire : CATÉGORIE = les 6 grands postes ; SOUS-CATÉGORIE = les 45 fines.
 Une seule base de code pour l'affichage et le PDF : chaque fonction renvoie une Figure.
@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 from reports import CATEGORIES_ORDRE
 
-# Palette catégorielle validée (mode clair) — 8 slots, on en utilise 6 (un par catégorie).
+# Palette catégorielle validée (mode clair) - 8 slots, on en utilise 6 (un par catégorie).
 _SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948"]
 SURFACE = "#fcfcfb"
 INK = "#0b0b0b"
@@ -95,13 +95,13 @@ def fig_par_mois(df_mois, taille=(7, 3.6)):
 
 
 def fig_par_categorie(df_cat, taille=(7, 4)):
-    """Dépense par catégorie — barres colorées par catégorie (identité = axe + couleur)."""
+    """Dépense par catégorie - barres colorées par catégorie (identité = axe + couleur)."""
     couleurs = [COULEUR_CATEGORIE.get(c, _SERIES[7]) for c in df_cat["categorie"]]
     return _barres_h(df_cat, "categorie", "montant", "Dépense par catégorie (TND)", couleurs, taille)
 
 
 def fig_par_sous_categorie(df_sc, taille=(7, 4.6)):
-    """Top sous-catégories — barres colorées par CATÉGORIE parente + légende catégorie->couleur."""
+    """Top sous-catégories - barres colorées par CATÉGORIE parente + légende catégorie->couleur."""
     couleurs = [COULEUR_CATEGORIE.get(c, _SERIES[7]) for c in df_sc["categorie"]]
     fig = _barres_h(df_sc, "sous_categorie", "montant", "Top sous-catégories (TND)", couleurs, taille)
     ax = fig.axes[0]
@@ -117,6 +117,6 @@ def fig_par_sous_categorie(df_sc, taille=(7, 4.6)):
 
 
 def fig_top_articles(df_art, taille=(7, 4.6)):
-    """Top articles — série unique (une seule teinte, pas de légende)."""
+    """Top articles - série unique (une seule teinte, pas de légende)."""
     couleurs = [_SERIES[0]] * len(df_art)
     return _barres_h(df_art, "article", "montant", "Top articles (TND)", couleurs, taille)

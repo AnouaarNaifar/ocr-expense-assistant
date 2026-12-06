@@ -1,4 +1,4 @@
-"""Dashboard de dépenses interactif (étape 5) — Streamlit.
+"""Dashboard de dépenses interactif (étape 5) - Streamlit.
 
 Lancer :  streamlit run app.py   (nécessite data/expenses.db -> `python src/build_db.py`)
 
@@ -19,7 +19,7 @@ import reports as R          # noqa: E402
 import report_charts as C    # noqa: E402
 from report_pdf import construire_pdf  # noqa: E402
 
-st.set_page_config(page_title="Dépenses — Dashboard", page_icon="💸", layout="wide")
+st.set_page_config(page_title="Dépenses - Dashboard", page_icon="💸", layout="wide")
 
 
 @st.cache_data(show_spinner=False)
@@ -114,7 +114,7 @@ with st.expander("➕ Ajouter un ticket (photo ou fichier image)"):
             st.success(f"Ticket ajouté : {res['articles']} article(s), "
                        f"total {res['total_tnd']:,.0f} TND.".replace(",", " "))
             if res.get("ocr_anomaly"):
-                st.warning("Anomalie OCR détectée sur ce ticket — vérifie le résultat.")
+                st.warning("Anomalie OCR détectée sur ce ticket - vérifie le résultat.")
             st.cache_data.clear()
             st.rerun()
         except Exception as e:

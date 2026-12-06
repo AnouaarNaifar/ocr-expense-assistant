@@ -38,7 +38,7 @@ La seule différence entre CER et WER : **l'unité comptée** (caractères ou mo
 
 ---
 
-## 3. CER — *Character Error Rate* (erreur par **caractère**)
+## 3. CER - *Character Error Rate* (erreur par **caractère**)
 
 $$CER = \frac{S + I + D \ (\text{en caractères})}{\text{nombre de caractères de la référence}}$$
 
@@ -56,7 +56,7 @@ $$CER = \frac{S + I + D \ (\text{en caractères})}{\text{nombre de caractères d
 
 ---
 
-## 4. WER — *Word Error Rate* (erreur par **mot**)
+## 4. WER - *Word Error Rate* (erreur par **mot**)
 
 Même formule, mais on compte des **mots entiers**.
 
@@ -148,7 +148,7 @@ Sans ça, `TOTAL` vs `total` compterait 5 erreurs alors que la lecture est juste
 ## 8. Limites à garder en tête
 
 - **L'ordre compte** (surtout pour le WER) : si l'OCR lit les bons mots mais dans un ordre
-  différent de `valid_line`, le score se dégrade — ce n'est pas toujours une « vraie »
+  différent de `valid_line`, le score se dégrade - ce n'est pas toujours une « vraie »
   erreur de lecture.
 - **Séparateurs** : `60,000` vs `60.000` est compté faux, même si le chiffre est le bon.
 - **Texte parasite** : un bloc de bruit (`eee tury,`) gonfle le CER via des insertions.

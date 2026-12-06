@@ -1,4 +1,4 @@
-"""Ingestion d'un nouveau ticket (image) dans la base — pour le dashboard (étape 5).
+"""Ingestion d'un nouveau ticket (image) dans la base - pour le dashboard (étape 5).
 
 image (PIL) ─► pipeline.process (OCR vision qwen2.5vl + extraction LLM qwen3)
             ─► classification des articles (LLM qwen3, par ticket pour le contexte)
