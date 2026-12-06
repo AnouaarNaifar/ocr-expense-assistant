@@ -10,3 +10,4 @@ ipykernel==7.4.0
 pandas==3.1.1
 matplotlib==3.11.2
 streamlit==1.68.0
+markdown==3.11.4
