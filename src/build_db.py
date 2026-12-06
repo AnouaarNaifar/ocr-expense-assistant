@@ -24,7 +24,7 @@ from pathlib import Path
 
 from db import create_db, DB_PATH   # schéma (même dossier src/)
 from cleaning import (to_int, to_qty, clean_article, check_ticket,  # porte unique avant INSERT
-                      joindre)
+                      joindre, vers_tnd)
 
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMIE = json.loads((ROOT / "data" / "taxonomie.json").read_text(encoding="utf-8"))
@@ -69,9 +69,12 @@ def _cat_lookup(con):
     return {_norm(nom): cid for cid, nom in con.execute("SELECT id, nom FROM categorie")}
 
 
-def _inserer_menu(con, tid, menu, cats, autre, cat_source):
+def _inserer_menu(con, tid, menu, cats, autre, cat_source, devise):
     """Insère les articles d'un ticket en passant CHACUN par clean_article (cleaning.py),
     puis pose les drapeaux de cohérence du ticket (check_ticket). Retourne le nb d'articles.
+
+    Les montants nettoyés (unités natives de `devise`) sont convertis en MILLIMES TND
+    (vers_tnd) avant insertion : toute la base est stockée dans une seule devise.
     """
     if isinstance(menu, dict):
         menu = [menu]
@@ -82,15 +85,17 @@ def _inserer_menu(con, tid, menu, cats, autre, cat_source):
         cid = cats.get(_norm(sous), autre)
         cat_nom = sous if _norm(sous) in cats else "autre"   # nom EFFECTIF pour C6
         champs, flags = clean_article(it, categorie_nom=cat_nom)
+        prix = vers_tnd(champs["prix"], devise)              # natif -> millimes TND
+        prix_u = vers_tnd(champs["prix_unitaire"], devise)
         con.execute(
             """INSERT INTO line_item (ticket_id, nom, quantite, prix, prix_unitaire,
                                       categorie_id, cat_source, anomalie)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (tid, champs["nom"], champs["quantite"], champs["prix"],
-             champs["prix_unitaire"], cid, cat_source, joindre(flags)),
+            (tid, champs["nom"], champs["quantite"], prix, prix_u,
+             cid, cat_source, joindre(flags)),
         )
-        if champs["prix"] is not None:
-            somme += champs["prix"]
+        if prix is not None:
+            somme += prix
         n += 1
     # E : cohérence du ticket (après les lignes)
     tot, sub, tax = con.execute(
@@ -111,17 +116,19 @@ def load_tickets(con, user_id):
         gt = e.get("gt_parse", {})
         sub = gt.get("sub_total", {}) or {}
         tot = gt.get("total", {}) or {}
+        dev = e.get("devise")                                # devise d'origine
         cur = con.execute(
             """INSERT INTO ticket (user_id, source, ref, magasin, date, date_source,
-                                   devise, total, subtotal, tax)
-               VALUES (?, ?, ?, ?, ?, 'synthetique', ?, ?, ?, ?)""",
+                                   devise, devise_origine, total, subtotal, tax)
+               VALUES (?, ?, ?, ?, ?, 'synthetique', 'TND', ?, ?, ?, ?)""",
             (user_id, e.get("source"), e.get("id"), e.get("magasin"), e.get("date"),
-             e.get("devise"), to_int(tot.get("total_price")),
-             to_int(sub.get("subtotal_price")), to_int(sub.get("tax_price"))),
+             dev, vers_tnd(to_int(tot.get("total_price")), dev),
+             vers_tnd(to_int(sub.get("subtotal_price")), dev),
+             vers_tnd(to_int(sub.get("tax_price")), dev)),
         )
         tid = cur.lastrowid
         nt += 1
-        ni += _inserer_menu(con, tid, gt.get("menu", []), cats, autre, "synthetique")
+        ni += _inserer_menu(con, tid, gt.get("menu", []), cats, autre, "synthetique", dev)
     return nt, ni
 
 
@@ -156,11 +163,12 @@ def load_cord(con, user_id):
         tot = gt.get("total", {}) or {}
         cur = con.execute(
             """INSERT INTO ticket (user_id, source, ref, magasin, date, date_source,
-                                   devise, total, subtotal, tax)
-               VALUES (?, 'cord', ?, NULL, ?, 'synthetique', 'IDR', ?, ?, ?)""",
+                                   devise, devise_origine, total, subtotal, tax)
+               VALUES (?, 'cord', ?, NULL, ?, 'synthetique', 'TND', 'IDR', ?, ?, ?)""",
             (user_id, f"cord_{e.get('index')}", d,
-             to_int(tot.get("total_price")),
-             to_int(sub.get("subtotal_price")), to_int(sub.get("tax_price"))),
+             vers_tnd(to_int(tot.get("total_price")), "IDR"),
+             vers_tnd(to_int(sub.get("subtotal_price")), "IDR"),
+             vers_tnd(to_int(sub.get("tax_price")), "IDR")),
         )
         tid = cur.lastrowid
         nt += 1
@@ -168,7 +176,7 @@ def load_cord(con, user_id):
         if isinstance(menu, dict):
             menu = [menu]
         menu = [it for it in menu if it.get("nm")]         # CORD : lignes sans nom ignorées
-        ni += _inserer_menu(con, tid, menu, cats, autre, "classifiee")
+        ni += _inserer_menu(con, tid, menu, cats, autre, "classifiee", "IDR")
     return nt, ni
 
 

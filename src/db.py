@@ -47,11 +47,12 @@ CREATE TABLE IF NOT EXISTS ticket (
     magasin      TEXT,                      -- commerçant (NULL pour CORD)
     date         TEXT,                      -- ISO 'YYYY-MM-DD'
     date_source  TEXT    CHECK (date_source IN ('reelle', 'synthetique')),
-    devise       TEXT    DEFAULT 'TND',     -- 'TND' | 'IDR'
-    total        INTEGER,                   -- montant total, entier (plus petite unité)
-    subtotal     INTEGER,                   -- sous-total avant taxe (ticket, nullable)
-    tax          INTEGER,
-    anomalie     TEXT                       -- drapeaux de cohérence (cleaning.py), NULL si OK
+    devise         TEXT  DEFAULT 'TND',     -- devise de stockage : TOUJOURS 'TND' (base normalisée)
+    devise_origine TEXT,                    -- devise d'origine (traçabilité) : 'IDR','EUR',...
+    total          INTEGER,                 -- montant total en MILLIMES TND (entier)
+    subtotal       INTEGER,                 -- sous-total avant taxe en millimes TND (nullable)
+    tax            INTEGER,                  -- taxe en millimes TND
+    anomalie       TEXT                      -- drapeaux de cohérence (cleaning.py), NULL si OK
 );
 
 -- Les articles d'un ticket (relation 1-à-N), catégorisés via la taxonomie.
@@ -60,8 +61,8 @@ CREATE TABLE IF NOT EXISTS line_item (
     ticket_id     INTEGER NOT NULL REFERENCES ticket(id) ON DELETE CASCADE,
     nom           TEXT,
     quantite      REAL,
-    prix          INTEGER,                  -- prix total de la ligne (entier) — champ clé
-    prix_unitaire INTEGER,
+    prix          INTEGER,                  -- prix total de la ligne en MILLIMES TND — champ clé
+    prix_unitaire INTEGER,                  -- prix unitaire en millimes TND
     categorie_id  INTEGER REFERENCES categorie(id),
     cat_source    TEXT    CHECK (cat_source IN ('synthetique', 'classifiee')),
     anomalie      TEXT                      -- drapeaux dérivation/validation (cleaning.py), NULL si propre

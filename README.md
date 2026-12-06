@@ -60,6 +60,10 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   `prix = prix_unitaire × quantité` (sans jamais écraser une valeur présente → vérité terrain
   intacte, *testé : 0 écrasement*), et **signale** les anomalies dans une colonne `anomalie`
   (prix ≤ 0, incohérences, etc.). Comble 184→2 `prix_unitaire` manquants côté CORD.
+- **Base unifiée en TND** (étape 5) : tous les montants convertis en **millimes TND** à la
+  construction (`cleaning.vers_tnd`, échelle = minor units **ISO 4217** + taux de change fixes),
+  pour des rapports **en montants** sur un seul jeu de données. `devise='TND'` partout, devise
+  d'origine gardée dans `ticket.devise_origine`. Total unifié ≈ **53 692 TND**.
 
 ## Pipeline de bout en bout
 

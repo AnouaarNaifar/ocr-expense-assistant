@@ -44,6 +44,35 @@ def to_qty(s):
 
 
 # --------------------------------------------------------------------------- #
+# Normalisation monétaire -> TND (millimes). Toute la base dans UNE seule devise,
+# pour des rapports unifiés (décision étape 5). Devise d'origine conservée à part.
+# --------------------------------------------------------------------------- #
+# Nombre de décimales par devise = « minor units » ISO 4217. Lève l'ambiguïté du
+# séparateur ('60.000' IDR = 60 000, pas 60) : c'est la DEVISE qui décide l'échelle.
+DECIMALES = {"TND": 3, "EUR": 2, "USD": 2, "GBP": 2, "MAD": 2, "IDR": 0}
+
+# Taux de change FIXES et approximatifs (projet scolaire, pas de taux live) :
+# 1 unité de devise = RATE_TND[devise] TND. À ajuster ici si besoin, puis rebuild.
+RATE_TND = {"TND": 1.0, "EUR": 3.40, "USD": 3.10, "GBP": 3.90, "MAD": 0.31, "IDR": 0.0002}
+
+MILLIME = 1000  # 1 TND = 1000 millimes (unité entière de stockage, toutes devises confondues)
+
+
+def vers_tnd(montant_int, devise):
+    """Montant entier (plus petite unité de SA devise) -> entier en millimes TND.
+
+    1) entier -> montant réel : / 10^décimales(devise)   (ex. 6282 EUR -> 62.82)
+    2) -> TND réel            : × taux de change
+    3) -> millimes TND entier : × 1000, arrondi
+    Devise inconnue -> traitée comme 2 décimales / taux 0 (montant neutralisé + à signaler).
+    """
+    if montant_int is None:
+        return None
+    reel = montant_int / (10 ** DECIMALES.get(devise, 2))
+    return round(reel * RATE_TND.get(devise, 0.0) * MILLIME)
+
+
+# --------------------------------------------------------------------------- #
 # A3/D1 — Nettoyage du nom (SOURCE UNIQUE, réutilisée par pipeline.py)
 # Retire en tête : tag crochet, code produit, petite quantité -> bascule la qté dans cnt.
 # D2 : on ne touche PAS à un « xN » en fin de nom (OEUFS x12 = conditionnement, pas qté).

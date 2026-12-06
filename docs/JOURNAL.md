@@ -1,5 +1,36 @@
 # Journal de bord
 
+## Étape 5 (préparation) — Base unifiée en une seule devise : TND (06/12/2026)
+
+**Objectif :** l'étape 5 est un **rapport/dashboard interactif unique** où **tous les tickets
+forment un seul jeu** (plus de découpage synthétique/CORD). Pour que les graphiques **en
+montants** aient un sens, la base doit être dans **une seule devise** → normalisation en **TND**.
+
+**Problème résolu — échelles hétérogènes.** `to_int` enlève tout sauf les chiffres, donc l'entier
+stocké n'avait pas la même échelle selon la devise : `65,450` TND = 65 450 **millimes** (÷1000),
+`62,82` EUR = 6 282 **centimes** (÷100), `60.000` IDR = 60 000 **rupiah** (÷1). Impossible de
+sommer tel quel. **Clé** : le nombre de décimales est une propriété de la devise
+(**minor units ISO 4217**) — c'est la devise, pas le séparateur, qui lève l'ambiguïté
+(« 60.000 » IDR = 60 000, pas 60).
+
+**Solution (`cleaning.vers_tnd`).** `entier / 10^décimales(devise)` → montant réel →
+`× taux_de_change` → `× 1000` → **millimes TND** (entier unique).
+- `DECIMALES = {TND:3, EUR:2, USD:2, GBP:2, MAD:2, IDR:0}` (ISO 4217).
+- `RATE_TND` = taux **fixes approximatifs** (projet scolaire, pas de live) :
+  EUR 3,40 · USD 3,10 · GBP 3,90 · MAD 0,31 · IDR 0,0002 · TND 1,0.
+
+**Appliqué dans `build_db.py`** : montants ticket (total/subtotal/tax) ET lignes
+(prix/prix_unitaire) convertis à l'insertion. `devise='TND'` partout ; **devise d'origine
+conservée** dans la nouvelle colonne `ticket.devise_origine` (traçabilité).
+
+**Vérifié :** devise = TND pour les 260 tickets ; cord_0 60 000 Rp → **12 000 millimes (12 TND)** ;
+total unifié **≈ 53 692 TND** désormais sommable ; **anomalies inchangées** (clean_article valide
+en unités natives *avant* conversion → aucun faux positif d'arrondi).
+
+**Hypothèse / limite :** chaque montant porte le nb de décimales standard de sa devise (vrai pour
+le générateur synthétique et CORD). Taux figés → les comparaisons inter-devises sont
+**indicatives**, pas comptables. À signaler dans le rapport.
+
 ## Étape 4 — Couche de nettoyage/validation avant insertion (05/12/2026)
 
 **Objectif :** une **porte unique** (`src/cleaning.py`) par laquelle passe tout article
