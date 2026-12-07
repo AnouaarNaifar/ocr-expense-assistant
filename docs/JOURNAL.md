@@ -50,6 +50,13 @@ démo `notebooks/05b_qa_rag.ipynb`) :
 parfaits (« croquettes/chat » -> *animalerie* mal classé) : d'où l'intérêt du repli. C'est
 maintenant un concept **réellement exercé et mesuré**, plus seulement proposé.
 
+**Éval du text-to-SQL (execution accuracy).** `scripts/eval_qa_sql.py` : 10 questions dont la
+réponse est connue via une requête de **référence** vérifiée ; on compare les **valeurs** du SQL
+généré par qwen3 à la référence (pas le texte SQL). Résultat : **10/10 = 100 %** (sommes par
+catégorie/sous-catégorie, dépense totale, comptages de tickets/articles par année). Honnête : jeu
+**volontairement clair** (questions d'agrégation non ambiguës) -> mesure la fiabilité sur le cœur
+des usages, pas sur des formulations pièges. Démo exécutée dans `notebooks/05b_qa_rag.ipynb`.
+
 ## Note transverse - Justification des choix de modèles (06/12/2026)
 
 > Question de jury anticipée : pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`**
