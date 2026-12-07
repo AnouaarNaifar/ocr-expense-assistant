@@ -37,11 +37,11 @@ ticket (image) → OCR → extraction JSON (LLM) → base de données → rappor
 ### 1.3 Positionnement par rapport au cours
 
 - **IA générative** : OCR par modèle **vision-langage** (multimodal), **extraction par
-  prompt engineering** (zero-shot / few-shot), **classification générative** par LLM, mise en
-  évidence concrète des **limites des LLM** (hallucinations, boucles, garde-fous) et de leur
-  **évaluation** (CER/WER, F1).
+  prompt engineering** (zero-shot / few-shot), **classification générative** par LLM, **RAG +
+  embeddings** et **text-to-SQL** pour le Q&A, mise en évidence concrète des **limites des LLM**
+  (hallucinations, boucles, garde-fous) et de leur **évaluation** (CER/WER, F1, Recall@k, accuracy).
 - **NLP** : prétraitement et normalisation de texte, représentation **TF-IDF** + classifieur
-  entraîné (régression logistique) comme **baseline comparée** au LLM.
+  entraîné (régression logistique) comme **baseline comparée** au LLM, **embeddings** (récupération).
 
 La philosophie de validation est **« on ne retient que ce que la mesure justifie »** : chaque
 choix (OCR, extraction, classifieur) est tranché par une métrique chiffrée face à une baseline.
@@ -174,11 +174,29 @@ Cette couche prépare la **vérification des chiffres** du rapport.
 - `src/report_charts.py` : figures **matplotlib** (palette accessible validée), **partagées** par
   l'app et le PDF ;
 - `src/report_pdf.py` : rapport **PDF** multi-pages ;
-- `src/ingest.py` : ajout d'un ticket (image → pipeline → classification → base).
+- `src/ingest.py` : ajout d'un ticket (image → pipeline → classification → base) ;
+- `src/qa.py` : **Q&A** en langage naturel (voir 2.6).
 
 Fonctions : **filtres** (période, catégories, sous-catégories en cascade) recalculant KPIs et
 graphiques en direct ; **mise à jour automatique** à l'ajout d'un ticket (cache indexé sur la date
-de modification de la base) ; **export PDF** du périmètre filtré.
+de modification de la base) ; **export PDF** du périmètre filtré ; **Q&A** en langage naturel.
+
+### 2.6 Q&A en langage naturel (RAG + text-to-SQL)
+
+L'utilisateur pose une question en français et obtient une réponse chiffrée. Pipeline (`src/qa.py`) :
+
+1. **Récupération (RAG)** : les sous-catégories sémantiquement proches de la question sont
+   retrouvées par **embeddings** (`nomic-embed-text` via Ollama), avec **repli TF-IDF** (sklearn)
+   si aucun modèle d'embeddings ; le **schéma** de la base est injecté. C'est le contexte « récupéré ».
+2. **Génération** : `qwen3` (few-shot) produit **une requête SQL `SELECT`**.
+3. **Garde-fou** : `sql_lecture_seule` n'accepte **qu'un seul `SELECT`/`WITH`** sans mot-clé
+   d'écriture, et l'exécution se fait sur une connexion **read-only** (`mode=ro`) — double sécurité
+   contre un SQL dangereux généré par le LLM.
+4. **Exécution** (`pandas.read_sql`) puis **réponse** reformulée en langage naturel par `qwen3`.
+
+> Le **moteur de requêtes** est **SQLite** lui-même (pas de moteur à part). Le vocabulaire étant
+> petit (45 sous-catégories), les **embeddings sont calculés à la volée en mémoire** (similarité
+> cosinus) — pas de base vectorielle dédiée.
 
 ---
 
@@ -191,9 +209,10 @@ de modification de la base) ; **export PDF** du périmètre filtré.
 | Langage | **Python 3.12** | écosystème IA/NLP, notebooks |
 | OCR baseline | **Tesseract 5.4** | référence classique, bruit mesurable (comparaison) |
 | OCR vision | **qwen2.5vl:7b** (Ollama) | local, meilleur CER (voir §4) |
-| Extraction / classification | **qwen3** (Ollama) | local, raisonnement, bons F1 few-shot |
-| Classifieur baseline | **scikit-learn** (TF-IDF + LogReg) | modèle entraîné, baseline NLP du cours |
-| Base de données | **SQLite** | léger, agrégations/jointures, texte→SQL (Q&A) |
+| Extraction / classification / Q&A | **qwen3** (Ollama) | local, raisonnement, bons F1 few-shot ; génère le SQL du Q&A |
+| Embeddings (RAG) | **nomic-embed-text** (Ollama) | récupération sémantique du Q&A (repli TF-IDF) |
+| Classifieur baseline / récup. repli | **scikit-learn** (TF-IDF + LogReg) | baseline NLP du cours ; repli de récupération |
+| Base de données / moteur de requêtes | **SQLite** | léger, agrégations/jointures, exécute le SQL du Q&A (text-to-SQL) |
 | Données | **HuggingFace `datasets`** | chargement reproductible de CORD |
 | Dashboard | **Streamlit** | app interactive en Python, lecture live de la base |
 | Graphiques / PDF | **matplotlib** | une base de code pour l'affichage **et** l'export |
@@ -267,25 +286,50 @@ généralise par le sens**. **B retenu** pour prédire les catégories de CORD.
 - **Dashboard** validé par test automatisé (`streamlit AppTest`) : filtres et cascade
   fonctionnels, export PDF généré.
 
+### 4.5 Q&A — récupération (RAG) et text-to-SQL
+
+**Récupération (embeddings vs TF-IDF)** sur 16 questions à sous-catégorie cible connue
+(`scripts/eval_retrieval_qa.py`) :
+
+| Méthode | R@1 | R@3 | R@5 | MRR |
+|---|---|---|---|---|
+| TF-IDF (lexical) | 0,75 | 0,88 | 0,88 | 0,82 |
+| **embeddings (`nomic-embed-text`)** | **0,81** | 0,88 | 0,88 | **0,84** |
+
+→ Les **embeddings** gagnent, surtout sur les **synonymes** (« docteur » → *médecin* : rang **1**
+vs **19** en TF-IDF). Retenus comme méthode principale ; TF-IDF conservé en **repli**.
+
+**Text-to-SQL (execution accuracy)** sur 10 questions dont la réponse est connue via une requête
+de référence vérifiée — on compare les **valeurs**, pas le texte SQL (`scripts/eval_qa_sql.py`) :
+
+| Métrique | Résultat |
+|---|---|
+| **Execution accuracy** | **10 / 10 = 100 %** |
+
+Jeu volontairement **clair** (questions d'agrégation non ambiguës) : mesure la fiabilité sur le
+cœur des usages. Démo exécutée (avec sorties) : `notebooks/05b_qa_rag.ipynb`.
+
 ---
 
 ## 5. Limites et perspectives
 
 - **Dates/catégories CORD synthétisées ou prédites** → étiquetées, hors métriques officielles.
 - **Taux de change fixes** → comparaisons inter-devises **indicatives**, non comptables.
-- **Pas encore de Q&A** (langage naturel → SQL) : prochaine brique, en **RAG**, qui couvrirait le
-  chapitre RAG du cours.
+- **Q&A** : l'évaluation text-to-SQL (100 %) porte sur un **jeu de questions claires** ; les
+  formulations ambiguës ou multi-critères restent à éprouver. La récupération par embeddings n'est
+  pas parfaite (ex. « croquettes/chat » → *animalerie*), d'où le repli TF-IDF.
 - **Pistes NLP** supplémentaires : **NER** (SpaCy) comme baseline d'extraction, **embeddings**
-  pour normaliser les noms d'articles.
+  pour normaliser les noms d'articles (le maillon faible de l'extraction).
 
 ---
 
 ## 6. Conclusion
 
 Le projet livre une **chaîne complète et validée** : de la **photo d'un ticket** à un **dashboard
-de dépenses** filtrable avec export PDF. Les choix techniques sont **justifiés par la mesure**
-(CER, F1) et par des contraintes réelles (confidentialité, coût, reproductibilité). Le volet
-**IA générative** (OCR multimodal, extraction et classification par LLM, prompt engineering,
-limites des LLM) est au cœur du système, complété par une **baseline NLP classique** qui en chiffre
-l'apport. Les prochaines étapes (Q&A en RAG, NER, embeddings) renforceront encore la couverture des
-concepts du cours.
+de dépenses** filtrable avec export PDF **et un Q&A en langage naturel**. Les choix techniques sont
+**justifiés par la mesure** (CER, F1, Recall@k/MRR, execution accuracy) et par des contraintes
+réelles (confidentialité, coût, reproductibilité). Le volet **IA générative** est au cœur du
+système — OCR **multimodal**, extraction et classification par **LLM**, **prompt engineering**,
+**RAG + embeddings** (Q&A), illustration des **limites des LLM** — complété par une **baseline NLP
+classique** (TF-IDF) qui en chiffre l'apport à chaque étape. Les pistes restantes (NER, embeddings
+pour la normalisation des noms d'articles) élargiraient encore la couverture des concepts du cours.
