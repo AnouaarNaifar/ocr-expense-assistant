@@ -18,7 +18,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 2 | OCR léger (Tesseract) | ✅ |
 | 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
 | 4 | SQLite + synthétique + classification | ✅ |
-| 5 | Rapports (dashboard + PDF) · vérif chiffres · Q&A | 🚧 dashboard + PDF faits ; Q&A à venir |
+| 5 | Rapports (dashboard + PDF) · vérif chiffres · Q&A | ✅ dashboard + PDF + Q&A (RAG) |
 | 6 | Prévision + Streamlit | ⬜ |
 | 7 | Finalisation (tests, gel v1.0) | ⬜ |
 
@@ -71,6 +71,11 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   séparés (`src/reports.py`, `src/report_charts.py`, `src/report_pdf.py`, `src/ingest.py`) ;
   graphiques conformes au skill *dataviz*. Lancer : `streamlit run app.py` (base construite via
   `python src/build_db.py`). Démo notebook : `notebooks/05_rapports.ipynb`.
+- **Q&A en langage naturel (étape 5)** : `src/qa.py` + onglet dans l'app. **RAG + text-to-SQL** :
+  récupération des sous-catégories pertinentes (**embeddings** Ollama avec repli **TF-IDF**) +
+  schéma → **qwen3** génère une requête **SELECT** (garde-fou lecture seule + connexion read-only)
+  → exécution → réponse en langage naturel. Couvre **RAG** (IA Gen) et **embeddings** (NLP).
+  Optionnel pour une meilleure récupération : `ollama pull nomic-embed-text`.
 
 ## Justification des choix de modèles
 

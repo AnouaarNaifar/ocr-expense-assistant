@@ -1,5 +1,39 @@
 # Journal de bord
 
+## Étape 5 - Q&A en langage naturel : RAG + text-to-SQL (06/12/2026)
+
+**Objectif :** compléter l'étape 5 par un **Q&A** - poser une question en français et obtenir une
+réponse chiffrée sur les dépenses. Choix orienté **couverture du cours** : c'est un **RAG** (gros
+manque IA Gen) avec un étage **embeddings** (NLP Ch2). Code : `src/qa.py`, onglet dans `app.py`.
+
+**Pipeline (`src/qa.py`) :**
+1. **Récupération (RAG)** : sous-catégories sémantiquement proches de la question, via
+   **embeddings Ollama** (`nomic-embed-text` si présent) avec **repli TF-IDF** (sklearn) - + le
+   **schéma** de la base injecté. C'est le contexte « récupéré ».
+2. **Génération** : `qwen3` (few-shot) produit **une requête SQL SELECT** (prompt engineering).
+3. **Garde-fou** : `sql_lecture_seule` n'accepte qu'**un seul SELECT/WITH** sans mot-clé
+   d'écriture ; exécution sur une connexion **read-only** (`file:…?mode=ro`). Double sécurité.
+4. **Exécution** : `pandas.read_sql` -> DataFrame.
+5. **Réponse** : `qwen3` reformule le résultat en langage naturel.
+
+**Décisions / pourquoi :**
+- **Text-to-SQL** plutôt que RAG pur sur le texte des tickets : les questions de dépenses sont
+  **quantitatives** (sommes, comptages) -> SQL est l'outil juste. Le **RAG/embeddings** sert à
+  **ancrer** le vocabulaire (« essence/voiture » -> sous-catégorie `carburant`) et à cadrer le SQL.
+- **Repli TF-IDF** : la récupération fonctionne même sans modèle d'embeddings installé (dégradé
+  mais robuste). Pour la vraie démo embeddings : `ollama pull nomic-embed-text`.
+- **Sûreté** : jamais d'écriture possible (garde-fou + connexion read-only) - illustre la gestion
+  des risques d'un LLM qui génère du code.
+
+**Vérifié (parties déterministes, sans LLM) :** garde-fou (rejette DROP/DELETE/UPDATE/INSERT et
+les requêtes multiples), exécution read-only (totaux par catégorie identiques au dashboard),
+récupération RAG en repli TF-IDF (« voiture/essence » -> `carburant (Transport)` en tête). La
+boucle LLM (génération SQL + réponse) nécessite Ollama lancé - testée à l'usage, comme l'ingestion.
+
+**Environnement :** `matplotlib`, `streamlit`, `markdown` installés **dans le venv** (ils n'y
+étaient pas) -> `streamlit run app.py` fonctionne désormais depuis le venv, qui a aussi `ollama`
+(indispensable au Q&A et à l'ingestion).
+
 ## Note transverse - Justification des choix de modèles (06/12/2026)
 
 > Question de jury anticipée : pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`**

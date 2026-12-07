@@ -121,6 +121,32 @@ with st.expander("➕ Ajouter un ticket (photo ou fichier image)"):
             st.error(f"Échec de l'analyse : {e}\n\nVérifie qu'Ollama tourne "
                      "(`ollama serve`) avec les modèles qwen2.5vl:7b et qwen3.")
 
+# --------------------------------------------------------------------------- #
+# Q&A : question en langage naturel -> RAG + SQL (qwen3) -> réponse
+# --------------------------------------------------------------------------- #
+with st.expander("💬 Poser une question sur tes dépenses"):
+    st.caption("Question en langage naturel → récupération (RAG) + génération SQL (qwen3) → "
+               "réponse. La base entière est interrogée (indépendant des filtres). "
+               "(Nécessite Ollama lancé.)")
+    question = st.text_input("Ta question",
+                             placeholder="Ex. : Combien j'ai dépensé en Alimentation en 2026 ?")
+    if st.button("Répondre", disabled=not question):
+        from qa import repondre
+        with st.spinner("Récupération + génération SQL + réponse…"):
+            res = repondre(question)
+        if res["erreur"]:
+            st.error(f"Impossible de répondre : {res['erreur']}\n\n"
+                     "Vérifie qu'Ollama tourne (`ollama serve`) avec le modèle qwen3.")
+            if res["sql"]:
+                st.code(res["sql"], language="sql")
+        else:
+            st.success(res["reponse"])
+            if res["resultat"] is not None and not res["resultat"].empty:
+                st.dataframe(res["resultat"], width="stretch", hide_index=True)
+            st.code(res["sql"], language="sql")
+            st.caption(f"Récupération RAG : {res['methode_rag']}  ·  "
+                       f"catégories ciblées : {', '.join(sc for sc, _ in res['categories'][:5])}")
+
 if df.empty:
     st.warning("Aucun article ne correspond à ces filtres.")
     st.stop()
