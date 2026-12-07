@@ -1,6 +1,6 @@
-\chapter{Validation}
+\section{Validation}
 
-\section{OCR (CER / WER sur 100 tickets CORD)}
+\subsection{OCR (CER / WER sur 100 tickets CORD)}
 \begin{center}
 \begin{tabular}{p{5cm} p{3cm} p{3cm}}
 \hline
@@ -14,7 +14,7 @@ Tesseract (baseline) & 0,75 & 0,96 \\
 L'OCR vision divise le CER médian par environ 6. Sur les 32 tickets où Tesseract échoue
 totalement (CER $\geq$ 1), la vision lit à CER médian 0,08.
 
-\section{Extraction (F1 par champ, montants)}
+\subsection{Extraction (F1 par champ, montants)}
 \begin{center}
 \begin{tabular}{p{3.5cm} p{2cm} p{2.2cm} p{1.8cm} p{2.4cm}}
 \hline
@@ -28,7 +28,7 @@ Zero-shot & 0,86 & 0,80 & 0,64 & 0,77 \\
 \end{center}
 Articles (liste) : few-shot F1 prix 0,81, quantité fiable (acc $\approx$ 0,89).
 
-\section{Classification (LLM vs baseline entraînée)}
+\subsection{Classification (LLM vs baseline entraînée)}
 Évaluation à \textbf{noms disjoints} (aucun nom partagé train / test $\rightarrow$ pas de fuite
 de vocabulaire) :
 \begin{center}
@@ -44,7 +44,7 @@ A --- TF-IDF + LogReg (entraîné) & 0,14 & 0,37 \\
 Le TF-IDF mémorise un vocabulaire fermé et s'effondre sur des noms inédits ; le LLM généralise
 par le sens. \textbf{B retenu} pour prédire les catégories de CORD.
 
-\section{Couche de données}
+\subsection{Couche de données}
 \begin{itemize}
   \item Normalisation monétaire vérifiée (ex. 60\,000 IDR $\rightarrow$ 12 TND) ; total unifié
         $\approx$ 53\,692 TND.
@@ -53,7 +53,7 @@ par le sens. \textbf{B retenu} pour prédire les catégories de CORD.
         fonctionnels, export PDF généré.
 \end{itemize}
 
-\section{Q\&A : récupération (RAG) et text-to-SQL}
+\subsection{Q\&A : récupération (RAG) et text-to-SQL}
 \textbf{Récupération} (embeddings vs TF-IDF) sur 16 questions à sous-catégorie cible connue :
 \begin{center}
 \begin{tabular}{p{5cm} p{1.6cm} p{1.6cm} p{1.6cm} p{1.6cm}}
@@ -82,7 +82,7 @@ Execution accuracy & \textbf{10 / 10 = 100\,\%} \\
 Jeu volontairement clair (questions d'agrégation non ambiguës) : mesure la fiabilité sur le cœur
 des usages.
 
-\section{Normalisation des noms d'articles}
+\subsection{Normalisation des noms d'articles}
 Les noms d'articles (maillon faible, bruit OCR) sont regroupés par similarité d'embeddings :
 \textbf{510 $\rightarrow$ 484} noms distincts, \textbf{21 fusions} (embeddings) contre \textbf{15}
 (TF-IDF). Les embeddings fusionnent ce que la surface manque : FR $\leftrightarrow$ EN

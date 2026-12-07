@@ -1,6 +1,6 @@
-\chapter{Objectif}
+\section{Objectif}
 
-\section{Contexte et problème}
+\subsection{Contexte et problème}
 La gestion des dépenses d'un foyer repose sur des \textbf{tickets de caisse} : des documents
 courts, hétérogènes (langues, devises, mises en page), souvent photographiés puis perdus. Les
 saisir à la main est fastidieux et source d'erreurs. Le projet construit un \textbf{assistant}
@@ -13,7 +13,7 @@ ticket (image) $\rightarrow$ OCR $\rightarrow$ extraction JSON (LLM) $\rightarro
 données $\rightarrow$ rapports / Q\&A.
 \end{center}
 
-\section{Objectifs fonctionnels}
+\subsection{Objectifs fonctionnels}
 \begin{enumerate}
   \item \textbf{Lire} le texte d'un ticket à partir de son image (OCR).
   \item \textbf{Extraire} les informations utiles (total, sous-total, taxe, liste d'articles)
@@ -25,7 +25,7 @@ données $\rightarrow$ rapports / Q\&A.
         export PDF, ajout de nouveaux tickets et questions en langage naturel.
 \end{enumerate}
 
-\section{Positionnement par rapport au cours}
+\subsection{Positionnement par rapport au cours}
 Le projet applique les concepts du cours :
 \begin{itemize}
   \item \textbf{IA générative} : OCR par modèle vision-langage (multimodal), extraction par
@@ -39,7 +39,7 @@ Le projet applique les concepts du cours :
 La philosophie de validation est « on ne retient que ce que la mesure justifie » : chaque choix
 est tranché par une métrique chiffrée face à une baseline.
 
-\section{Données}
+\subsection{Données}
 \begin{center}
 \begin{tabular}{p{3.1cm} p{6.3cm} p{3.6cm}}
 \hline

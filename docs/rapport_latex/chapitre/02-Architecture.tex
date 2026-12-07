@@ -1,17 +1,17 @@
-\chapter{Architecture}
+\section{Architecture}
 
 L'architecture sépare trois responsabilités : un \textbf{pipeline IA} (image $\rightarrow$
 données), une \textbf{base de données} (stockage + normalisation) et une \textbf{application}
 (rapports + interaction).
 
-\section{Vue d'ensemble}
+\subsection{Vue d'ensemble}
 \begin{figure}[ht]
   \centering
   \includegraphics[width=\textwidth]{images/diag_pipeline.png}
   \caption{Chaîne de bout en bout : de l'image du ticket au dashboard.}
 \end{figure}
 
-\section{Le pipeline IA}
+\subsection{Le pipeline IA}
 Architecture \textbf{en deux étapes}, choisie pour être \textbf{mesurable} :
 \begin{enumerate}
   \item \textbf{OCR vision} (\texttt{qwen2.5vl:7b}) : l'image est transcrite en texte brut. Des
@@ -25,14 +25,14 @@ Architecture \textbf{en deux étapes}, choisie pour être \textbf{mesurable} :
 Le pipeline est exposé par \texttt{src/pipeline.py : process(image)}, point d'entrée unique
 réutilisé pour l'ajout d'un ticket.
 
-\section{Modèle de données}
+\subsection{Modèle de données}
 Base \textbf{SQLite} (\texttt{data/expenses.db}), régénérable depuis des sources versionnées
 (\texttt{python src/build\_db.py}, sans Ollama). Les montants sont stockés en \textbf{entiers}
 (millimes TND) pour éviter les erreurs de virgule flottante.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.55\textwidth]{images/diag_er.png}
+  \includegraphics[height=0.52\textheight,keepaspectratio]{images/diag_er.png}
   \caption{Schéma relationnel de la base.}
 \end{figure}
 
@@ -45,7 +45,7 @@ Base \textbf{SQLite} (\texttt{data/expenses.db}), régénérable depuis des sour
         rapports en montants sur un jeu unifié ; la devise d'origine est conservée.
 \end{itemize}
 
-\section{Couche de nettoyage et validation}
+\subsection{Couche de nettoyage et validation}
 \texttt{src/cleaning.py} est une \textbf{porte unique} par laquelle passe tout article avant
 insertion. Politique unifiée : normaliser les formats ; \textbf{combler uniquement les valeurs
 manquantes} via l'invariant \texttt{prix = prix\_unitaire} $\times$ \texttt{quantité}, sans jamais
@@ -53,14 +53,14 @@ manquantes} via l'invariant \texttt{prix = prix\_unitaire} $\times$ \texttt{quan
 \textbf{signaler} les anomalies dans une colonne \texttt{anomalie} (prix $\leq$ 0, incohérences,
 total de ticket incohérent, etc.).
 
-\section{Application}
+\subsection{Application}
 \texttt{app.py} (\textbf{Streamlit}), avec séparation calcul / affichage : \texttt{reports.py}
 (agrégations), \texttt{report\_charts.py} (figures matplotlib, partagées app + PDF),
 \texttt{report\_pdf.py} (rapport PDF), \texttt{ingest.py} (ajout d'un ticket). Fonctions :
 filtres (période, catégorie, sous-catégorie en cascade) recalculant KPIs et graphiques en direct ;
 mise à jour automatique à l'ajout d'un ticket ; export PDF ; Q\&A en langage naturel.
 
-\section{Q\&A en langage naturel (RAG + text-to-SQL)}
+\subsection{Q\&A en langage naturel (RAG + text-to-SQL)}
 L'utilisateur pose une question en français et obtient une réponse chiffrée (\texttt{src/qa.py}) :
 \begin{enumerate}
   \item \textbf{Récupération (RAG)} : les sous-catégories sémantiquement proches de la question
