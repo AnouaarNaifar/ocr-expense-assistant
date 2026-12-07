@@ -1,0 +1,10 @@
+# Thème de l'app Streamlit — aligné sur la palette des graphiques (skill dataviz).
+[theme]
+primaryColor = "#2a78d6"
+backgroundColor = "#fcfcfb"
+secondaryBackgroundColor = "#f2f1ec"
+textColor = "#141414"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
