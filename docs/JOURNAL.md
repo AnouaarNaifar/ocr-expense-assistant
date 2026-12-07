@@ -1,5 +1,30 @@
 # Journal de bord
 
+## Étape 5 - Normalisation des noms d'articles par embeddings (07/12/2026)
+
+**Problème.** Le **nom d'article** est le maillon faible (bruit OCR, bilingue, variantes) :
+« LED Bulb E27 » vs « Ampoule LED E27 », « Cable HDMI 2.1 1,5m » vs « HDMI 2.1 Cable 1.5m ».
+Ces quasi-doublons fragmentent les rapports et brouillent la classification.
+
+**Solution (`src/normalize_names.py`).** Regrouper les noms par **similarité d'embeddings**
+(`nomic-embed-text`, réutilisé du Q&A) : clustering glouton (seuil cosinus 0,86), **nom canonique**
+= le plus fréquent du groupe. **Repli TF-IDF char** si pas de modèle d'embeddings.
+
+**Résultats (sur les 510 noms distincts de la base).**
+- **510 → 484 groupes** (seuil 0,86) ; **21 fusions** (embeddings) vs **15** (TF-IDF).
+- Les embeddings fusionnent ce que TF-IDF (surface) manque : **FR↔EN** (`LED Bulb E27` ≈
+  `Ampoule LED E27` : embeddings oui, TF-IDF non), **mots réordonnés**, **orthographe**
+  (`Vitamine C` ≈ `Vitamin C`).
+- **Limite honnête** : fausses fusions sur distinctions fines (`Adult 1st cl.` vs `2nd cl.`,
+  `Mantau 2 pcs` vs `3 pcs`) → compromis du seuil.
+
+**Bug résolu.** `ollama.embed` plafonne le **nombre d'entrées par appel** (300 OK, 510 non) →
+on découpe en **lots de 200**. (N'affecte pas le Q&A, qui n'embedde que ~46 textes par appel.)
+
+**Intégration.** Pré-traitement à la frontière **cleaning/ingestion** (sur `line_item.nom`),
+**hors de la boucle d'affichage** du dashboard (qui reste rapide et sans Ollama). Démo exécutée :
+`notebooks/05d_normalisation_noms.ipynb`. Couvre **embeddings** (NLP Ch2) sur un besoin réel.
+
 ## Étape 5 - Q&A en langage naturel : RAG + text-to-SQL (06/12/2026)
 
 **Objectif :** compléter l'étape 5 par un **Q&A** - poser une question en français et obtenir une

@@ -76,6 +76,11 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   schéma → **qwen3** génère une requête **SELECT** (garde-fou lecture seule + connexion read-only)
   → exécution → réponse en langage naturel. Couvre **RAG** (IA Gen) et **embeddings** (NLP).
   Optionnel pour une meilleure récupération : `ollama pull nomic-embed-text`.
+- **Normalisation des noms d'articles (étape 5)** : `src/normalize_names.py` regroupe les
+  quasi-doublons (maillon faible : bruit OCR) par **similarité d'embeddings** (`nomic-embed-text`,
+  repli TF-IDF char) → nom canonique par groupe. Démo : `notebooks/05d_normalisation_noms.ipynb`
+  (510→484 noms ; embeddings fusionnent FR↔EN « LED Bulb E27 » ≈ « Ampoule LED E27 », là où
+  TF-IDF échoue). Pré-traitement (cleaning/ingestion), hors boucle d'affichage.
 
 ## Justification des choix de modèles
 
