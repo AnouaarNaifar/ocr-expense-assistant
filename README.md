@@ -39,15 +39,15 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   F1 nom+prix 0,58 (le nom est bruité par l'OCR), quantité fiable (acc ~0,89). CORD n'a
   **pas de date** → dates à synthétiser à l'étape 4 (ou dataset SROIE en option).
 - **Étape 4 (en cours)** : base SQLite (`user`/`categorie`/`ticket`/`line_item`) + taxonomie
-  **6 postes / 45 catégories** (définitions dans `data/taxonomie.json`). **Dataset synthétique
+  **6 catégories / 45 sous-catégories** (définitions dans `data/taxonomie.json`). **Dataset synthétique
   unifié** `data/tickets/` = **160 tickets / 673 articles** (schéma unique, catégories *baked*).
   Base régénérable : `python src/build_db.py`. **Rôles** : CORD = lecture/extraction (benchmark)
   · synthétiques = **classification**.
 - **Classification des catégories** (notebook `04`, 1er modèle *entraîné*) : prédire la catégorie
   d'un article depuis son **nom**. Jeu unifié (673 articles), cible `sous_categorie` (29) →
-  poste (6) déduit. **Fuite de vocabulaire** (282 noms uniques/673) neutralisée par évaluation à
+  catégorie (6) déduite. **Fuite de vocabulaire** (282 noms uniques/673) neutralisée par évaluation à
   **noms disjoints** (`StratifiedGroupKFold`). Déséquilibre géré (class_weight + **F1 macro**).
-  **A (TF-IDF+LogReg) vs B (LLM `qwen3`)** sur le même test noms disjoints : poste F1 macro
+  **A (TF-IDF+LogReg) vs B (LLM `qwen3`)** sur le même test noms disjoints : catégorie F1 macro
   **0,37 vs 0,75** ; sous-cat **0,14 vs 0,42**. → TF-IDF **mémorise** / **LLM généralise** →
   **B retenu** pour prédire CORD.
 - **CORD en base (étape 4 close)** : le modèle B a classé les **251 articles / 100 tickets CORD**
@@ -88,7 +88,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 - **`qwen2.5vl:7b` pour l'OCR** - choix **validé par la mesure** (étape 2b) : CER médian
   **0,75 → 0,12** vs Tesseract (÷6). Taille 7B = compromis qualité / GPU local.
 - **`qwen3` pour l'extraction/classification** - few-shot **F1 0,81** sur les montants (vs règles
-  0,59) et **0,75** poste en classification (vs TF-IDF 0,37). Limite documentée : `think=False`
+  0,59) et **0,75** catégorie en classification (vs TF-IDF 0,37). Limite documentée : `think=False`
   nécessaire (sinon réponses vides).
 - **Architecture en 2 modèles** (vision → texte) **volontaire** : rend chaque étape mesurable
   (CER puis F1). Le bout-en-bout (VLM seul : image → champs) reste une variante non mesurée.

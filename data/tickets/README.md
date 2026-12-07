@@ -32,7 +32,7 @@ Produit par `scripts/build_unified_dataset.py` (sources : `synthetic_receipts/` 
 
 ## Notes
 - `gt_parse` suit le format **CORD-v2** (menu / sub_total / total).
-- **Catégories baked** par article : `categorie` = groupe (6 postes), `sous_categorie` = nom fin
+- **Catégories baked** par article : `categorie` = groupe (6 catégories), `sous_categorie` = nom fin
   de la taxonomie (`data/taxonomie.json`). Vérité terrain (`cat_source='synthetique'` en base).
 - Montants laissés **tels quels** (chaînes) ; devise conservée mais non convertie.
 - 2 lots : `courses` (60, TND, catégories alimentaires fines) et `receipts_eval`

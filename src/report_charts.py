@@ -1,6 +1,6 @@
 """Figures matplotlib du dashboard (étape 5) - partagées par l'app Streamlit ET l'export PDF.
 
-Vocabulaire : CATÉGORIE = les 6 grands postes ; SOUS-CATÉGORIE = les 45 fines.
+Vocabulaire : CATÉGORIE = les 6 grandes catégories ; SOUS-CATÉGORIE = les 45 fines.
 Une seule base de code pour l'affichage et le PDF : chaque fonction renvoie une Figure.
 Palette et chrome repris du skill dataviz (instance de référence validée, surface claire) :
 teintes catégorielles affectées aux catégories dans un ordre FIXE (la couleur suit la catégorie).

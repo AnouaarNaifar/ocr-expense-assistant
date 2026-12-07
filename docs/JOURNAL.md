@@ -74,7 +74,7 @@ des usages, pas sur des formulations pièges. Démo exécutée dans `notebooks/0
 compromis qualité / faisabilité GPU locale.
 
 **`qwen3` (extraction + classification) - validé par la mesure (étapes 3/4).** Few-shot
-**F1 macro 0,81** sur les montants (vs règles 0,59) ; classification **poste F1 0,75** (vs
+**F1 macro 0,81** sur les montants (vs règles 0,59) ; classification **catégorie F1 0,75** (vs
 TF-IDF 0,37). Limite **documentée** : `think=False` indispensable (sinon le modèle « pense » et
 renvoie des réponses vides) - bonne illustration des limites des LLM (cours IA Gen Ch 2).
 
@@ -93,7 +93,8 @@ ou deux alternatives.
 **Objectif :** un **rapport/dashboard unique** sur toute la base (tous les tickets = un seul jeu),
 avec des graphiques **pilotés par filtres** qui se recalculent en direct, et un **export PDF**.
 
-**Vocabulaire clarifié** (demande utilisateur) : *catégorie* = les 6 grands postes
+**Vocabulaire clarifié** (demande utilisateur) : *catégorie* = les 6 grandes catégories (notées
+« poste » dans le code historique de l'étape 4)
 (`categorie.groupe`) ; *sous-catégorie* = les 45 fines (`categorie.nom`). Renommé partout
 (app + PDF + code interne), aucune ambiguïté « poste/catégorie ».
 
@@ -297,7 +298,7 @@ et y charger les données, avec provenance étiquetée.
   >─ (1) `categorie`. Montants en **entiers (millimes)** ; provenance via `source` /
   `date_source` / `cat_source` ; index pour les agrégations. Base `data/expenses.db`
   **régénérable** (gitignorée), script versionné.
-- **Taxonomie** (`data/taxonomie.json`) : 45 catégories fines regroupées en **6 postes**
+- **Taxonomie** (`data/taxonomie.json`) : 45 sous-catégories fines regroupées en **6 catégories**
   (Alimentation, Maison, Transport, Santé, Loisirs, Vêtements & divers) + une **définition**
   par catégorie. Vue parent = agrégation par `groupe`.
 - **Utilisateur** : profil unique « père de famille ».

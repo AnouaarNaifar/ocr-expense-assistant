@@ -89,7 +89,7 @@ def main():
             if not it.get("nm"):
                 continue
             sous = mapping.get(it["nm"], "autre")
-            it["categorie"] = NOM_TO_GROUPE[sous]       # catégorie = groupe (6 postes)
+            it["categorie"] = NOM_TO_GROUPE[sous]       # catégorie = groupe (6 catégories)
             it["sous_categorie"] = sous                 # sous-catégorie = nom fin
             n_art += 1
         gt["menu"] = menu

@@ -29,7 +29,7 @@ ticket (image) → OCR → extraction JSON (LLM) → base de données → rappor
 1. **Lire** le texte d'un ticket à partir de son image (OCR).
 2. **Extraire** les informations utiles (total, sous-total, taxe, liste d'articles) sous forme
    structurée (JSON), de manière robuste au bruit de lecture.
-3. **Catégoriser** chaque article selon une taxonomie de dépenses (6 postes / 45 sous-catégories).
+3. **Catégoriser** chaque article selon une taxonomie de dépenses (6 catégories / 45 sous-catégories).
 4. **Stocker** le tout dans une base unifiée, avec traçabilité de la provenance des données.
 5. **Restituer** des **rapports de dépenses** filtrables (par période, catégorie, sous-catégorie),
    avec export **PDF** et **ajout de nouveaux tickets** par l'utilisateur.
@@ -107,39 +107,45 @@ Base **SQLite** (`data/expenses.db`), **régénérable** depuis des sources vers
 
 ```mermaid
 erDiagram
-    user ||--o{ ticket : possede
-    ticket ||--o{ line_item : contient
-    categorie ||--o{ line_item : classe
+    user ||--o{ ticket : "possède"
+    ticket ||--|{ line_item : "contient (ON DELETE CASCADE)"
+    categorie |o--o{ line_item : "classe"
     user {
-        int id
-        string nom
-        string profil
+        int id PK
+        string nom "NOT NULL"
+        string profil "ex. père de famille"
     }
     categorie {
-        int id
-        string nom
-        string groupe
-        string definition
+        int id PK
+        string nom UK "sous-catégorie : boulangerie, carburant..."
+        string groupe "catégorie (6) : Alimentation, Transport..."
+        string definition "guide du classifieur LLM + RAG"
     }
     ticket {
-        int id
-        string source
-        string date
-        string devise
-        string devise_origine
-        int total
-        int subtotal
-        int tax
-        string anomalie
+        int id PK
+        int user_id FK "-> user.id"
+        string source "NOT NULL : cord / synthétique / upload"
+        string ref "id d'origine (synth_000, receipt_042)"
+        string magasin "commerçant (NULL pour CORD)"
+        string date "ISO YYYY-MM-DD (indexé)"
+        string date_source "CHECK reelle | synthetique"
+        string devise "toujours TND (base normalisée)"
+        string devise_origine "IDR, EUR, USD... (traçabilité)"
+        int total "millimes TND"
+        int subtotal "millimes TND (nullable)"
+        int tax "millimes TND"
+        string anomalie "drapeaux cleaning.py, NULL si OK"
     }
     line_item {
-        int id
-        string nom
+        int id PK
+        int ticket_id FK "NOT NULL -> ticket.id"
+        int categorie_id FK "-> categorie.id"
+        string nom "libellé de l'article"
         real quantite
-        int prix
-        int prix_unitaire
-        string cat_source
-        string anomalie
+        int prix "total ligne, millimes TND (champ clé)"
+        int prix_unitaire "millimes TND"
+        string cat_source "CHECK synthetique | classifiee"
+        string anomalie "drapeaux dérivation/validation"
     }
 ```
 
@@ -151,6 +157,12 @@ Points saillants :
 - **Normalisation monétaire** : toutes les devises (TND/EUR/USD/GBP/MAD/IDR) converties en
   **millimes TND** à l'insertion (échelle = *minor units* **ISO 4217** + taux de change fixes),
   pour permettre des rapports **en montants** sur un jeu unifié. Devise d'origine conservée.
+- **Intégrité** : clés étrangères (`ticket.user_id`, `line_item.ticket_id`,
+  `line_item.categorie_id`), suppression en cascade des articles avec leur ticket, contraintes
+  `CHECK` sur les champs de provenance, `UNIQUE` sur le nom de catégorie.
+- **Index** orientés rapports : `ticket(date)`, `ticket(source)`, `ticket(user_id)`,
+  `line_item(ticket_id)`, `line_item(categorie_id)` (agrégations par période / catégorie /
+  utilisateur).
 
 ### 2.4 Couche de nettoyage / validation
 
@@ -190,13 +202,13 @@ L'utilisateur pose une question en français et obtient une réponse chiffrée. 
    si aucun modèle d'embeddings ; le **schéma** de la base est injecté. C'est le contexte « récupéré ».
 2. **Génération** : `qwen3` (few-shot) produit **une requête SQL `SELECT`**.
 3. **Garde-fou** : `sql_lecture_seule` n'accepte **qu'un seul `SELECT`/`WITH`** sans mot-clé
-   d'écriture, et l'exécution se fait sur une connexion **read-only** (`mode=ro`) — double sécurité
+   d'écriture, et l'exécution se fait sur une connexion **read-only** (`mode=ro`) - double sécurité
    contre un SQL dangereux généré par le LLM.
 4. **Exécution** (`pandas.read_sql`) puis **réponse** reformulée en langage naturel par `qwen3`.
 
 > Le **moteur de requêtes** est **SQLite** lui-même (pas de moteur à part). Le vocabulaire étant
 > petit (45 sous-catégories), les **embeddings sont calculés à la volée en mémoire** (similarité
-> cosinus) — pas de base vectorielle dédiée.
+> cosinus) - pas de base vectorielle dédiée.
 
 ---
 
@@ -234,14 +246,11 @@ L'utilisateur pose une question en français et obtient une réponse chiffrée. 
 - **`qwen2.5vl:7b` (OCR vision)** : CER médian **0,75 → 0,12** face à Tesseract (÷6). Taille 7B =
   compromis qualité / faisabilité GPU locale.
 - **`qwen3` (extraction + classification)** : few-shot **F1 0,81** sur les montants (vs règles
-  0,59) ; classification **poste F1 0,75** (vs TF-IDF 0,37). Limite documentée : `think=False`
+  0,59) ; classification **catégorie F1 0,75** (vs TF-IDF 0,37).
+  Limite documentée : `think=False`
   indispensable (sinon le modèle « raisonne » et renvoie des réponses vides).
 - **Architecture en 2 modèles (vision → texte)** : **volontaire**, pour rendre **chaque étape
   mesurable** (CER puis F1). Le bout-en-bout (VLM seul : image → champs) reste une variante.
-
-**Limites assumées** : le choix initial était pragmatique (« ce qui était installé »), *puis*
-validé empiriquement ; il manque un **comparatif à armes égales** avec d'autres modèles open
-(ex. `llama3.2-vision`) et avec le bout-en-bout - ce serait la prochaine amélioration.
 
 ---
 
@@ -271,7 +280,7 @@ Articles (liste) : few-shot **F1 prix 0,81**, quantité fiable (acc ~0,89).
 
 Évaluation **à noms disjoints** (aucun nom partagé train/test → pas de fuite de vocabulaire) :
 
-| Modèle | sous-catégorie (F1 macro) | poste (F1 macro) |
+| Modèle | sous-catégorie (F1 macro) | catégorie (F1 macro) |
 |---|---|---|
 | A - TF-IDF + LogReg (entraîné) | 0,14 | 0,37 |
 | **B - LLM `qwen3`** (0 entraînement) | **0,42** | **0,75** |
@@ -286,7 +295,7 @@ généralise par le sens**. **B retenu** pour prédire les catégories de CORD.
 - **Dashboard** validé par test automatisé (`streamlit AppTest`) : filtres et cascade
   fonctionnels, export PDF généré.
 
-### 4.5 Q&A — récupération (RAG) et text-to-SQL
+### 4.5 Q&A - récupération (RAG) et text-to-SQL
 
 **Récupération (embeddings vs TF-IDF)** sur 16 questions à sous-catégorie cible connue
 (`scripts/eval_retrieval_qa.py`) :
@@ -300,7 +309,7 @@ généralise par le sens**. **B retenu** pour prédire les catégories de CORD.
 vs **19** en TF-IDF). Retenus comme méthode principale ; TF-IDF conservé en **repli**.
 
 **Text-to-SQL (execution accuracy)** sur 10 questions dont la réponse est connue via une requête
-de référence vérifiée — on compare les **valeurs**, pas le texte SQL (`scripts/eval_qa_sql.py`) :
+de référence vérifiée - on compare les **valeurs**, pas le texte SQL (`scripts/eval_qa_sql.py`) :
 
 | Métrique | Résultat |
 |---|---|
@@ -317,7 +326,9 @@ cœur des usages. Démo exécutée (avec sorties) : `notebooks/05b_qa_rag.ipynb`
 - **Taux de change fixes** → comparaisons inter-devises **indicatives**, non comptables.
 - **Q&A** : l'évaluation text-to-SQL (100 %) porte sur un **jeu de questions claires** ; les
   formulations ambiguës ou multi-critères restent à éprouver. La récupération par embeddings n'est
-  pas parfaite (ex. « croquettes/chat » → *animalerie*), d'où le repli TF-IDF.
+  pas parfaite : ex. « croquettes pour le chat » devrait pointer vers *animalerie*, mais les
+  embeddings la classent loin (là où TF-IDF la trouve) — une **limite** sur certaines questions.
+  (Le repli TF-IDF, lui, ne sert qu'en **l'absence** de modèle d'embeddings, pas question par question.)
 - **Pistes NLP** supplémentaires : **NER** (SpaCy) comme baseline d'extraction, **embeddings**
   pour normaliser les noms d'articles (le maillon faible de l'extraction).
 
@@ -329,7 +340,7 @@ Le projet livre une **chaîne complète et validée** : de la **photo d'un ticke
 de dépenses** filtrable avec export PDF **et un Q&A en langage naturel**. Les choix techniques sont
 **justifiés par la mesure** (CER, F1, Recall@k/MRR, execution accuracy) et par des contraintes
 réelles (confidentialité, coût, reproductibilité). Le volet **IA générative** est au cœur du
-système — OCR **multimodal**, extraction et classification par **LLM**, **prompt engineering**,
-**RAG + embeddings** (Q&A), illustration des **limites des LLM** — complété par une **baseline NLP
+système - OCR **multimodal**, extraction et classification par **LLM**, **prompt engineering**,
+**RAG + embeddings** (Q&A), illustration des **limites des LLM** - complété par une **baseline NLP
 classique** (TF-IDF) qui en chiffre l'apport à chaque étape. Les pistes restantes (NER, embeddings
 pour la normalisation des noms d'articles) élargiraient encore la couverture des concepts du cours.

@@ -1,7 +1,7 @@
 """Agrégations pour le dashboard de dépenses (étape 5), pures pandas (sans matplotlib).
 
 Vocabulaire d'affichage :
-  - CATÉGORIE      = les 6 grands postes de la taxonomie (champ `categorie.groupe` en base)
+  - CATÉGORIE      = les 6 grandes catégories de la taxonomie (champ `categorie.groupe` en base)
   - SOUS-CATÉGORIE = les 45 catégories fines            (champ `categorie.nom` en base)
 
 Lit la base unifiée `data/expenses.db` (tous les tickets = un seul jeu ; montants en
