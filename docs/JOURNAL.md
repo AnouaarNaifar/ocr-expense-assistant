@@ -34,6 +34,22 @@ boucle LLM (génération SQL + réponse) nécessite Ollama lancé - testée à l
 étaient pas) -> `streamlit run app.py` fonctionne désormais depuis le venv, qui a aussi `ollama`
 (indispensable au Q&A et à l'ingestion).
 
+**Mise à jour honnête (06/12/2026, plus tard).** À la rédaction ci-dessus, **aucun modèle
+d'embeddings n'était installé** : le code *prévoyait* les embeddings, mais en pratique **seul le
+repli TF-IDF tournait**. On a ensuite **réellement installé `nomic-embed-text`** et **mesuré** les
+deux méthodes de récupération sur un jeu de 16 questions à cible connue (`scripts/eval_retrieval_qa.py`,
+démo `notebooks/05b_qa_rag.ipynb`) :
+
+| Récupération | R@1 | R@3 | R@5 | MRR |
+|---|---|---|---|---|
+| TF-IDF (lexical) | 0,75 | 0,88 | 0,88 | 0,82 |
+| **embeddings (nomic-embed-text)** | **0,81** | 0,88 | 0,88 | **0,84** |
+
+-> **Embeddings retenus** comme méthode principale (gagne surtout sur les **synonymes** : « docteur »
+-> *médecin* rang 1 vs 19 en TF-IDF), **TF-IDF conservé en repli**. Les embeddings ne sont pas
+parfaits (« croquettes/chat » -> *animalerie* mal classé) : d'où l'intérêt du repli. C'est
+maintenant un concept **réellement exercé et mesuré**, plus seulement proposé.
+
 ## Note transverse - Justification des choix de modèles (06/12/2026)
 
 > Question de jury anticipée : pourquoi **`qwen2.5vl:7b`** (OCR vision) et **`qwen3`**

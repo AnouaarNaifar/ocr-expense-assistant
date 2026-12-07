@@ -89,29 +89,43 @@ def _embeddings(textes):
     raise RuntimeError("aucun modèle d'embeddings Ollama disponible")
 
 
-def categories_pertinentes(question, k=8):
+def _sims_embeddings(question, textes):
+    """Similarités cosinus question<->textes via embeddings Ollama. Lève si indisponible."""
+    import numpy as np
+    vecs, methode = _embeddings([question] + textes)
+    M = np.array(vecs, dtype=float)
+    q, D = M[0], M[1:]
+    return D @ q / ((np.linalg.norm(D, axis=1) * np.linalg.norm(q)) + 1e-9), methode
+
+
+def _sims_tfidf(question, textes):
+    """Similarités cosinus via TF-IDF (sklearn) — repli sans modèle d'embeddings."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+    V = TfidfVectorizer().fit([question] + textes)
+    return cosine_similarity(V.transform([question]), V.transform(textes))[0], "tfidf"
+
+
+def categories_pertinentes(question, k=8, methode="auto"):
     """Top-k sous-catégories sémantiquement proches de la question (RAG).
 
-    Retourne (liste[(sous_categorie, categorie)], methode). Essaie les embeddings Ollama,
-    repli sur une similarité TF-IDF (sklearn) si indisponible.
+    `methode` : 'auto' (embeddings sinon repli TF-IDF), 'embeddings' (force) ou 'tfidf' (force).
+    Retourne (liste[(sous_categorie, categorie)], methode_utilisée).
     """
+    import numpy as np
     entrees = _entrees_taxo()
     textes = [e[2] for e in entrees]
-    try:
-        import numpy as np
-        vecs, methode = _embeddings([question] + textes)
-        M = np.array(vecs, dtype=float)
-        q, D = M[0], M[1:]
-        sims = D @ q / ((np.linalg.norm(D, axis=1) * np.linalg.norm(q)) + 1e-9)
-    except Exception:
-        from sklearn.feature_extraction.text import TfidfVectorizer
-        from sklearn.metrics.pairwise import cosine_similarity
-        V = TfidfVectorizer().fit([question] + textes)
-        sims = cosine_similarity(V.transform([question]), V.transform(textes))[0]
-        methode = "tfidf"
-    import numpy as np
+    if methode == "tfidf":
+        sims, m = _sims_tfidf(question, textes)
+    elif methode == "embeddings":
+        sims, m = _sims_embeddings(question, textes)
+    else:
+        try:
+            sims, m = _sims_embeddings(question, textes)
+        except Exception:
+            sims, m = _sims_tfidf(question, textes)
     idx = np.argsort(sims)[::-1][:k]
-    return [(entrees[i][0], entrees[i][1]) for i in idx], methode
+    return [(entrees[i][0], entrees[i][1]) for i in idx], m
 
 
 # --------------------------------------------------------------------------- #
