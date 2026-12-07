@@ -1,0 +1,58 @@
+\chapter{Objectif}
+
+\section{Contexte et problème}
+La gestion des dépenses d'un foyer repose sur des \textbf{tickets de caisse} : des documents
+courts, hétérogènes (langues, devises, mises en page), souvent photographiés puis perdus. Les
+saisir à la main est fastidieux et source d'erreurs. Le projet construit un \textbf{assistant}
+qui transforme la \textbf{photo d'un ticket} en \textbf{données structurées exploitables}
+(montants, articles, catégories), puis en \textbf{rapports de dépenses} interactifs.
+
+La chaîne de traitement est :
+\begin{center}
+ticket (image) $\rightarrow$ OCR $\rightarrow$ extraction JSON (LLM) $\rightarrow$ base de
+données $\rightarrow$ rapports / Q\&A.
+\end{center}
+
+\section{Objectifs fonctionnels}
+\begin{enumerate}
+  \item \textbf{Lire} le texte d'un ticket à partir de son image (OCR).
+  \item \textbf{Extraire} les informations utiles (total, sous-total, taxe, liste d'articles)
+        sous forme structurée (JSON), de manière robuste au bruit de lecture.
+  \item \textbf{Catégoriser} chaque article selon une taxonomie de dépenses
+        (6 catégories / 45 sous-catégories).
+  \item \textbf{Stocker} le tout dans une base unifiée, avec traçabilité de la provenance.
+  \item \textbf{Restituer} des rapports filtrables (période, catégorie, sous-catégorie), avec
+        export PDF, ajout de nouveaux tickets et questions en langage naturel.
+\end{enumerate}
+
+\section{Positionnement par rapport au cours}
+Le projet applique les concepts du cours :
+\begin{itemize}
+  \item \textbf{IA générative} : OCR par modèle vision-langage (multimodal), extraction par
+        \emph{prompt engineering} (zero-shot / few-shot), classification générative par LLM,
+        \textbf{RAG + embeddings} et \textbf{text-to-SQL} pour le Q\&A, mise en évidence des
+        \textbf{limites des LLM} et de leur \textbf{évaluation} (CER/WER, F1, Recall@k, accuracy).
+  \item \textbf{NLP} : prétraitement et normalisation de texte, représentation \textbf{TF-IDF} +
+        classifieur entraîné (baseline comparée au LLM), \textbf{embeddings} (récupération et
+        normalisation des noms d'articles).
+\end{itemize}
+La philosophie de validation est « on ne retient que ce que la mesure justifie » : chaque choix
+est tranché par une métrique chiffrée face à une baseline.
+
+\section{Données}
+\begin{center}
+\begin{tabular}{p{3.1cm} p{6.3cm} p{3.6cm}}
+\hline
+\textbf{Jeu} & \textbf{Rôle} & \textbf{Volume} \\
+\hline
+CORD v2 (split test) & OCR + extraction (vérité terrain \texttt{gt\_parse}) & 100 tickets \\
+Synthétique (« père de famille » + courses) & classification (catégories = vérité terrain) &
+160 tickets / 673 articles \\
+Base unifiée (après chargement) & rapports / dashboard & 260 tickets / 924 articles \\
+\hline
+\end{tabular}
+\end{center}
+
+CORD ne fournit \textbf{ni catégories ni dates} ; les catégories CORD sont donc \textbf{prédites}
+par le classifieur et les dates \textbf{synthétisées} (graine fixe). Toute donnée non réelle est
+\textbf{étiquetée} (\texttt{source}, \texttt{cat\_source}, \texttt{date\_source}).

@@ -1,0 +1,75 @@
+\chapter{Architecture}
+
+L'architecture sépare trois responsabilités : un \textbf{pipeline IA} (image $\rightarrow$
+données), une \textbf{base de données} (stockage + normalisation) et une \textbf{application}
+(rapports + interaction).
+
+\section{Vue d'ensemble}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{images/diag_pipeline.png}
+  \caption{Chaîne de bout en bout : de l'image du ticket au dashboard.}
+\end{figure}
+
+\section{Le pipeline IA}
+Architecture \textbf{en deux étapes}, choisie pour être \textbf{mesurable} :
+\begin{enumerate}
+  \item \textbf{OCR vision} (\texttt{qwen2.5vl:7b}) : l'image est transcrite en texte brut. Des
+        garde-fous et un détecteur d'anomalie traitent les cas où le modèle part en boucle de
+        répétition (mode d'échec connu des LLM).
+  \item \textbf{Extraction} (\texttt{qwen3}, few-shot) : le texte OCR devient un JSON structuré
+        (montants d'en-tête + liste d'articles), sortie contrainte par un schéma JSON.
+  \item \textbf{Classification} (\texttt{qwen3}) : chaque article est classé dans une
+        sous-catégorie à partir de son nom et des définitions de la taxonomie.
+\end{enumerate}
+Le pipeline est exposé par \texttt{src/pipeline.py : process(image)}, point d'entrée unique
+réutilisé pour l'ajout d'un ticket.
+
+\section{Modèle de données}
+Base \textbf{SQLite} (\texttt{data/expenses.db}), régénérable depuis des sources versionnées
+(\texttt{python src/build\_db.py}, sans Ollama). Les montants sont stockés en \textbf{entiers}
+(millimes TND) pour éviter les erreurs de virgule flottante.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.55\textwidth]{images/diag_er.png}
+  \caption{Schéma relationnel de la base.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Provenance étiquetée} : \texttt{source} (cord / synthétique / upload),
+        \texttt{cat\_source} (\emph{synthetique} = vérité terrain, \emph{classifiee} = prédite),
+        \texttt{date\_source}.
+  \item \textbf{Normalisation monétaire} : toutes les devises converties en \textbf{millimes TND}
+        à l'insertion (échelle = \emph{minor units} ISO 4217 + taux de change fixes), pour des
+        rapports en montants sur un jeu unifié ; la devise d'origine est conservée.
+\end{itemize}
+
+\section{Couche de nettoyage et validation}
+\texttt{src/cleaning.py} est une \textbf{porte unique} par laquelle passe tout article avant
+insertion. Politique unifiée : normaliser les formats ; \textbf{combler uniquement les valeurs
+manquantes} via l'invariant \texttt{prix = prix\_unitaire} $\times$ \texttt{quantité}, sans jamais
+écraser une valeur présente (vérité terrain préservée, \emph{testé : 0 écrasement}) ; et
+\textbf{signaler} les anomalies dans une colonne \texttt{anomalie} (prix $\leq$ 0, incohérences,
+total de ticket incohérent, etc.).
+
+\section{Application}
+\texttt{app.py} (\textbf{Streamlit}), avec séparation calcul / affichage : \texttt{reports.py}
+(agrégations), \texttt{report\_charts.py} (figures matplotlib, partagées app + PDF),
+\texttt{report\_pdf.py} (rapport PDF), \texttt{ingest.py} (ajout d'un ticket). Fonctions :
+filtres (période, catégorie, sous-catégorie en cascade) recalculant KPIs et graphiques en direct ;
+mise à jour automatique à l'ajout d'un ticket ; export PDF ; Q\&A en langage naturel.
+
+\section{Q\&A en langage naturel (RAG + text-to-SQL)}
+L'utilisateur pose une question en français et obtient une réponse chiffrée (\texttt{src/qa.py}) :
+\begin{enumerate}
+  \item \textbf{Récupération (RAG)} : les sous-catégories sémantiquement proches de la question
+        sont retrouvées par \textbf{embeddings} (\texttt{nomic-embed-text}), avec repli TF-IDF ;
+        le schéma de la base est injecté.
+  \item \textbf{Génération} : \texttt{qwen3} produit une requête SQL \texttt{SELECT}.
+  \item \textbf{Garde-fou} : seule une requête \texttt{SELECT}/\texttt{WITH} est acceptée, sur une
+        connexion \textbf{read-only} --- double sécurité contre un SQL dangereux.
+  \item \textbf{Exécution} puis \textbf{réponse} reformulée en langage naturel par \texttt{qwen3}.
+\end{enumerate}
+Le moteur de requêtes est \textbf{SQLite} lui-même ; le vocabulaire étant petit (45
+sous-catégories), les embeddings sont calculés à la volée en mémoire (pas de base vectorielle).

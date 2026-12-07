@@ -1,0 +1,89 @@
+\chapter{Validation}
+
+\section{OCR (CER / WER sur 100 tickets CORD)}
+\begin{center}
+\begin{tabular}{p{5cm} p{3cm} p{3cm}}
+\hline
+\textbf{Méthode} & \textbf{CER médian} & \textbf{WER médian} \\
+\hline
+Tesseract (baseline) & 0,75 & 0,96 \\
+\textbf{qwen2.5vl} & \textbf{0,12} & \textbf{0,21} \\
+\hline
+\end{tabular}
+\end{center}
+L'OCR vision divise le CER médian par environ 6. Sur les 32 tickets où Tesseract échoue
+totalement (CER $\geq$ 1), la vision lit à CER médian 0,08.
+
+\section{Extraction (F1 par champ, montants)}
+\begin{center}
+\begin{tabular}{p{3.5cm} p{2cm} p{2.2cm} p{1.8cm} p{2.4cm}}
+\hline
+\textbf{Approche} & \textbf{total} & \textbf{subtotal} & \textbf{tax} & \textbf{F1 macro} \\
+\hline
+Règles & 0,69 & 0,62 & 0,45 & 0,59 \\
+Zero-shot & 0,86 & 0,80 & 0,64 & 0,77 \\
+\textbf{Few-shot} & \textbf{0,90} & \textbf{0,84} & \textbf{0,68} & \textbf{0,81} \\
+\hline
+\end{tabular}
+\end{center}
+Articles (liste) : few-shot F1 prix 0,81, quantité fiable (acc $\approx$ 0,89).
+
+\section{Classification (LLM vs baseline entraînée)}
+Évaluation à \textbf{noms disjoints} (aucun nom partagé train / test $\rightarrow$ pas de fuite
+de vocabulaire) :
+\begin{center}
+\begin{tabular}{p{6cm} p{3cm} p{3cm}}
+\hline
+\textbf{Modèle} & \textbf{sous-cat. (F1 macro)} & \textbf{catégorie (F1 macro)} \\
+\hline
+A --- TF-IDF + LogReg (entraîné) & 0,14 & 0,37 \\
+\textbf{B --- LLM \texttt{qwen3}} (0 entraînement) & \textbf{0,42} & \textbf{0,75} \\
+\hline
+\end{tabular}
+\end{center}
+Le TF-IDF mémorise un vocabulaire fermé et s'effondre sur des noms inédits ; le LLM généralise
+par le sens. \textbf{B retenu} pour prédire les catégories de CORD.
+
+\section{Couche de données}
+\begin{itemize}
+  \item Normalisation monétaire vérifiée (ex. 60\,000 IDR $\rightarrow$ 12 TND) ; total unifié
+        $\approx$ 53\,692 TND.
+  \item Vérité terrain préservée : 0 écrasement de valeur présente sur 673 articles synthétiques.
+  \item Dashboard validé par test automatisé (\texttt{streamlit AppTest}) : filtres et cascade
+        fonctionnels, export PDF généré.
+\end{itemize}
+
+\section{Q\&A : récupération (RAG) et text-to-SQL}
+\textbf{Récupération} (embeddings vs TF-IDF) sur 16 questions à sous-catégorie cible connue :
+\begin{center}
+\begin{tabular}{p{5cm} p{1.6cm} p{1.6cm} p{1.6cm} p{1.6cm}}
+\hline
+\textbf{Méthode} & \textbf{R@1} & \textbf{R@3} & \textbf{R@5} & \textbf{MRR} \\
+\hline
+TF-IDF (lexical) & 0,75 & 0,88 & 0,88 & 0,82 \\
+\textbf{embeddings} (\texttt{nomic-embed-text}) & \textbf{0,81} & 0,88 & 0,88 & \textbf{0,84} \\
+\hline
+\end{tabular}
+\end{center}
+Les embeddings gagnent, surtout sur les synonymes (« docteur » $\rightarrow$ \emph{médecin} :
+rang 1 vs 19 en TF-IDF). TF-IDF est conservé en repli.
+
+\noindent\textbf{Text-to-SQL} (execution accuracy) sur 10 questions dont la réponse est connue
+via une requête de référence vérifiée : on compare les \textbf{valeurs}, pas le texte SQL.
+\begin{center}
+\begin{tabular}{p{6cm} p{4cm}}
+\hline
+\textbf{Métrique} & \textbf{Résultat} \\
+\hline
+Execution accuracy & \textbf{10 / 10 = 100\,\%} \\
+\hline
+\end{tabular}
+\end{center}
+Jeu volontairement clair (questions d'agrégation non ambiguës) : mesure la fiabilité sur le cœur
+des usages.
+
+\section{Normalisation des noms d'articles}
+Les noms d'articles (maillon faible, bruit OCR) sont regroupés par similarité d'embeddings :
+\textbf{510 $\rightarrow$ 484} noms distincts, \textbf{21 fusions} (embeddings) contre \textbf{15}
+(TF-IDF). Les embeddings fusionnent ce que la surface manque : FR $\leftrightarrow$ EN
+(« LED Bulb E27 » $\approx$ « Ampoule LED E27 »), mots réordonnés, orthographe.

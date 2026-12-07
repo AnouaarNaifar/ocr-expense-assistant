@@ -1,0 +1,26 @@
+\chapter{Conclusion et perspectives}
+
+\section{Limites et perspectives}
+\begin{itemize}
+  \item \textbf{Dates / catégories CORD} synthétisées ou prédites $\rightarrow$ étiquetées, hors
+        métriques officielles.
+  \item \textbf{Taux de change fixes} $\rightarrow$ comparaisons inter-devises indicatives, non
+        comptables.
+  \item \textbf{Q\&A} : l'évaluation text-to-SQL (100\,\%) porte sur un jeu de questions claires ;
+        les formulations ambiguës ou multi-critères restent à éprouver. La récupération par
+        embeddings n'est pas parfaite (ex. « croquettes pour le chat » mal associé à
+        \emph{animalerie}) --- une limite sur certaines questions ; le repli TF-IDF, lui, ne sert
+        qu'en l'absence de modèle d'embeddings.
+  \item \textbf{Pistes NLP} : \textbf{NER} (SpaCy) comme baseline d'extraction ; les
+        \textbf{embeddings} de normalisation des noms, à brancher directement dans la couche
+        cleaning / ingestion.
+\end{itemize}
+
+\section{Bilan}
+Le projet livre une \textbf{chaîne complète et validée} : de la \textbf{photo d'un ticket} à un
+\textbf{dashboard de dépenses} filtrable avec export PDF et un \textbf{Q\&A en langage naturel}.
+Les choix techniques sont \textbf{justifiés par la mesure} (CER, F1, Recall@k / MRR, execution
+accuracy) et par des contraintes réelles (confidentialité, coût, reproductibilité). Le volet
+\textbf{IA générative} est au cœur du système --- OCR \textbf{multimodal}, extraction et
+classification par \textbf{LLM}, \textbf{prompt engineering}, \textbf{RAG + embeddings} ---
+complété par une \textbf{baseline NLP classique} (TF-IDF) qui en chiffre l'apport à chaque étape.
