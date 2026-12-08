@@ -1,9 +1,9 @@
-"""Q&A en langage naturel sur les dépenses — RAG + text-to-SQL (étape 5).
+"""Q&A en langage naturel sur les dépenses - RAG + text-to-SQL (étape 5).
 
 Pipeline (concepts du cours entre crochets) :
   question (FR)
    -> RÉCUPÉRATION  : sous-catégories sémantiquement proches (embeddings + repli TF-IDF)
-                      + schéma de la base          [RAG / embeddings — NLP Ch2, IA Gen Ch3]
+                      + schéma de la base          [RAG / embeddings - NLP Ch2, IA Gen Ch3]
    -> GÉNÉRATION    : qwen3 produit une requête SQL SELECT (few-shot)   [prompt engineering]
    -> GARDE-FOU     : on n'exécute QUE du SELECT, en lecture seule      [limites/sûreté LLM]
    -> EXÉCUTION     : pandas.read_sql sur une connexion read-only
@@ -66,7 +66,7 @@ SQL: SELECT c.groupe AS categorie, SUM(li.prix)/1000.0 AS tnd FROM line_item li 
 
 
 # --------------------------------------------------------------------------- #
-# RÉCUPÉRATION — sous-catégories pertinentes (embeddings, repli TF-IDF)
+# RÉCUPÉRATION - sous-catégories pertinentes (embeddings, repli TF-IDF)
 # --------------------------------------------------------------------------- #
 def _entrees_taxo():
     """Liste (sous_categorie, categorie, texte) pour tout le vocabulaire."""
@@ -99,7 +99,7 @@ def _sims_embeddings(question, textes):
 
 
 def _sims_tfidf(question, textes):
-    """Similarités cosinus via TF-IDF (sklearn) — repli sans modèle d'embeddings."""
+    """Similarités cosinus via TF-IDF (sklearn) - repli sans modèle d'embeddings."""
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.metrics.pairwise import cosine_similarity
     V = TfidfVectorizer().fit([question] + textes)

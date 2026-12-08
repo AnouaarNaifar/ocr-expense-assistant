@@ -22,7 +22,7 @@ from report_pdf import construire_pdf  # noqa: E402
 st.set_page_config(page_title="Dépenses · Dashboard", page_icon="💸", layout="wide")
 
 # --------------------------------------------------------------------------- #
-# Style (CSS de finition) — cohérent avec la palette des graphiques
+# Style (CSS de finition) - cohérent avec la palette des graphiques
 # --------------------------------------------------------------------------- #
 st.markdown("""
 <style>

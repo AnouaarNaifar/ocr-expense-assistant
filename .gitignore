@@ -35,7 +35,6 @@ NLP/
 # Extraction brute du zip v2 à la racine (redondante avec data/tickets/)
 /receipts_eval/
 
-# Template LaTeX ENETCOM (source zip) + export zip régénérable
-docs/EnetCom_Template__2_.zip
-docs/rapport_latex_enetcom.zip
-docs/_enetcom_tpl/
+# Documentation interne (journal, sources LaTeX, rapport de validation) : local uniquement,
+# non livrée. Seul le PDF final (rapport_ocr_expense_assistant.pdf) est partagé, à la racine.
+docs/

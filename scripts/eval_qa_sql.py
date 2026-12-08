@@ -70,8 +70,8 @@ def main():
             sql, pred = None, None
         bon = correct(pred, gold)
         ok += bon
-        g = f"{gold:.3f}" if gold is not None else "—"
-        p = f"{pred:.3f}" if pred is not None else "—"
+        g = f"{gold:.3f}" if gold is not None else "-"
+        p = f"{pred:.3f}" if pred is not None else "-"
         print(f"{q[:46]:<48}{g:>12}{p:>12}  {'OK' if bon else 'X'}")
         details.append((q, gold, pred, bon, sql))
 
