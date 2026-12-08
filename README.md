@@ -91,9 +91,6 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   nécessaire (sinon réponses vides).
 - **Architecture en 2 modèles** (vision → texte) **volontaire** : rend chaque étape mesurable
   (CER puis F1). Le bout-en-bout (VLM seul : image → champs) reste une variante non mesurée.
-- **Limites honnêtes** : choix initial = « ce qui était installé » *puis* validé empiriquement ;
-  pas de comparatif à armes égales avec d'autres modèles open (ex. `llama3.2-vision`) ni avec le
-  bout-en-bout - ce serait la prochaine amélioration pour blinder le choix.
 
 ## Pipeline de bout en bout
 
@@ -150,5 +147,5 @@ pytest                    # 23 tests (tests/test_cleaning.py, tests/test_db.py)
 ```
 
 ### Ce qui n'est PAS dans le dépôt (normal)
-`venv_expense_assistant/`, `.env` (secrets), `data/expenses.db` (régénérée), le dataset CORD
-(téléchargé), et les supports de cours `IA_Gen/` `NLP/`.
+`venv_expense_assistant/`, `.env` (secrets), `data/expenses.db` (régénérée) et le dataset CORD
+(téléchargé).
