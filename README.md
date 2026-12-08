@@ -5,11 +5,9 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 ## Avancement
 
-> 📓 Le détail complet de chaque étape (objectifs, essais, décisions et pourquoi, problèmes
-> rencontrés, validations) est consigné dans **[`docs/JOURNAL.md`](docs/JOURNAL.md)**.
-> Concepts clés du pipeline (lecture vs extraction, architectures) :
-> **[`docs/pipeline_concepts.md`](docs/pipeline_concepts.md)**.
-> Couverture du programme de cours (IA Gen + NLP) : **[`docs/couverture_cours.md`](docs/couverture_cours.md)**.
+> 📄 Le rapport complet du projet (objectifs, architecture, choix de modèles, validation
+> chiffrée et couverture du programme IA Gen + NLP) est fourni dans
+> **`rapport_ocr_expense_assistant.pdf`**, à la racine de ce dépôt.
 
 | Étape | Sujet | État |
 |---|---|---|
@@ -31,7 +29,7 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
   9 variantes de prétraitement testées, aucune ne bat la baseline.
 - OCR vision `qwen2.5vl` comparé à Tesseract : **CER médian ≈ 0,12** (÷6, gain 84 %),
   retenu comme entrée de l'étape 3. Garde-fou anti-boucle (`num_predict`) pour 3 tickets
-  emballés. Métriques expliquées dans `docs/metriques_cer_wer.md`.
+  emballés. Métriques (CER/WER) détaillées dans le rapport PDF.
 - Extraction des montants (total/subtotal/tax) via `qwen3` : **F1 macro règles 0,59 <
   zero-shot 0,77 < few-shot 0,81**. Few-shot retenu. `think=False` indispensable (qwen3
   raisonne et renvoyait des réponses vides).
