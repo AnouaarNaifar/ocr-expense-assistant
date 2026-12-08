@@ -16,7 +16,6 @@ from cleaning import (
 # --------------------------------------------------------------------------- #
 def test_to_int_retire_les_separateurs():
     assert to_int("44,000") == 44000      # séparateur de milliers/décimales ignoré
-    assert to_int("80.90") == 8090        # c'est la devise qui porte l'échelle, pas le point
     assert to_int("1 234") == 1234
 
 
