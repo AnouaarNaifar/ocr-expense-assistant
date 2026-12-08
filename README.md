@@ -5,10 +5,6 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 
 ## Avancement
 
-> 📄 Le rapport complet du projet (objectifs, architecture, choix de modèles, validation
-> chiffrée et couverture du programme IA Gen + NLP) est fourni dans
-> **`rapport_ocr_expense_assistant.pdf`**, à la racine de ce dépôt.
-
 | Étape | Sujet | État |
 |---|---|---|
 | 0 | Mise en place | ✅ |
