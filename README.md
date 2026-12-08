@@ -17,8 +17,8 @@ JSON (LLM) → base → rapports/Q&A/prévision. Priorité : NLP et IA générat
 | 3 | Extraction (règles / zero-shot / few-shot) | ✅ |
 | 4 | SQLite + synthétique + classification | ✅ |
 | 5 | Rapports (dashboard + PDF) · vérif chiffres · Q&A | ✅ dashboard + PDF + Q&A (RAG) |
-| 6 | Prévision + Streamlit | ⬜ |
-| 7 | Finalisation (tests, gel v1.0) | ⬜ |
+| 6 | Streamlit | ✅ |
+| 7 | Finalisation (tests, gel v1.0) | ✅ tests (23 pytest) · gel v1.0 à poser |
 
 ## Résultats clés
 - Environnement opérationnel : Tesseract 5.4.0, Ollama + `qwen3`, config via `.env`.
@@ -145,6 +145,13 @@ python src/build_db.py      # crée data/expenses.db : 260 tickets / 924 article
   ```
 - **CORD** : rien à faire - `datasets.load_dataset("naver-clova-ix/cord-v2")` le télécharge
   (cache HuggingFace) au 1er lancement des notebooks.
+
+### 5. Tests
+Tests unitaires de la couche déterministe (nettoyage/validation + schéma SQLite), sans Ollama :
+```powershell
+pip install pytest        # déjà dans requirements.txt
+pytest                    # 23 tests (tests/test_cleaning.py, tests/test_db.py)
+```
 
 ### Ce qui n'est PAS dans le dépôt (normal)
 `venv_expense_assistant/`, `.env` (secrets), `data/expenses.db` (régénérée), le dataset CORD
